@@ -1,0 +1,84 @@
+[gd_resource type="Resource" script_class="Surface" load_steps=36 format=3 uid="uid://cnsyakq0bxefb"]
+
+[ext_resource type="AudioStream" uid="uid://bkfby7cg5acgi" path="res://assets/sfx/Footsteps_Rock_Jump/Footsteps_Rock_Jump_Start_06.wav" id="1_1dtlo"]
+[ext_resource type="Script" uid="uid://cv60t4v0onpgv" path="res://assets/scripts/surface.gd" id="1_k5e0b"]
+[ext_resource type="AudioStream" uid="uid://bweopyysivobu" path="res://assets/sfx/Footsteps_Rock_Jump/Footsteps_Rock_Jump_Start_05.wav" id="2_yxop2"]
+[ext_resource type="AudioStream" uid="uid://mvuwrjsjttom" path="res://assets/sfx/Footsteps_Rock_Jump/Footsteps_Rock_Jump_Land_02.wav" id="3_p3oi6"]
+[ext_resource type="AudioStream" uid="uid://ndsak1jesect" path="res://assets/sfx/Footsteps_Rock_Jump/Footsteps_Rock_Jump_Land_01.wav" id="4_51r4p"]
+[ext_resource type="AudioStream" uid="uid://dbk33wsi38unp" path="res://assets/sfx/Footsteps_Rock_Jump/Footsteps_Rock_Jump_Start_04.wav" id="5_b6tsi"]
+[ext_resource type="AudioStream" uid="uid://drhyalgoc82p0" path="res://assets/sfx/Footsteps_Rock_Jump/Footsteps_Rock_Jump_Start_03.wav" id="6_m4aq3"]
+[ext_resource type="AudioStream" uid="uid://d136tl5xquj0u" path="res://assets/sfx/Footsteps_Rock_Jump/Footsteps_Rock_Jump_Start_02.wav" id="7_h74cp"]
+[ext_resource type="AudioStream" uid="uid://bwxdwctvtp1xf" path="res://assets/sfx/Footsteps_Rock_Jump/Footsteps_Rock_Jump_Start_01.wav" id="8_5hcvh"]
+[ext_resource type="AudioStream" uid="uid://dscbcedis4q84" path="res://assets/sfx/Footsteps_Rock_Jump/Footsteps_Rock_Jump_Land_06.wav" id="9_eanon"]
+[ext_resource type="AudioStream" uid="uid://dm5u6f0r5dha8" path="res://assets/sfx/Footsteps_Rock_Jump/Footsteps_Rock_Jump_Land_05.wav" id="10_x7x2w"]
+[ext_resource type="AudioStream" uid="uid://vj1oidkpld0u" path="res://assets/sfx/Footsteps_Rock_Jump/Footsteps_Rock_Jump_Land_04.wav" id="11_6wbrf"]
+[ext_resource type="AudioStream" uid="uid://ds4xloqaq3t0k" path="res://assets/sfx/Footsteps_Rock_Jump/Footsteps_Rock_Jump_Land_03.wav" id="12_hwely"]
+[ext_resource type="AudioStream" uid="uid://cjdehqjx5iett" path="res://assets/sfx/Footsteps_Rock_Run/Footsteps_Rock_Run_10.wav" id="13_hnrgl"]
+[ext_resource type="AudioStream" uid="uid://fi6e4nyog5wy" path="res://assets/sfx/Footsteps_Rock_Run/Footsteps_Rock_Run_09.wav" id="14_rv0ix"]
+[ext_resource type="AudioStream" uid="uid://duqn4hfqqct2o" path="res://assets/sfx/Footsteps_Rock_Run/Footsteps_Rock_Run_08.wav" id="15_h2yq0"]
+[ext_resource type="AudioStream" uid="uid://dkdm7ogillqca" path="res://assets/sfx/Footsteps_Rock_Run/Footsteps_Rock_Run_07.wav" id="16_djg75"]
+[ext_resource type="AudioStream" uid="uid://2s84g2186xt0" path="res://assets/sfx/Footsteps_Rock_Run/Footsteps_Rock_Run_06.wav" id="17_0mv21"]
+[ext_resource type="AudioStream" uid="uid://b0hlaqipkyrcw" path="res://assets/sfx/Footsteps_Rock_Run/Footsteps_Rock_Run_05.wav" id="18_eccdd"]
+[ext_resource type="AudioStream" uid="uid://5840q1spqdiq" path="res://assets/sfx/Footsteps_Rock_Run/Footsteps_Rock_Run_04.wav" id="19_rv2nh"]
+[ext_resource type="AudioStream" uid="uid://d4c2dopf1fm0j" path="res://assets/sfx/Footsteps_Rock_Run/Footsteps_Rock_Run_03.wav" id="20_vwes7"]
+[ext_resource type="AudioStream" uid="uid://rysace0hnjt6" path="res://assets/sfx/Footsteps_Rock_Run/Footsteps_Rock_Run_02.wav" id="21_1y57a"]
+[ext_resource type="AudioStream" uid="uid://bmtgkk30r2duh" path="res://assets/sfx/Footsteps_Rock_Run/Footsteps_Rock_Run_01.wav" id="22_s3b44"]
+[ext_resource type="AudioStream" uid="uid://c7tr005iyymoq" path="res://assets/sfx/Footsteps_Rock_Walk/Footsteps_Rock_Walk_09.wav" id="23_b7h82"]
+[ext_resource type="AudioStream" uid="uid://cwo510vilq806" path="res://assets/sfx/Footsteps_Rock_Walk/Footsteps_Rock_Walk_08.wav" id="24_bqvbg"]
+[ext_resource type="AudioStream" uid="uid://5cy8fj32osex" path="res://assets/sfx/Footsteps_Rock_Walk/Footsteps_Rock_Walk_07.wav" id="25_1lpy7"]
+[ext_resource type="AudioStream" uid="uid://cmqdap1c0qmel" path="res://assets/sfx/Footsteps_Rock_Walk/Footsteps_Rock_Walk_06.wav" id="26_rtu0c"]
+[ext_resource type="AudioStream" uid="uid://du4kgkpmg8tla" path="res://assets/sfx/Footsteps_Rock_Walk/Footsteps_Rock_Walk_05.wav" id="27_1imvi"]
+[ext_resource type="AudioStream" uid="uid://dpyb3w2exfen5" path="res://assets/sfx/Footsteps_Rock_Walk/Footsteps_Rock_Walk_04.wav" id="28_qjqda"]
+[ext_resource type="AudioStream" uid="uid://dytw2778kn2fx" path="res://assets/sfx/Footsteps_Rock_Walk/Footsteps_Rock_Walk_03.wav" id="29_ry04q"]
+[ext_resource type="AudioStream" uid="uid://cgrmjwyow5lcg" path="res://assets/sfx/Footsteps_Rock_Walk/Footsteps_Rock_Walk_02.wav" id="30_1jjkt"]
+[ext_resource type="AudioStream" uid="uid://b7agfi5sqpstx" path="res://assets/sfx/Footsteps_Rock_Walk/Footsteps_Rock_Walk_01.wav" id="31_slhih"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_a2ufs"]
+streams_count = 12
+stream_0/stream = ExtResource("1_1dtlo")
+stream_1/stream = ExtResource("2_yxop2")
+stream_2/stream = ExtResource("5_b6tsi")
+stream_3/stream = ExtResource("6_m4aq3")
+stream_4/stream = ExtResource("7_h74cp")
+stream_5/stream = ExtResource("8_5hcvh")
+stream_6/stream = ExtResource("9_eanon")
+stream_7/stream = ExtResource("10_x7x2w")
+stream_8/stream = ExtResource("11_6wbrf")
+stream_9/stream = ExtResource("12_hwely")
+stream_10/stream = ExtResource("3_p3oi6")
+stream_11/stream = ExtResource("4_51r4p")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ycutg"]
+streams_count = 10
+stream_0/stream = ExtResource("13_hnrgl")
+stream_1/stream = ExtResource("14_rv0ix")
+stream_2/stream = ExtResource("15_h2yq0")
+stream_3/stream = ExtResource("16_djg75")
+stream_4/stream = ExtResource("17_0mv21")
+stream_5/stream = ExtResource("18_eccdd")
+stream_6/stream = ExtResource("19_rv2nh")
+stream_7/stream = ExtResource("20_vwes7")
+stream_8/stream = ExtResource("21_1y57a")
+stream_9/stream = ExtResource("22_s3b44")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_vd2lw"]
+streams_count = 9
+stream_0/stream = ExtResource("23_b7h82")
+stream_1/stream = ExtResource("24_bqvbg")
+stream_2/stream = ExtResource("25_1lpy7")
+stream_3/stream = ExtResource("26_rtu0c")
+stream_4/stream = ExtResource("27_1imvi")
+stream_5/stream = ExtResource("28_qjqda")
+stream_6/stream = ExtResource("29_ry04q")
+stream_7/stream = ExtResource("30_1jjkt")
+stream_8/stream = ExtResource("31_slhih")
+
+[resource]
+script = ExtResource("1_k5e0b")
+footstep_walk = SubResource("AudioStreamRandomizer_vd2lw")
+footstep_jump = SubResource("AudioStreamRandomizer_a2ufs")
+footstep_sprint = SubResource("AudioStreamRandomizer_ycutg")
+_footstep_walk_folder = "res://assets/sfx/Footsteps_Rock_Walk"
+_footstep_jump_folder = "res://assets/sfx/Footsteps_Rock_Jump"
+_footstep_sprint_folder = "res://assets/sfx/Footsteps_Rock_Run"
+metadata/_custom_type_script = "uid://cv60t4v0onpgv"

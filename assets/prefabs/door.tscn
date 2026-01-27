@@ -1,0 +1,37 @@
+[gd_scene load_steps=6 format=3 uid="uid://xqpl06aeycr6"]
+
+[ext_resource type="PackedScene" uid="uid://dxbiudvtulyum" path="res://addons/kenney-dungeon/gate-door.glb" id="1_7io3u"]
+[ext_resource type="Script" uid="uid://ct364l5b1x07c" path="res://assets/scripts/door.gd" id="2_vy2yy"]
+[ext_resource type="AudioStream" uid="uid://b2hur0i63vcag" path="res://assets/sfx/Household_Door_Wood_Open_Stereo.wav" id="3_1j1lv"]
+[ext_resource type="PackedScene" uid="uid://bo48qb0yk4mue" path="res://addons/quaternius-dungeon/Arch_Door.fbx" id="4_vt5sa"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vy2yy"]
+size = Vector3(4, 5, 1.2675781)
+
+[node name="Door" type="Node3D"]
+
+[node name="gate-door2" parent="." instance=ExtResource("1_7io3u")]
+visible = false
+
+[node name="door" parent="gate-door2/gate-door" index="0"]
+transform = Transform3D(1, 0, -3.8754095e-16, 0, 1, 0, 3.8754095e-16, 0, 1, 1.5, 0, 2.9832021e-09)
+
+[node name="InteractableDoor" type="StaticBody3D" parent="." node_paths=PackedStringArray("anim", "audio")]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("2_vy2yy")
+anim = NodePath("../gate-door2/AnimationPlayer")
+audio = NodePath("../DoorSound")
+interact_text = "[E] to open door"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractableDoor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_vy2yy")
+
+[node name="DoorSound" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+stream = ExtResource("3_1j1lv")
+
+[node name="Arch_Door" parent="." instance=ExtResource("4_vt5sa")]
+
+[editable path="gate-door2"]

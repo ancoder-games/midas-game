@@ -1,0 +1,120 @@
+[gd_scene load_steps=14 format=3 uid="uid://cqf1ktsteycja"]
+
+[ext_resource type="Texture2D" uid="uid://6crw4kg44ryl" path="res://assets/art/textures/UpgradeCard.svg" id="1_os410"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_os410"]
+texture = ExtResource("1_os410")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_os410"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_eyed6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ypl3k"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wvry1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0sj8l"]
+
+[sub_resource type="FontVariation" id="FontVariation_os410"]
+variation_embolden = 1.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_os410"]
+font = SubResource("FontVariation_os410")
+font_color = Color(0, 0, 0, 1)
+outline_size = 10
+outline_color = Color(1, 0.8039216, 0, 1)
+
+[sub_resource type="Animation" id="Animation_ypl3k"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05)]
+}
+
+[sub_resource type="Animation" id="Animation_eyed6"]
+resource_name = "expand"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, -2),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_os410"]
+resource_name = "flip"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 0.5),
+"update": 0,
+"values": [Vector2(-1, 1), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_eyed6"]
+_data = {
+&"RESET": SubResource("Animation_ypl3k"),
+&"expand": SubResource("Animation_eyed6"),
+&"flip": SubResource("Animation_os410")
+}
+
+[node name="UpgradeCard" type="PanelContainer"]
+offset_right = 226.0
+offset_bottom = 347.0
+scale = Vector2(1e-05, 1e-05)
+pivot_offset = Vector2(113, 173.5)
+size_flags_horizontal = 2
+size_flags_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_os410")
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_os410")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_eyed6")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_ypl3k")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_wvry1")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_0sj8l")
+
+[node name="CenterContainer" type="CenterContainer" parent="Button"]
+layout_mode = 0
+offset_right = 226.0
+offset_bottom = 347.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Button/CenterContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 150
+
+[node name="Label" type="Label" parent="Button/CenterContainer/MarginContainer"]
+layout_mode = 2
+text = "Strength"
+label_settings = SubResource("LabelSettings_os410")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_eyed6")
+}

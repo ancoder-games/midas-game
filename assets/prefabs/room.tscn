@@ -1,0 +1,99 @@
+[gd_scene load_steps=8 format=3 uid="uid://cn3h1y36haqxu"]
+
+[ext_resource type="Script" uid="uid://b17corxmxjdyc" path="res://assets/scripts/room.gd" id="1_l1wan"]
+[ext_resource type="Resource" uid="uid://cnsyakq0bxefb" path="res://assets/surfaces/stone.tres" id="3_fe4oy"]
+[ext_resource type="PackedScene" uid="uid://xqpl06aeycr6" path="res://assets/prefabs/door.tscn" id="3_l1wan"]
+[ext_resource type="PackedScene" uid="uid://b7yybc86esf5m" path="res://addons/kenney-dungeon/template-floor.glb" id="4_fe4oy"]
+[ext_resource type="PackedScene" uid="uid://hhsdqbsgti1j" path="res://assets/prefabs/default_enemy.tscn" id="5_o311a"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_owxsf"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_owxsf"]
+size = Vector3(7, 5, 1)
+
+[node name="Room" type="Node3D" node_paths=PackedStringArray("spawn")]
+script = ExtResource("1_l1wan")
+spawn = NodePath("Spawn")
+
+[node name="Floor" type="StaticBody3D" parent="."]
+metadata/surface = ExtResource("3_fe4oy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("WorldBoundaryShape3D_owxsf")
+
+[node name="template-floor2" parent="Floor" instance=ExtResource("4_fe4oy")]
+
+[node name="template-floor3" parent="Floor" instance=ExtResource("4_fe4oy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+
+[node name="template-floor4" parent="Floor" instance=ExtResource("4_fe4oy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0)
+
+[node name="template-floor5" parent="Floor" instance=ExtResource("4_fe4oy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 4)
+
+[node name="template-floor6" parent="Floor" instance=ExtResource("4_fe4oy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+
+[node name="template-floor8" parent="Floor" instance=ExtResource("4_fe4oy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+
+[node name="template-floor9" parent="Floor" instance=ExtResource("4_fe4oy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -4)
+
+[node name="template-floor10" parent="Floor" instance=ExtResource("4_fe4oy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -4)
+
+[node name="template-floor7" parent="Floor" instance=ExtResource("4_fe4oy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 4)
+
+[node name="Walls" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -5.8862715)
+shape = SubResource("BoxShape3D_owxsf")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 5.886)
+shape = SubResource("BoxShape3D_owxsf")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.886, 2, 0)
+shape = SubResource("BoxShape3D_owxsf")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.886, 2, 0)
+shape = SubResource("BoxShape3D_owxsf")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(0.7071067, 0, -0.7071068, 0, 1, 0, 0.7071068, 0, 0.7071067, -4.8, 0, 4.8)
+shape = SubResource("BoxShape3D_owxsf")
+
+[node name="CollisionShape3D6" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(0.7071067, 0, -0.7071068, 0, 1, 0, 0.7071068, 0, 0.7071067, 4.8, 0, -4.8)
+shape = SubResource("BoxShape3D_owxsf")
+
+[node name="CollisionShape3D7" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(-0.7071069, 0, -0.70710665, 0, 1, 0, 0.70710665, 0, -0.7071069, 4.8, 0, 4.8)
+shape = SubResource("BoxShape3D_owxsf")
+
+[node name="CollisionShape3D8" type="CollisionShape3D" parent="Walls"]
+transform = Transform3D(-0.7071069, 0, -0.70710665, 0, 1, 0, 0.70710665, 0, -0.7071069, -4.8, 0, -4.8)
+shape = SubResource("BoxShape3D_owxsf")
+
+[node name="Door" parent="." instance=ExtResource("3_l1wan")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5.814072)
+
+[node name="Door2" parent="." instance=ExtResource("3_l1wan")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 5.943645)
+
+[node name="Door3" parent="." instance=ExtResource("3_l1wan")]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 5.8499155, 0, 0)
+
+[node name="Door4" parent="." instance=ExtResource("3_l1wan")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.55219, 0, 0)
+
+[node name="Spawn" type="Marker3D" parent="."]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4, 0.13038921, 0)
+
+[node name="Enemy" parent="." instance=ExtResource("5_o311a")]
