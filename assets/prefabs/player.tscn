@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://5xwvko6omdvv"]
+[gd_scene load_steps=31 format=3 uid="uid://5xwvko6omdvv"]
 
 [ext_resource type="Script" uid="uid://efdxo3t38ogm" path="res://assets/scripts/player.gd" id="1_bcxd0"]
 [ext_resource type="PackedScene" uid="uid://bru5rnex5jl5r" path="res://assets/art/models/arms.fbx" id="2_8cprv"]
@@ -9,6 +9,117 @@ radius = 0.25
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5gf0t"]
 radius = 0.25
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hdmdu"]
+render_priority = 1
+transparency = 1
+no_depth_test = true
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 0)
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 5
+metadata/_stencil_owned = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dyjkh"]
+resource_name = "Material"
+next_pass = SubResource("StandardMaterial3D_hdmdu")
+cull_mode = 2
+albedo_color = Color(0.7179566, 0.7179566, 0.7179566, 1)
+metallic = 1.0
+roughness = 0.5
+stencil_mode = 2
+stencil_flags = 2
+stencil_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pi27c"]
+render_priority = 1
+transparency = 1
+no_depth_test = true
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 0)
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 5
+metadata/_stencil_owned = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k4x4q"]
+resource_name = "Material.001"
+next_pass = SubResource("StandardMaterial3D_pi27c")
+cull_mode = 2
+albedo_color = Color(0.9067462, 0.72723466, 0, 1)
+metallic = 1.0
+roughness = 0.5
+stencil_mode = 2
+stencil_flags = 2
+stencil_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mr52g"]
+render_priority = 1
+transparency = 1
+no_depth_test = true
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 0)
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 5
+metadata/_stencil_owned = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e5sg8"]
+resource_name = "Material.002"
+next_pass = SubResource("StandardMaterial3D_mr52g")
+cull_mode = 2
+albedo_color = Color(0.92618287, 0.7278665, 0, 1)
+roughness = 0.5
+stencil_mode = 2
+stencil_flags = 2
+stencil_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7jatv"]
+render_priority = 1
+transparency = 1
+no_depth_test = true
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 0)
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 5
+metadata/_stencil_owned = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_as852"]
+resource_name = "Material.003"
+next_pass = SubResource("StandardMaterial3D_7jatv")
+cull_mode = 2
+metallic = 1.0
+stencil_mode = 2
+stencil_flags = 2
+stencil_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_so12a"]
+render_priority = 1
+transparency = 1
+no_depth_test = true
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 0)
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 5
+metadata/_stencil_owned = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_503o1"]
+resource_name = "Material.001"
+next_pass = SubResource("StandardMaterial3D_so12a")
+cull_mode = 2
+albedo_color = Color(0.9067462, 0.72723466, 0, 1)
+metallic = 1.0
+roughness = 0.5
+stencil_mode = 2
+stencil_flags = 2
+stencil_color = Color(0, 0, 0, 0)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5ov36"]
+radius = 0.1
+height = 1.2
 
 [sub_resource type="Animation" id="Animation_5ov36"]
 resource_name = "CharacterArmature|Consumable_Drink_001"
@@ -2390,6 +2501,20 @@ tracks/47/path = NodePath("CharacterArmature/Skeleton3D:Pinky4.R")
 tracks/47/interp = 1
 tracks/47/loop_wrap = true
 tracks/47/keys = PackedFloat32Array(0, 1, -0.33691996, -0.08614759, 0.55015707, 0.75920403)
+tracks/48/type = "method"
+tracks/48/imported = false
+tracks/48/enabled = true
+tracks/48/path = NodePath("../..")
+tracks/48/interp = 1
+tracks/48/loop_wrap = true
+tracks/48/keys = {
+"times": PackedFloat32Array(0.5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"try_freeze_frame"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_e5sg8"]
 resource_name = "CharacterArmature|Sword_Slash2"
@@ -2730,6 +2855,20 @@ tracks/47/path = NodePath("CharacterArmature/Skeleton3D:Pinky4.R")
 tracks/47/interp = 1
 tracks/47/loop_wrap = true
 tracks/47/keys = PackedFloat32Array(0, 1, -0.33691996, -0.08614759, 0.55015707, 0.75920403)
+tracks/48/type = "method"
+tracks/48/imported = false
+tracks/48/enabled = true
+tracks/48/path = NodePath("../..")
+tracks/48/interp = 1
+tracks/48/loop_wrap = true
+tracks/48/keys = {
+"times": PackedFloat32Array(0.36666667),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"try_freeze_frame"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_as852"]
 resource_name = "CharacterArmature|Sword_Walk"
@@ -3137,7 +3276,7 @@ _data = {
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_bcxd0"]
 
-[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("head", "camera", "interaction_raycast", "screen_effects_anim", "footsteps_audio", "surface_cast")]
+[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("head", "camera", "interaction_raycast", "screen_effects_anim", "footsteps_audio", "surface_cast", "viewmodel_anim")]
 collision_layer = 4
 collision_mask = 9
 script = ExtResource("1_bcxd0")
@@ -3147,6 +3286,7 @@ interaction_raycast = NodePath("Head/InteractionCast")
 screen_effects_anim = NodePath("ScreenEffects/Control/AnimationPlayer")
 footsteps_audio = NodePath("SurfaceCast/Footsteps")
 surface_cast = NodePath("SurfaceCast")
+viewmodel_anim = NodePath("Head/arms/AnimationPlayer")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -3243,7 +3383,7 @@ bones/30/position = Vector3(-4.180477e-09, 0.09519917, 2.0747017e-08)
 bones/30/rotation = Quaternion(-0.3821362, -0.18054356, 0.01638019, 0.9061499)
 bones/30/scale = Vector3(1, 1.0000001, 1)
 bones/31/position = Vector3(-2.9519036e-09, 0.27286172, 2.2351736e-08)
-bones/31/rotation = Quaternion(-0.12793058, -0.14087667, 0.49234506, 0.84934324)
+bones/31/rotation = Quaternion(-0.12603836, -0.13582565, 0.4963471, 0.8481188)
 bones/31/scale = Vector3(0.99999994, 0.99999976, 0.9999999)
 bones/32/position = Vector3(-7.94442e-09, 0.35291997, -1.1296862e-08)
 bones/32/rotation = Quaternion(0.13591969, 0.16871002, -0.018397732, 0.976076)
@@ -3307,12 +3447,35 @@ bones/55/rotation = Quaternion(-0.46607867, -0.45427853, -0.17456576, 0.73886985
 bones/55/scale = Vector3(1, 0.9999999, 0.99999994)
 
 [node name="BoneAttachment3D" type="BoneAttachment3D" parent="Head/arms/CharacterArmature/Skeleton3D" index="1"]
-transform = Transform3D(-0.0068074763, -0.33103967, -0.9435927, -0.06790123, -0.941283, 0.33071923, -0.9976687, 0.06632253, -0.016070485, -0.37449032, -0.4520019, -0.30747995)
+transform = Transform3D(-0.002260238, -0.33628273, -0.94175875, -0.07946073, -0.93872225, 0.3353892, -0.9968353, 0.075591005, -0.02459976, -0.37643087, -0.45162028, -0.30351168)
 bone_name = "Wrist.R"
 bone_idx = 32
 
 [node name="bladeofmidas" parent="Head/arms/CharacterArmature/Skeleton3D/BoneAttachment3D" instance=ExtResource("3_5ov36")]
 transform = Transform3D(0.07946109, -0.9968357, 0.0022600682, 0.93872297, 0.075591035, 0.3362825, -0.33538926, -0.024599595, 0.9417587, 0.035951853, 0.15445113, -0.065481186)
+
+[node name="Cube" parent="Head/arms/CharacterArmature/Skeleton3D/BoneAttachment3D/bladeofmidas" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_dyjkh")
+
+[node name="Cylinder" parent="Head/arms/CharacterArmature/Skeleton3D/BoneAttachment3D/bladeofmidas" index="1"]
+surface_material_override/0 = SubResource("StandardMaterial3D_k4x4q")
+
+[node name="Cube_003" parent="Head/arms/CharacterArmature/Skeleton3D/BoneAttachment3D/bladeofmidas" index="2"]
+surface_material_override/0 = SubResource("StandardMaterial3D_e5sg8")
+surface_material_override/1 = SubResource("StandardMaterial3D_as852")
+
+[node name="Plane" parent="Head/arms/CharacterArmature/Skeleton3D/BoneAttachment3D/bladeofmidas" index="3"]
+surface_material_override/0 = SubResource("StandardMaterial3D_503o1")
+
+[node name="Hitbox" type="Area3D" parent="Head/arms/CharacterArmature/Skeleton3D/BoneAttachment3D"]
+transform = Transform3D(1, 7.450581e-09, 0, 0, 0.99999994, 0, 3.7252903e-09, 0, 1.0000001, 0.035951972, 0.15445113, -0.065481216)
+collision_layer = 4
+collision_mask = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Head/arms/CharacterArmature/Skeleton3D/BoneAttachment3D/Hitbox"]
+transform = Transform3D(0.07608747, -0.9967311, -0.027161459, 0.99710083, 0.07608253, 0.0012178421, 0.00085273385, -0.027175372, 0.99963045, -0.74025726, 0.056134462, -0.01826781)
+shape = SubResource("CapsuleShape3D_5ov36")
+debug_color = Color(0, 0.55, 0.34833327, 1)
 
 [node name="AnimationPlayer" parent="Head/arms" index="1"]
 libraries = {
@@ -3355,6 +3518,11 @@ target_position = Vector3(0, -0.5, 0)
 stream = SubResource("AudioStreamRandomizer_bcxd0")
 volume_db = -10.0
 
+[node name="LMBDebounce" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="body_entered" from="Head/arms/CharacterArmature/Skeleton3D/BoneAttachment3D/Hitbox" to="." method="_on_hitbox_body_entered"]
 [connection signal="timeout" from="TimeDamage" to="." method="_on_time_damage_timeout"]
 
 [editable path="Head/arms"]
+[editable path="Head/arms/CharacterArmature/Skeleton3D/BoneAttachment3D/bladeofmidas"]

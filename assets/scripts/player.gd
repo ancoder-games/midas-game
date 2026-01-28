@@ -18,6 +18,10 @@ class_name Player
 @export var screen_effects_anim: AnimationPlayer
 @export var footsteps_audio: AudioStreamPlayer3D
 @export var surface_cast: RayCast3D
+@export var viewmodel_anim: AnimationPlayer
+
+var slash_type: int = 1
+var hit_this_attack: bool = false
 
 signal health_changed(new: float)
 signal died
@@ -51,6 +55,10 @@ func _ready() -> void:
 	Global.next_room.connect(_on_next_room)
 	Global.game_over.connect(_on_game_over)
 	Global.next_room_ready.connect(_on_next_room_ready)
+
+	viewmodel_anim.animation_finished.connect(func(_name: String) -> void:
+		hit_this_attack = false
+	)
 
 func _on_game_over() -> void:
 	queue_free.call_deferred()
@@ -131,7 +139,35 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, speed)
 		velocity.z = move_toward(velocity.z, 0, speed)
 
+	# Handle Sword
+	if is_not_attacking():
+		if Input.is_action_just_pressed("LMB"):
+			slash_type = - slash_type
+			viewmodel_anim.play("CharacterArmature|Sword_Slash%d" % (1 if slash_type == 1 else 2))
+		else:
+			viewmodel_anim.play("CharacterArmature|Sword_Idle")
+
 	move_and_slide()
 
 func _on_time_damage_timeout() -> void:
 	health -= 5
+
+func is_not_attacking() -> bool:
+	return not viewmodel_anim.is_playing() or viewmodel_anim.current_animation == "CharacterArmature|Sword_Idle"
+
+func _on_hitbox_body_entered(body: Node3D) -> void:
+	if body is Enemy and not is_not_attacking():
+		var enemy: Enemy = body
+		if enemy.was_damaged_this_attack:
+			return
+		enemy.health -= 1
+		hit_this_attack = true
+
+func try_freeze_frame() -> void:
+	if hit_this_attack:
+		freeze_frame(0.2)
+
+func freeze_frame(duration: float) -> void:
+	Engine.time_scale = 0.01
+	await get_tree().create_timer(duration, true, false, true).timeout
+	Engine.time_scale = 1

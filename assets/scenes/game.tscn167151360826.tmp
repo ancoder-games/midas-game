@@ -1,0 +1,74 @@
+[gd_scene load_steps=13 format=3 uid="uid://ccf2o0b4fnwoh"]
+
+[ext_resource type="Shader" uid="uid://73ppbfl2ik0g" path="res://assets/shaders/posterization.gdshader" id="1_cb5na"]
+[ext_resource type="Script" uid="uid://bqqo6h1yei21c" path="res://assets/scripts/game.gd" id="1_j62u1"]
+[ext_resource type="PackedScene" uid="uid://cl2leyp30s4k2" path="res://assets/prefabs/hud.tscn" id="2_dis88"]
+[ext_resource type="PackedScene" uid="uid://5xwvko6omdvv" path="res://assets/prefabs/player.tscn" id="3_5gf0t"]
+[ext_resource type="PackedScene" uid="uid://cn3h1y36haqxu" path="res://assets/prefabs/room.tscn" id="4_cb5na"]
+
+[sub_resource type="Gradient" id="Gradient_5aext"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_3w2km"]
+gradient = SubResource("Gradient_5aext")
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_wfsp4"]
+panorama = SubResource("GradientTexture1D_3w2km")
+
+[sub_resource type="Sky" id="Sky_j62u1"]
+sky_material = SubResource("PanoramaSkyMaterial_wfsp4")
+
+[sub_resource type="Environment" id="Environment_dis88"]
+background_mode = 2
+sky = SubResource("Sky_j62u1")
+tonemap_mode = 1
+tonemap_white = 1.2
+glow_enabled = true
+glow_intensity = 0.4
+glow_strength = 0.0
+glow_bloom = 0.2
+fog_light_color = Color(0.58999455, 0.4778425, 0, 1)
+fog_light_energy = 0.5
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.06
+volumetric_fog_albedo = Color(0.77, 0.6288333, 0, 1)
+volumetric_fog_emission = Color(0.98, 0.8003333, 0, 1)
+volumetric_fog_emission_energy = 0.1
+adjustment_enabled = true
+adjustment_brightness = 1.2
+adjustment_contrast = 0.9
+adjustment_saturation = 1.2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dis88"]
+render_priority = 0
+shader = ExtResource("1_cb5na")
+
+[sub_resource type="QuadMesh" id="QuadMesh_5gf0t"]
+material = SubResource("ShaderMaterial_dis88")
+flip_faces = true
+size = Vector2(2, 2)
+
+[node name="Game" type="Node3D"]
+script = ExtResource("1_j62u1")
+room = ExtResource("4_cb5na")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_dis88")
+
+[node name="PostProcessing" type="MeshInstance3D" parent="WorldEnvironment"]
+extra_cull_margin = 16384.0
+mesh = SubResource("QuadMesh_5gf0t")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="HUD" parent="CanvasLayer" instance=ExtResource("2_dis88")]
+
+[node name="Player" parent="." instance=ExtResource("3_5gf0t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3928477, 0)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+omni_range = 23.551071

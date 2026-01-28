@@ -4,6 +4,24 @@ class_name Enemy
 @export_category("References")
 @export var anim: AnimationPlayer
 
+@export_category("Stats")
+@export var health: int = 4:
+	set(value):
+		if was_damaged_this_attack:
+			return
+		was_damaged_this_attack = true
+		if health <= 0:
+			died()
+		health = value
+		await Player.instance.viewmodel_anim.animation_finished
+		was_damaged_this_attack = false
+
+func died() -> void:
+	Player.instance.health += 20
+	queue_free()
+
+var was_damaged_this_attack: bool = false
+
 func play_anim(p_name: StringName) -> void:
 	if anim.current_animation == p_name:
 		return
