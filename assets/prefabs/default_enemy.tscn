@@ -982,7 +982,7 @@ _data = {
 
 [node name="Enemy" type="CharacterBody3D" node_paths=PackedStringArray("player_detector", "anim")]
 collision_layer = 8
-collision_mask = 13
+collision_mask = 5
 script = ExtResource("1_jsjcl")
 player_detector = NodePath("PlayerDetection")
 anim = NodePath("enemy/AnimationPlayer")

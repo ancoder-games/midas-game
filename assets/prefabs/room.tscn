@@ -1,19 +1,19 @@
-[gd_scene load_steps=8 format=3 uid="uid://cn3h1y36haqxu"]
+[gd_scene load_steps=7 format=3 uid="uid://cn3h1y36haqxu"]
 
 [ext_resource type="Script" uid="uid://b17corxmxjdyc" path="res://assets/scripts/room.gd" id="1_l1wan"]
 [ext_resource type="Resource" uid="uid://cnsyakq0bxefb" path="res://assets/surfaces/stone.tres" id="3_fe4oy"]
 [ext_resource type="PackedScene" uid="uid://xqpl06aeycr6" path="res://assets/prefabs/door.tscn" id="3_l1wan"]
 [ext_resource type="PackedScene" uid="uid://b7yybc86esf5m" path="res://addons/kenney-dungeon/template-floor.glb" id="4_fe4oy"]
-[ext_resource type="PackedScene" uid="uid://hhsdqbsgti1j" path="res://assets/prefabs/default_enemy.tscn" id="5_o311a"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_owxsf"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_owxsf"]
 size = Vector3(7, 5, 1)
 
-[node name="Room" type="Node3D" node_paths=PackedStringArray("spawn")]
+[node name="Room" type="Node3D" node_paths=PackedStringArray("spawn", "enemy_spawn")]
 script = ExtResource("1_l1wan")
 spawn = NodePath("Spawn")
+enemy_spawn = NodePath("EnemySpawn")
 
 [node name="Floor" type="StaticBody3D" parent="."]
 metadata/surface = ExtResource("3_fe4oy")
@@ -96,4 +96,19 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.5
 [node name="Spawn" type="Marker3D" parent="."]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4, 0.13038921, 0)
 
-[node name="Enemy" parent="." instance=ExtResource("5_o311a")]
+[node name="EnemySpawn" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="Marker3D" type="Marker3D" parent="EnemySpawn"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+
+[node name="Marker3D2" type="Marker3D" parent="EnemySpawn"]
+
+[node name="Marker3D3" type="Marker3D" parent="EnemySpawn"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0)
+
+[node name="Marker3D4" type="Marker3D" parent="EnemySpawn"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+
+[node name="Marker3D5" type="Marker3D" parent="EnemySpawn"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)

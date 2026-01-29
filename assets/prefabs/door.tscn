@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bo48qb0yk4mue" path="res://addons/quaternius-dungeon/Arch_Door.fbx" id="4_vt5sa"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_vy2yy"]
-size = Vector3(4, 5, 1.2675781)
+size = Vector3(4, 5, 1.5)
 
 [node name="Door" type="Node3D"]
 

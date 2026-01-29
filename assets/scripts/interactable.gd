@@ -10,3 +10,5 @@ func _ready() -> void:
 	collision_mask = 0
 
 @abstract func _on_interacted()
+func is_enabled() -> bool:
+	return enabled

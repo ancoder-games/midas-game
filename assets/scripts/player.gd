@@ -19,19 +19,27 @@ class_name Player
 @export var footsteps_audio: AudioStreamPlayer3D
 @export var surface_cast: RayCast3D
 @export var viewmodel_anim: AnimationPlayer
+@export var RMB_debounce_timer: Timer
+
+var upgrade_speed: float = 1.0
+var upgrade_resistance: float = 1.0
+
+var enabled = true
 
 var slash_type: int = 1
-var hit_this_attack: bool = false
 
 signal health_changed(new: float)
 signal died
 var health: float = 100:
 	set(value):
 		health_changed.emit(value)
-		health = value
+		# Apply resistance upgrade
+		health = value / upgrade_resistance
 		if health <= 0:
 			health = 0
 			died.emit()
+			# Make sure that player can't kill anymore enemies.
+			enabled = false
 
 		if health > 100:
 			health = 100
@@ -56,10 +64,6 @@ func _ready() -> void:
 	Global.game_over.connect(_on_game_over)
 	Global.next_room_ready.connect(_on_next_room_ready)
 
-	viewmodel_anim.animation_finished.connect(func(_name: String) -> void:
-		hit_this_attack = false
-	)
-
 func _on_game_over() -> void:
 	queue_free.call_deferred()
 
@@ -81,7 +85,9 @@ func _input(event: InputEvent) -> void:
 		head.rotation.x = clampf(head.rotation.x, -deg_to_rad(70), deg_to_rad(70))
 
 func _process(delta: float) -> void:
-	health -= delta
+	# Drain health every frame
+	health -= delta * 0.5
+
 	camera.fov = lerp(camera.fov, target_fov, delta * 20)
 
 func _physics_process(delta: float) -> void:
@@ -89,9 +95,12 @@ func _physics_process(delta: float) -> void:
 	if OS.is_debug_build() and Input.is_action_just_pressed("quit"):
 		get_tree().quit()
 
+	if not enabled:
+		return
+
 	# Interactions
 	var interactive: Node3D = interaction_raycast.get_collider()
-	if interactive and interactive is Interactable and (interactive as Interactable).enabled: # and (interactive as Interactable).enabled:
+	if interactive and interactive is Interactable and (interactive as Interactable).is_enabled(): # and (interactive as Interactable).enabled:
 		var i: Interactable = interactive
 		InteractionManager.change_interaction_label(true, i.interact_text)
 		if Input.is_action_just_pressed("interact"):
@@ -115,7 +124,9 @@ func _physics_process(delta: float) -> void:
 			footsteps_audio.stream = surface.footstep_jump
 			footsteps_audio.play()
 
-		health -= 10
+		# Drain health on jump
+		health -= 1
+
 		velocity.y = jump_velocity
 
 	# Get the input direction and handle the movement/deceleration.
@@ -124,11 +135,13 @@ func _physics_process(delta: float) -> void:
 	var direction: Vector3 = (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 
 	var sprinting: bool = Input.is_action_pressed("sprint")
-	var speed: float = walk_speed if not sprinting else sprint_speed
+	var speed: float = (walk_speed if not sprinting else sprint_speed) * upgrade_speed
 
 	target_fov = default_fov if not sprinting else (sprint_multiplier * default_fov)
 	
 	if direction:
+		# Drain health on walk
+		health -= 0.03
 		if is_on_floor() and surface and not footsteps_audio.playing:
 			footsteps_audio.stream = surface.footstep_walk if not sprinting else surface.footstep_sprint
 			footsteps_audio.play()
@@ -139,18 +152,24 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, speed)
 		velocity.z = move_toward(velocity.z, 0, speed)
 
-	# Handle Sword
+	# Handle Sword LMB
 	if is_not_attacking():
 		if Input.is_action_just_pressed("LMB"):
+			# Drain health on sword
+			health -= 1
+
 			slash_type = - slash_type
 			viewmodel_anim.play("CharacterArmature|Sword_Slash%d" % (1 if slash_type == 1 else 2))
 		else:
 			viewmodel_anim.play("CharacterArmature|Sword_Idle")
 
-	move_and_slide()
+	# Handle Sword RMB
+	if is_not_attacking() and RMB_debounce_timer.is_stopped():
+		if Input.is_action_just_pressed("RMB"):
+			RMB_debounce_timer.start()
+			velocity += (-transform.basis.z * Vector3.ONE).normalized() * 50
 
-func _on_time_damage_timeout() -> void:
-	health -= 5
+	move_and_slide()
 
 func is_not_attacking() -> bool:
 	return not viewmodel_anim.is_playing() or viewmodel_anim.current_animation == "CharacterArmature|Sword_Idle"
@@ -161,11 +180,6 @@ func _on_hitbox_body_entered(body: Node3D) -> void:
 		if enemy.was_damaged_this_attack:
 			return
 		enemy.health -= 1
-		hit_this_attack = true
-
-func try_freeze_frame() -> void:
-	if hit_this_attack:
-		freeze_frame(0.2)
 
 func freeze_frame(duration: float) -> void:
 	Engine.time_scale = 0.01

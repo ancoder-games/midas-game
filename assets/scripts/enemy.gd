@@ -18,6 +18,7 @@ class_name Enemy
 
 func died() -> void:
 	Player.instance.health += 20
+	Global.enemy_died.emit()
 	queue_free()
 
 var was_damaged_this_attack: bool = false

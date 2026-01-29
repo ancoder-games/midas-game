@@ -27,8 +27,8 @@ func _physics_process(delta: float) -> void:
 	elif state == States.Attacking:
 		play_anim("Bash")
 	if state != States.Walking:
-		velocity = Vector3.ZERO
-
+		velocity.x = 0
+		velocity.z = 0
 	move_and_slide()
 
 func _on_recalculate_direction() -> void:
