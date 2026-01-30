@@ -17,7 +17,7 @@ class_name Enemy
 		was_damaged_this_attack = false
 
 func died() -> void:
-	Player.instance.health += 20
+	Player.instance.health += 20 * Player.instance.upgrade_reaping
 	Global.enemy_died.emit()
 	queue_free()
 

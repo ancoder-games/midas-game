@@ -1,8 +1,9 @@
-[gd_scene load_steps=31 format=3 uid="uid://5xwvko6omdvv"]
+[gd_scene load_steps=32 format=3 uid="uid://5xwvko6omdvv"]
 
 [ext_resource type="Script" uid="uid://efdxo3t38ogm" path="res://assets/scripts/player.gd" id="1_bcxd0"]
 [ext_resource type="PackedScene" uid="uid://bru5rnex5jl5r" path="res://assets/art/models/arms.fbx" id="2_8cprv"]
 [ext_resource type="PackedScene" uid="uid://b48y3tuiyk0rp" path="res://assets/art/models/bladeofmidas.glb" id="3_5ov36"]
+[ext_resource type="PackedScene" uid="uid://drk006j5drxus" path="res://assets/prefabs/upgrade_selector.tscn" id="4_6rjsx"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_cb5na"]
 radius = 0.25
@@ -3248,7 +3249,7 @@ _data = {
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_bcxd0"]
 
-[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("head", "camera", "interaction_raycast", "screen_effects_anim", "footsteps_audio", "surface_cast", "viewmodel_anim", "RMB_debounce_timer")]
+[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("head", "camera", "interaction_raycast", "screen_effects_anim", "footsteps_audio", "surface_cast", "viewmodel_anim", "RMB_debounce_timer", "upgrade_ui")]
 collision_layer = 4
 collision_mask = 9
 script = ExtResource("1_bcxd0")
@@ -3260,6 +3261,8 @@ footsteps_audio = NodePath("SurfaceCast/Footsteps")
 surface_cast = NodePath("SurfaceCast")
 viewmodel_anim = NodePath("Head/arms/AnimationPlayer")
 RMB_debounce_timer = NodePath("RMBDebounce")
+upgrade_ui = NodePath("ScreenEffects/UpgradeUI")
+upgrade_selector = ExtResource("4_6rjsx")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -3481,6 +3484,14 @@ color = Color(0, 0, 0, 0)
 libraries = {
 &"": SubResource("AnimationLibrary_8cprv")
 }
+
+[node name="UpgradeUI" type="Control" parent="ScreenEffects"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="SurfaceCast" type="RayCast3D" parent="."]
 target_position = Vector3(0, -0.5, 0)

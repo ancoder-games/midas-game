@@ -20,9 +20,19 @@ class_name Player
 @export var surface_cast: RayCast3D
 @export var viewmodel_anim: AnimationPlayer
 @export var RMB_debounce_timer: Timer
+@export var upgrade_ui: Control
+@export var upgrade_selector: PackedScene
+
+var current_upgrade_selector: UpgradeSelector
 
 var upgrade_speed: float = 1.0
 var upgrade_resistance: float = 1.0
+var upgrade_reaping: float = 1.0
+var upgrade_dexterity: float = 1.0:
+	set(value):
+		upgrade_dexterity = value
+
+		viewmodel_anim.speed_scale = upgrade_dexterity
 
 var enabled = true
 
@@ -63,6 +73,13 @@ func _ready() -> void:
 	Global.next_room.connect(_on_next_room)
 	Global.game_over.connect(_on_game_over)
 	Global.next_room_ready.connect(_on_next_room_ready)
+	Global.room_clear.connect(_on_room_clear)
+
+func _on_room_clear() -> void:
+	enabled = false
+	# WHY I do this but too late now...
+	current_upgrade_selector = upgrade_selector.instantiate()
+	upgrade_ui.add_child(current_upgrade_selector)
 
 func _on_game_over() -> void:
 	queue_free.call_deferred()
