@@ -48,7 +48,7 @@ input_name = "uv"
 parameter_name = "Progress"
 hint = 2
 max = 1.2
-step = 0.0
+step = 0.01
 
 [resource]
 code = "shader_type spatial;
@@ -57,7 +57,7 @@ render_mode blend_mix, depth_draw_opaque, depth_test_default, cull_disabled, dif
 uniform vec4 Albedo : source_color;
 uniform sampler2D tex_frg_5;
 uniform vec4 LightColor : source_color;
-uniform float Progress : hint_range(0.0, 1.20000004768372, 0.0);
+uniform float Progress : hint_range(0.0, 1.20000004768372, 0.00999999977648);
 
 
 

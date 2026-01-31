@@ -84,8 +84,7 @@ mesh = SubResource("QuadMesh_5gf0t")
 
 [node name="HUD" parent="CanvasLayer" instance=ExtResource("2_dis88")]
 
-[node name="Player" parent="." instance=ExtResource("3_5gf0t")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3928477, 0)
-
 [node name="OmniLight3D" type="OmniLight3D" parent="."]
 omni_range = 23.551071
+
+[node name="Player" parent="." instance=ExtResource("3_5gf0t")]

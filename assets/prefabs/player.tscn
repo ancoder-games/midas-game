@@ -3425,13 +3425,16 @@ bones/55/position = Vector3(1.7022249e-07, 0.048120208, 1.4887595e-08)
 bones/55/rotation = Quaternion(-0.62650836, -0.009964733, 0.16140154, 0.76245505)
 bones/55/scale = Vector3(1, 0.9999999, 0.99999994)
 
+[node name="Arms" parent="Head/arms/CharacterArmature/Skeleton3D" index="0"]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0, 0)
+
 [node name="BoneAttachment3D" type="BoneAttachment3D" parent="Head/arms/CharacterArmature/Skeleton3D" index="1"]
 transform = Transform3D(-0.40558308, 0.19972128, -0.89197224, -0.53476864, -0.8432484, 0.054349676, -0.74129915, 0.49904218, 0.44881207, -0.3764308, -0.48085305, -0.18664211)
 bone_name = "Wrist.R"
 bone_idx = 32
 
 [node name="bladeofmidas" parent="Head/arms/CharacterArmature/Skeleton3D/BoneAttachment3D" instance=ExtResource("3_5ov36")]
-transform = Transform3D(0.07946109, -0.9968357, 0.0022600682, 0.93872297, 0.075591035, 0.3362825, -0.33538926, -0.024599595, 0.9417587, 0.035951853, 0.15445113, -0.065481186)
+transform = Transform3D(0.0794611, -0.99683565, 0.0022600219, 0.93872297, 0.07559103, 0.33628243, -0.33538926, -0.024599522, 0.9417587, 0.17411375, 0.2500975, -0.06644642)
 
 [node name="Cube" parent="Head/arms/CharacterArmature/Skeleton3D/BoneAttachment3D/bladeofmidas" index="0"]
 surface_material_override/0 = SubResource("StandardMaterial3D_dyjkh")

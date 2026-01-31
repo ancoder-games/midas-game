@@ -5,7 +5,7 @@ class_name Enemy
 @export var anim: AnimationPlayer
 
 @export_category("Stats")
-@export var health: int = 4:
+@export var health: float = 4:
 	set(value):
 		if was_damaged_this_attack:
 			return

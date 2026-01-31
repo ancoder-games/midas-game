@@ -30,6 +30,7 @@ var upgrade_speed: float = 1.0
 var upgrade_resistance: float = 1.0
 var upgrade_strength: float = 1.0
 var upgrade_reaping: float = 1.0
+var upgrade_dash_damage: float = 1.0
 var upgrade_dexterity: float = 1.0:
 	set(value):
 		upgrade_dexterity = value
@@ -37,6 +38,9 @@ var upgrade_dexterity: float = 1.0:
 		viewmodel_anim.speed_scale = upgrade_dexterity
 
 var enabled = true
+var is_dashing: bool:
+	get():
+		return not dash_timer.is_stopped()
 
 var slash_type: int = 1
 
@@ -165,7 +169,7 @@ func _physics_process(delta: float) -> void:
 
 	target_fov = default_fov if not sprinting else (sprint_multiplier * default_fov)
 
-	if dash_timer.is_stopped():
+	if not is_dashing:
 		if direction:
 			# Drain health on walk
 			health -= 0.03
@@ -194,8 +198,12 @@ func _physics_process(delta: float) -> void:
 	if is_not_attacking() and RMB_debounce_timer.is_stopped():
 		if Input.is_action_just_pressed("RMB"):
 			RMB_debounce_timer.start()
-			velocity = (-transform.basis.z * Vector3.ONE).normalized() * 25
 			dash_timer.start()
+			target_fov = 90
+			velocity = (-transform.basis.z * Vector3.ONE).normalized() * 25
+
+	if target_fov == 90 and not is_dashing:
+		target_fov = default_fov
 
 	move_and_slide()
 

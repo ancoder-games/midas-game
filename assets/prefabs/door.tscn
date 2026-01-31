@@ -1,26 +1,59 @@
-[gd_scene load_steps=6 format=3 uid="uid://xqpl06aeycr6"]
+[gd_scene load_steps=9 format=3 uid="uid://xqpl06aeycr6"]
 
-[ext_resource type="PackedScene" uid="uid://dxbiudvtulyum" path="res://addons/kenney-dungeon/gate-door.glb" id="1_7io3u"]
+[ext_resource type="PackedScene" uid="uid://gsqaald4c3uu" path="res://addons/quaternius-dungeon/Arch.fbx" id="1_joggq"]
 [ext_resource type="Script" uid="uid://ct364l5b1x07c" path="res://assets/scripts/door.gd" id="2_vy2yy"]
 [ext_resource type="AudioStream" uid="uid://b2hur0i63vcag" path="res://assets/sfx/Household_Door_Wood_Open_Stereo.wav" id="3_1j1lv"]
-[ext_resource type="PackedScene" uid="uid://bo48qb0yk4mue" path="res://addons/quaternius-dungeon/Arch_Door.fbx" id="4_vt5sa"]
+[ext_resource type="PackedScene" uid="uid://ducd5b6m2ui7n" path="res://addons/quaternius-dungeon/Arch_Door_bottompivot.fbx" id="4_vt5sa"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_vy2yy"]
 size = Vector3(4, 5, 1.5)
 
+[sub_resource type="Animation" id="Animation_vt5sa"]
+resource_name = "open"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Arch_Door_bottompivot:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.23333333, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-2.0943952, 0, 0), Vector3(-1.5707964, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_joggq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Arch_Door_bottompivot:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_joggq"]
+_data = {
+&"RESET": SubResource("Animation_joggq"),
+&"open": SubResource("Animation_vt5sa")
+}
+
 [node name="Door" type="Node3D"]
 
-[node name="gate-door2" parent="." instance=ExtResource("1_7io3u")]
-visible = false
-
-[node name="door" parent="gate-door2/gate-door" index="0"]
-transform = Transform3D(1, 0, -3.8754095e-16, 0, 1, 0, 3.8754095e-16, 0, 1, 1.5, 0, 2.9832021e-09)
+[node name="Arch" parent="." instance=ExtResource("1_joggq")]
 
 [node name="InteractableDoor" type="StaticBody3D" parent="." node_paths=PackedStringArray("anim", "audio")]
 collision_layer = 2
 collision_mask = 0
 script = ExtResource("2_vy2yy")
-anim = NodePath("../gate-door2/AnimationPlayer")
+anim = NodePath("../AnimationPlayer")
 audio = NodePath("../DoorSound")
 interact_text = "[E] to open door"
 
@@ -32,6 +65,9 @@ shape = SubResource("BoxShape3D_vy2yy")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 stream = ExtResource("3_1j1lv")
 
-[node name="Arch_Door" parent="." instance=ExtResource("4_vt5sa")]
+[node name="Arch_Door_bottompivot" parent="." instance=ExtResource("4_vt5sa")]
 
-[editable path="gate-door2"]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_joggq")
+}

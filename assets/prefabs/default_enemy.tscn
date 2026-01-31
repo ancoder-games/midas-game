@@ -1036,12 +1036,13 @@ _data = {
 &"spawn": SubResource("Animation_gbkt2")
 }
 
-[node name="Enemy" type="CharacterBody3D" node_paths=PackedStringArray("player_detector", "spawn_anim", "anim")]
+[node name="Enemy" type="CharacterBody3D" node_paths=PackedStringArray("player_detector", "spawn_anim", "KBT", "anim")]
 collision_layer = 8
 collision_mask = 5
 script = ExtResource("1_jsjcl")
 player_detector = NodePath("PlayerDetection")
 spawn_anim = NodePath("SpawnPlayer")
+KBT = NodePath("KBT")
 anim = NodePath("enemy/AnimationPlayer")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
@@ -1109,5 +1110,11 @@ playback_default_blend_time = 0.5
 libraries = {
 &"": SubResource("AnimationLibrary_au1u2")
 }
+
+[node name="KBT" type="Timer" parent="."]
+wait_time = 0.1
+one_shot = true
+
+[connection signal="body_entered" from="PlayerDetection" to="." method="_on_player_detection_body_entered"]
 
 [editable path="enemy"]
