@@ -1,7 +1,8 @@
-[gd_scene load_steps=11 format=3 uid="uid://hhsdqbsgti1j"]
+[gd_scene load_steps=16 format=3 uid="uid://hhsdqbsgti1j"]
 
 [ext_resource type="PackedScene" uid="uid://bcc18u4ygmcdx" path="res://assets/art/models/enemy.glb" id="1_hlpi3"]
 [ext_resource type="Script" uid="uid://cbwo8c7c2dncw" path="res://assets/scripts/default_enemy.gd" id="1_jsjcl"]
+[ext_resource type="Shader" uid="uid://coobpagj2do6p" path="res://assets/shaders/spawn.tres" id="3_84usq"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hlpi3"]
 radius = 0.25
@@ -9,6 +10,13 @@ height = 1.9691162
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jsjcl"]
 size = Vector3(2, 2, 2)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h65nn"]
+render_priority = 0
+shader = ExtResource("3_84usq")
+shader_parameter/Albedo = Color(0.90659255, 0.8013027, 0, 1)
+shader_parameter/LightColor = Color(1, 1, 1, 1)
+shader_parameter/Progress = 0.0
 
 [sub_resource type="Animation" id="Animation_jsjcl"]
 resource_name = "Bash"
@@ -497,6 +505,21 @@ tracks/32/interp = 1
 tracks/32/loop_wrap = true
 tracks/32/keys = PackedFloat32Array(0, 1, 0.27598697, 0.06725203, -0.030444995, 0.9583222, 0.53333336, 1, 0.27598733, 0.067251585, -0.03044335, 0.9583222, 0.56666666, 1, 0.28063455, 0.06545273, -0.030502355, 0.9570945, 0.6, 1, 0.3221421, 0.058357712, -0.02761221, 0.9444874, 0.6333333, 1, 0.40040347, 0.06970646, -0.0156213865, 0.91355026, 0.6666667, 1, 0.48359483, 0.07260242, 0.0030158788, 0.8722705, 0.7, 1, 0.5356117, 0.07869057, 0.016417958, 0.84062976, 0.73333335, 1, 0.5553096, 0.07894415, 0.020708572, 0.8276293, 0.76666665, 1, 0.56283027, 0.07567894, 0.02144686, 0.82282126, 0.8, 1, 0.5679944, 0.07292678, 0.02011574, 0.81954837, 0.8333333, 1, 0.570366, 0.079799324, 0.015645484, 0.81735545, 0.8666667, 1, 0.57086986, 0.09234152, 0.009362452, 0.8157776, 0.9, 1, 0.57017934, 0.10896745, 0.002650563, 0.8142571, 0.93333334, 1, 0.56852674, 0.1271335, -0.0043137292, 0.8127705, 0.96666664, 1, 0.5663796, 0.14464064, -0.011128679, 0.81127644, 1, 1, 0.5643768, 0.15952857, -0.017234229, 0.80977315, 1.0333333, 1, 0.5631136, 0.17028551, -0.021796105, 0.80835074, 1.0666667, 1, 0.5630451, 0.17663719, -0.024604037, 0.80695367, 1.1, 1, 0.5638205, 0.18041559, -0.026336983, 0.80552036, 1.1333333, 1, 0.5651258, 0.18218647, -0.027225606, 0.80417645, 1.1666666, 1, 0.5666606, 0.18234019, -0.02743764, 0.8030536, 1.2, 1, 0.56812775, 0.18127877, -0.027130324, 0.8022673, 1.2333333, 1, 0.56923115, 0.17941934, -0.026441477, 0.8019261, 1.2666667, 1, 0.56966925, 0.17718403, -0.025506774, 0.80214226, 1.3, 1, 0.56915194, 0.174977, -0.024470212, 0.8030257, 1.3333334, 1, 0.5674108, 0.17321482, -0.023479225, 0.80466783, 1.3666667, 1, 0.56417173, 0.17224318, -0.022742467, 0.80717117, 1.4, 1, 0.5574646, 0.17190199, -0.02234708, 0.8119012, 1.4333333, 1, 0.5479991, 0.17073934, -0.022133755, 0.818569, 1.4666667, 1, 0.53940415, 0.16791369, -0.022089435, 0.82483953, 1.5, 1, 0.51532435, 0.15364783, -0.021745421, 0.8428288, 1.5333333, 1, 0.4891744, 0.13212629, -0.021782361, 0.8618449, 1.5666667, 1, 0.46729326, 0.11407655, -0.022802489, 0.8764152, 1.6, 1, 0.44905868, 0.1015915, -0.022777464, 0.8874158, 1.6333333, 1, 0.43278193, 0.09061179, -0.020044038, 0.8967093, 1.6666666, 1, 0.4160665, 0.085800536, -0.015423147, 0.90514594, 1.7, 1, 0.3854551, 0.08786396, -0.016656207, 0.9183828, 1.7333333, 1, 0.34791562, 0.08261905, -0.021442406, 0.9336322, 1.7666667, 1, 0.32143056, 0.07219336, -0.02551437, 0.9438324, 1.8, 1, 0.296948, 0.06944363, -0.02809509, 0.9519507, 1.8333334, 1, 0.28617966, 0.0691834, -0.029031552, 0.95523405, 1.8666667, 1, 0.28402293, 0.06919201, -0.029217537, 0.9558712, 1.9, 1, 0.28125694, 0.06917998, -0.029448304, 0.95668256, 1.9333333, 1, 0.27940497, 0.06918788, -0.0295997, 0.95721984, 1.9666667, 1, 0.2789181, 0.06885698, -0.029727159, 0.9573817, 2, 1, 0.27753264, 0.06744765, -0.030193549, 0.95786995, 2.0333333, 1, 0.2761456, 0.06627893, -0.030601248, 0.95833933, 2.0666666, 1, 0.27526197, 0.06581829, -0.030787269, 0.9586193, 2.1333334, 1, 0.27422777, 0.065539934, -0.030932672, 0.9589301, 2.1666667, 1, 0.2746057, 0.065970734, -0.03078703, 0.95879704, 2.2, 1, 0.2753491, 0.06657138, -0.030568454, 0.9585493, 2.3333333, 1, 0.27602622, 0.067251824, -0.030437127, 0.9583112)
 
+[sub_resource type="Animation" id="Animation_g8q4g"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Armature/Skeleton3D/Cube:surface_material_override/0:shader_parameter/Progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
 [sub_resource type="Animation" id="Animation_h65nn"]
 resource_name = "Stomp"
 length = 1.8333334
@@ -968,9 +991,6 @@ tracks/32/interp = 1
 tracks/32/loop_wrap = true
 tracks/32/keys = PackedFloat32Array(0, 1, 0.27244407, 0.07208241, -0.020465862, 0.95924956, 0.2, 1, 0.27240598, 0.07208075, -0.02046901, 0.95926034, 0.23333333, 1, 0.2740638, 0.07215255, -0.02033429, 0.9587855, 0.26666668, 1, 0.2814899, 0.072472036, -0.019729707, 0.9566201, 0.3, 1, 0.29483214, 0.07303693, -0.018637083, 0.9525714, 0.33333334, 1, 0.3144514, 0.07384575, -0.017015023, 0.946244, 0.36666667, 1, 0.3461388, 0.07509628, -0.014355682, 0.9350628, 0.4, 1, 0.39731735, 0.07696428, -0.00995336, 0.914394, 0.43333334, 1, 0.4754194, 0.07942627, -0.002960558, 0.8761616, 0.46666667, 1, 0.49668998, 0.080008574, -0.0009937455, 0.8642319, 0.5, 1, 0.5401691, 0.1108136, 0.0131800445, 0.8341247, 0.53333336, 1, 0.5409849, 0.20722678, 0.011358081, 0.81502354, 0.56666666, 1, 0.4013074, 0.21911135, 0.0018268401, 0.8893477, 0.6, 1, 0.35429794, 0.1591946, -0.0013534778, 0.9214816, 0.6333333, 1, 0.34620276, 0.14372851, -0.0025006242, 0.9270812, 0.6666667, 1, 0.34892103, 0.14787541, -0.0018601031, 0.9254099, 0.73333335, 1, 0.3829685, 0.06278448, -0.012979972, 0.92153394, 0.76666665, 1, 0.32130715, 0.03614665, -0.02405882, 0.945979, 0.8, 1, 0.27264392, 0.07209109, -0.020449607, 0.9591924, 1.4333333, 1, 0.2724441, 0.07208245, -0.020465808, 0.95924944)
 
-[sub_resource type="Animation" id="Animation_g8q4g"]
-length = 0.001
-
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_g8q4g"]
 _data = {
 &"Bash": SubResource("Animation_jsjcl"),
@@ -980,11 +1000,48 @@ _data = {
 &"Walk": SubResource("Animation_jeyvv")
 }
 
-[node name="Enemy" type="CharacterBody3D" node_paths=PackedStringArray("player_detector", "anim")]
+[sub_resource type="Animation" id="Animation_gbkt2"]
+resource_name = "spawn"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("enemy/Armature/Skeleton3D/Cube:surface_material_override/0:shader_parameter/Progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.1999999731775999]
+}
+
+[sub_resource type="Animation" id="Animation_b7egd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("enemy/Armature/Skeleton3D/Cube:surface_material_override/0:shader_parameter/Progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_au1u2"]
+_data = {
+&"RESET": SubResource("Animation_b7egd"),
+&"spawn": SubResource("Animation_gbkt2")
+}
+
+[node name="Enemy" type="CharacterBody3D" node_paths=PackedStringArray("player_detector", "spawn_anim", "anim")]
 collision_layer = 8
 collision_mask = 5
 script = ExtResource("1_jsjcl")
 player_detector = NodePath("PlayerDetection")
+spawn_anim = NodePath("SpawnPlayer")
 anim = NodePath("enemy/AnimationPlayer")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
@@ -1039,10 +1096,18 @@ bones/21/rotation = Quaternion(-0.27442172, 0.022723366, 0.0050187847, 0.9613279
 bones/22/rotation = Quaternion(0.67005605, 0.06888149, 0.08821093, 0.73382497)
 bones/23/rotation = Quaternion(0.2645999, 0.07174009, -0.021100963, 0.9614547)
 
+[node name="Cube" parent="enemy/Armature/Skeleton3D" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_h65nn")
+
 [node name="AnimationPlayer" parent="enemy" index="1"]
 libraries = {
 &"": SubResource("AnimationLibrary_g8q4g")
 }
 playback_default_blend_time = 0.5
+
+[node name="SpawnPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_au1u2")
+}
 
 [editable path="enemy"]

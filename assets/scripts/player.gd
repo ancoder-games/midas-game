@@ -20,6 +20,7 @@ class_name Player
 @export var surface_cast: RayCast3D
 @export var viewmodel_anim: AnimationPlayer
 @export var RMB_debounce_timer: Timer
+@export var dash_timer: Timer
 @export var upgrade_ui: Control
 @export var upgrade_selector: PackedScene
 
@@ -27,6 +28,7 @@ var current_upgrade_selector: UpgradeSelector
 
 var upgrade_speed: float = 1.0
 var upgrade_resistance: float = 1.0
+var upgrade_strength: float = 1.0
 var upgrade_reaping: float = 1.0
 var upgrade_dexterity: float = 1.0:
 	set(value):
@@ -74,10 +76,15 @@ func _ready() -> void:
 	Global.game_over.connect(_on_game_over)
 	Global.next_room_ready.connect(_on_next_room_ready)
 	Global.room_clear.connect(_on_room_clear)
+	Global.upgrade_selected.connect(_on_upgrade_selected)
+
+func _on_upgrade_selected() -> void:
+	enabled = true
+	current_upgrade_selector.queue_free.call_deferred()
+	current_upgrade_selector = null
 
 func _on_room_clear() -> void:
 	enabled = false
-	# WHY I do this but too late now...
 	current_upgrade_selector = upgrade_selector.instantiate()
 	upgrade_ui.add_child(current_upgrade_selector)
 
@@ -102,8 +109,10 @@ func _input(event: InputEvent) -> void:
 		head.rotation.x = clampf(head.rotation.x, -deg_to_rad(70), deg_to_rad(70))
 
 func _process(delta: float) -> void:
+	if not enabled:
+		return
 	# Drain health every frame
-	health -= delta * 0.5
+	health -= delta * 0.5 * Global.current_room
 
 	camera.fov = lerp(camera.fov, target_fov, delta * 20)
 
@@ -155,19 +164,20 @@ func _physics_process(delta: float) -> void:
 	var speed: float = (walk_speed if not sprinting else sprint_speed) * upgrade_speed
 
 	target_fov = default_fov if not sprinting else (sprint_multiplier * default_fov)
-	
-	if direction:
-		# Drain health on walk
-		health -= 0.03
-		if is_on_floor() and surface and not footsteps_audio.playing:
-			footsteps_audio.stream = surface.footstep_walk if not sprinting else surface.footstep_sprint
-			footsteps_audio.play()
 
-		velocity.x = direction.x * speed
-		velocity.z = direction.z * speed
-	else:
-		velocity.x = move_toward(velocity.x, 0, speed)
-		velocity.z = move_toward(velocity.z, 0, speed)
+	if dash_timer.is_stopped():
+		if direction:
+			# Drain health on walk
+			health -= 0.03
+			if is_on_floor() and surface and not footsteps_audio.playing:
+				footsteps_audio.stream = surface.footstep_walk if not sprinting else surface.footstep_sprint
+				footsteps_audio.play()
+
+			velocity.x = direction.x * speed
+			velocity.z = direction.z * speed
+		else:
+			velocity.x = move_toward(velocity.x, 0, speed)
+			velocity.z = move_toward(velocity.z, 0, speed)
 
 	# Handle Sword LMB
 	if is_not_attacking():
@@ -184,7 +194,8 @@ func _physics_process(delta: float) -> void:
 	if is_not_attacking() and RMB_debounce_timer.is_stopped():
 		if Input.is_action_just_pressed("RMB"):
 			RMB_debounce_timer.start()
-			velocity += (-transform.basis.z * Vector3.ONE).normalized() * 50
+			velocity = (-transform.basis.z * Vector3.ONE).normalized() * 25
+			dash_timer.start()
 
 	move_and_slide()
 
@@ -196,7 +207,7 @@ func _on_hitbox_body_entered(body: Node3D) -> void:
 		var enemy: Enemy = body
 		if enemy.was_damaged_this_attack:
 			return
-		enemy.health -= 1
+		enemy.health -= int(1.0 * upgrade_strength)
 
 func freeze_frame(duration: float) -> void:
 	Engine.time_scale = 0.01

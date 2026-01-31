@@ -15,6 +15,20 @@ func _enter_tree() -> void:
 func _exit_tree() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
+func remove() -> void:
+	card1.enabled = false
+	card2.enabled = false
+	card3.enabled = false
+	card1.unreveal()
+	await get_tree().create_timer(0.2).timeout
+	card2.unreveal()
+	await get_tree().create_timer(0.2).timeout
+	card3.unreveal()
+	await get_tree().create_timer(0.5).timeout
+	anim.play("hide")
+	await anim.animation_finished
+	Global.upgrade_selected.emit()
+
 func upgrade_sequence() -> void:
 	anim.play("show")
 	await anim.animation_finished

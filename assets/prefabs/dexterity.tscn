@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://bc6qksvv8wlgg"]
+
+[ext_resource type="Texture2D" uid="uid://c7p0lmefchvoq" path="res://assets/art/textures/dexterity.svg" id="1_l8cdt"]
+[ext_resource type="Script" uid="uid://d3ffx7eegvyas" path="res://assets/scripts/dexterity.gd" id="2_q5ul3"]
+
+[sub_resource type="SystemFont" id="SystemFont_y57ty"]
+font_names = PackedStringArray("Calibri")
+font_weight = 800
+subpixel_positioning = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_dliqb"]
+font = SubResource("SystemFont_y57ty")
+font_size = 22
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 10
+shadow_color = Color(0, 0, 0, 1)
+
+[node name="Front" type="Sprite2D"]
+texture = ExtResource("1_l8cdt")
+script = ExtResource("2_q5ul3")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -83.0
+offset_top = 46.0
+offset_right = 83.0
+offset_bottom = 145.0
+text = "Swing faster"
+label_settings = SubResource("LabelSettings_dliqb")
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true

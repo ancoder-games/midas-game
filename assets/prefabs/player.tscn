@@ -3249,7 +3249,7 @@ _data = {
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_bcxd0"]
 
-[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("head", "camera", "interaction_raycast", "screen_effects_anim", "footsteps_audio", "surface_cast", "viewmodel_anim", "RMB_debounce_timer", "upgrade_ui")]
+[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("head", "camera", "interaction_raycast", "screen_effects_anim", "footsteps_audio", "surface_cast", "viewmodel_anim", "RMB_debounce_timer", "dash_timer", "upgrade_ui")]
 collision_layer = 4
 collision_mask = 9
 script = ExtResource("1_bcxd0")
@@ -3261,6 +3261,7 @@ footsteps_audio = NodePath("SurfaceCast/Footsteps")
 surface_cast = NodePath("SurfaceCast")
 viewmodel_anim = NodePath("Head/arms/AnimationPlayer")
 RMB_debounce_timer = NodePath("RMBDebounce")
+dash_timer = NodePath("DashTimer")
 upgrade_ui = NodePath("ScreenEffects/UpgradeUI")
 upgrade_selector = ExtResource("4_6rjsx")
 
@@ -3501,7 +3502,10 @@ stream = SubResource("AudioStreamRandomizer_bcxd0")
 volume_db = -10.0
 
 [node name="RMBDebounce" type="Timer" parent="."]
-wait_time = 1.5
+one_shot = true
+
+[node name="DashTimer" type="Timer" parent="."]
+wait_time = 0.2
 one_shot = true
 
 [connection signal="body_entered" from="Head/arms/CharacterArmature/Skeleton3D/BoneAttachment3D/Hitbox" to="." method="_on_hitbox_body_entered"]

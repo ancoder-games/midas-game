@@ -1,8 +1,9 @@
-[gd_scene load_steps=18 format=3 uid="uid://cqf1ktsteycja"]
+[gd_scene load_steps=22 format=3 uid="uid://cqf1ktsteycja"]
 
 [ext_resource type="Texture2D" uid="uid://djq6cclwo27sd" path="res://assets/art/textures/upgrade_back.svg" id="1_eyed6"]
 [ext_resource type="Script" uid="uid://mftt8go48fr6" path="res://assets/scripts/upgrade_card.gd" id="1_ypl3k"]
-[ext_resource type="PackedScene" uid="uid://bmtxkqdwl0dv4" path="res://assets/prefabs/reaping.tscn" id="3_ypl3k"]
+[ext_resource type="Shader" uid="uid://4d2dlq25dvpn" path="res://assets/shaders/dissolve.gdshader" id="2_0sj8l"]
+[ext_resource type="PackedScene" uid="uid://ki15h2gi8vjv" path="res://assets/prefabs/strength.tscn" id="3_ypl3k"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_eyed6"]
 
@@ -14,12 +15,24 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_clse2"]
 
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_wvry1"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_0sj8l"]
+noise = SubResource("FastNoiseLite_wvry1")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_clse2"]
+shader = ExtResource("2_0sj8l")
+shader_parameter/dissolve_texture = SubResource("NoiseTexture2D_0sj8l")
+shader_parameter/dissolve_value = 1.0
+shader_parameter/burn_size = 0.0999999977648
+shader_parameter/burn_color = Color(1, 0.8, 0, 1)
+
 [sub_resource type="Animation" id="Animation_wvry1"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Back:scale")
+tracks/0/path = NodePath("CanvasGroup/Back:scale")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -31,7 +44,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Back/Front:z_index")
+tracks/1/path = NodePath("CanvasGroup/Back/Front:z_index")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -43,14 +56,14 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Back:modulate")
+tracks/2/path = NodePath("CanvasGroup:material:shader_parameter/dissolve_value")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Color(1, 1, 1, 1)]
+"values": [1.0]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_0sj8l"]
@@ -63,7 +76,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Back:scale")
+tracks/0/path = NodePath("CanvasGroup/Back:scale")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -72,18 +85,6 @@ tracks/0/keys = {
 "update": 0,
 "values": [Vector2(1, 1)]
 }
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Back/Front:z_index")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [-1]
-}
 
 [sub_resource type="Animation" id="Animation_fpac0"]
 resource_name = "flip"
@@ -91,7 +92,7 @@ length = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Back:scale")
+tracks/0/path = NodePath("CanvasGroup/Back:scale")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -103,11 +104,11 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Back/Front:z_index")
+tracks/1/path = NodePath("CanvasGroup/Back/Front:z_index")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.3),
+"times": PackedFloat32Array(0, 0.31, 0.33333334),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [-1, -1, 0]
@@ -119,7 +120,7 @@ length = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Back:scale")
+tracks/0/path = NodePath("CanvasGroup/Back:scale")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -131,11 +132,11 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Back/Front:z_index")
+tracks/1/path = NodePath("CanvasGroup/Back/Front:z_index")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.3),
+"times": PackedFloat32Array(0, 0.31, 0.33333334),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [0, 0, -1]
@@ -147,7 +148,7 @@ length = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Back:scale")
+tracks/0/path = NodePath("CanvasGroup/Back:scale")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -163,7 +164,7 @@ length = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Back:scale")
+tracks/0/path = NodePath("CanvasGroup/Back:scale")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -175,26 +176,27 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_48ur4"]
 resource_name = "selected"
+length = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Back:modulate")
+tracks/0/path = NodePath("CanvasGroup:material:shader_parameter/dissolve_value")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
+"times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
+"values": [1.0, 0.0]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_wvry1"]
 _data = {
 &"RESET": SubResource("Animation_rjlel"),
+&"discard": SubResource("Animation_48ur4"),
 &"flip": SubResource("Animation_fpac0"),
 &"flip_reverse": SubResource("Animation_ypl3k"),
 &"hover": SubResource("Animation_clse2"),
-&"selected": SubResource("Animation_48ur4"),
 &"unhover": SubResource("Animation_0sj8l")
 }
 
@@ -205,7 +207,7 @@ offset_right = 8.0
 offset_bottom = 8.0
 script = ExtResource("1_ypl3k")
 anim = NodePath("AnimationPlayer")
-card = NodePath("Back/Front")
+card = NodePath("CanvasGroup/Back/Front/Front")
 
 [node name="Button" type="Button" parent="."]
 layout_mode = 0
@@ -220,10 +222,16 @@ theme_override_styles/hover = SubResource("StyleBoxEmpty_wvry1")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_0sj8l")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_clse2")
 
-[node name="Back" type="Sprite2D" parent="."]
+[node name="CanvasGroup" type="CanvasGroup" parent="."]
+material = SubResource("ShaderMaterial_clse2")
+
+[node name="Back" type="Sprite2D" parent="CanvasGroup"]
 texture = ExtResource("1_eyed6")
 
-[node name="Front" parent="Back" instance=ExtResource("3_ypl3k")]
+[node name="Front" type="Node2D" parent="CanvasGroup/Back"]
+z_index = -1
+
+[node name="Front" parent="CanvasGroup/Back/Front" instance=ExtResource("3_ypl3k")]
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

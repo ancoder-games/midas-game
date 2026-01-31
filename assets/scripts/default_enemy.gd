@@ -2,28 +2,39 @@ extends Enemy
 
 @export_category("References")
 @export var player_detector: Area3D
+@export var spawn_anim: AnimationPlayer
 
 @export_category("Movement Settings")
 @export var speed: float = 2.5
 
 enum States {
+	Spawning,
 	Walking,
 	Attacking,
 }
 
-var state: States = States.Walking
+var state: States = States.Spawning
+
+func _ready() -> void:
+	anim.play("Walk")
+	spawn_anim.play("spawn")
+	await get_tree().create_timer(0.7).timeout
+	state = States.Walking
 
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 	_on_recalculate_direction()
+
+	var diff_speed: float = min(speed + (0.1 * Global.current_room), 4)
+	anim.speed_scale = min(1 + (Global.current_room * 0.1), 3)
 
 	if state == States.Walking:
 		if player_detector.overlaps_body(Player.instance):
 			state = States.Attacking
 		var direction: Vector3 = (transform.basis * Vector3(0, 0, 1)).normalized()
 		play_anim("Walk")
-		velocity.x = direction.x * speed
-		velocity.z = direction.z * speed
+		velocity.x = direction.x * diff_speed
+		velocity.z = direction.z * diff_speed
 	elif state == States.Attacking:
 		play_anim("Bash")
 	if state != States.Walking:

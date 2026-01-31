@@ -11,6 +11,8 @@ signal next_room_ready
 signal room_clear
 # When enemy died
 signal enemy_died
+# when upgrade is selected
+signal upgrade_selected
 
 var current_room_spawn: Marker3D
 

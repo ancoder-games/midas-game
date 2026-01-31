@@ -42,9 +42,10 @@ func _next_room_proceed():
 	enemies_left = 0
 	current_wave = 0
 	Global.room_cleared = false
+	Global.next_room_ready.emit()
+	await get_tree().create_timer(1).timeout
 	# Spawn enemy
 	_spawn_enemies()
-	Global.next_room_ready.emit()
 
 func _pick_random_spawn() -> Vector3:
 	if Global.current_enemy_spawn_positions.size() == 0:

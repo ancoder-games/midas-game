@@ -1,0 +1,148 @@
+[gd_resource type="VisualShader" load_steps=15 format=3 uid="uid://coobpagj2do6p"]
+
+[sub_resource type="VisualShaderNodeColorParameter" id="VisualShaderNodeColorParameter_k1rlu"]
+parameter_name = "Albedo"
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_pdejk"]
+default_input_values = [0, 0.0, 1, 0.2]
+
+[sub_resource type="VisualShaderNodeStep" id="VisualShaderNodeStep_k1rlu"]
+default_input_values = [0, Quaternion(0, 0, 0, 0), 1, Quaternion(0, 0, 0, 0)]
+op_type = 5
+
+[sub_resource type="VisualShaderNodeColorParameter" id="VisualShaderNodeColorParameter_tg5wl"]
+parameter_name = "LightColor"
+
+[sub_resource type="VisualShaderNodeMix" id="VisualShaderNodeMix_ebmvc"]
+default_input_values = [0, Quaternion(0, 0, 0, 0), 1, Quaternion(1, 1, 1, 1), 2, Quaternion(0.5, 0.5, 0.5, 0.5)]
+op_type = 5
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_5ne56"]
+default_input_values = [0, 0.9, 1, 0.0]
+operator = 1
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_kxtif"]
+constant = 1.0
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_mbog0"]
+constant = 0.23
+
+[sub_resource type="Gradient" id="Gradient_qq0ur"]
+offsets = PackedFloat32Array(0.18130311, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_k1rlu"]
+frequency = 0.0045
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_tg5wl"]
+noise = SubResource("FastNoiseLite_k1rlu")
+color_ramp = SubResource("Gradient_qq0ur")
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_ebmvc"]
+expanded_output_ports = [0]
+texture = SubResource("NoiseTexture2D_tg5wl")
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_ebmvc"]
+input_name = "uv"
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_pdejk"]
+parameter_name = "Progress"
+hint = 2
+max = 1.2
+step = 0.0
+
+[resource]
+code = "shader_type spatial;
+render_mode blend_mix, depth_draw_opaque, depth_test_default, cull_disabled, diffuse_lambert, specular_schlick_ggx;
+
+uniform vec4 Albedo : source_color;
+uniform sampler2D tex_frg_5;
+uniform vec4 LightColor : source_color;
+uniform float Progress : hint_range(0.0, 1.20000004768372, 0.0);
+
+
+
+void fragment() {
+// ColorParameter:13
+	vec4 n_out13p0 = Albedo;
+
+
+// Input:7
+	vec2 n_out7p0 = UV;
+
+
+// Texture2D:5
+	vec4 n_out5p0 = texture(tex_frg_5, n_out7p0);
+	float n_out5p1 = n_out5p0.r;
+
+
+// FloatConstant:19
+	float n_out19p0 = 1.000000;
+
+
+// FloatConstant:20
+	float n_out20p0 = 0.230000;
+
+
+// ColorParameter:16
+	vec4 n_out16p0 = LightColor;
+
+
+// FloatParameter:9
+	float n_out9p0 = Progress;
+
+
+// FloatOp:18
+	float n_in18p0 = 0.90000;
+	float n_out18p0 = n_in18p0 - n_out9p0;
+
+
+// FloatOp:14
+	float n_in14p1 = 0.20000;
+	float n_out14p0 = n_out18p0 + n_in14p1;
+
+
+// Mix:17
+	vec4 n_in17p0 = vec4(0.00000, 0.00000, 0.00000, 0.00000);
+	vec4 n_out17p0 = mix(n_in17p0, n_out16p0, vec4(n_out14p0));
+
+
+// Step:15
+	vec4 n_out15p0 = step(vec4(n_out5p1), n_out17p0);
+
+
+// Output:0
+	ALBEDO = vec3(n_out13p0.xyz);
+	ALPHA = n_out5p0.x;
+	METALLIC = n_out19p0;
+	ROUGHNESS = n_out20p0;
+	EMISSION = vec3(n_out15p0.xyz);
+	ALPHA_SCISSOR_THRESHOLD = n_out18p0;
+
+
+}
+"
+modes/cull = 2
+nodes/fragment/0/position = Vector2(2920, -80)
+nodes/fragment/5/node = SubResource("VisualShaderNodeTexture_ebmvc")
+nodes/fragment/5/position = Vector2(1880, 200)
+nodes/fragment/7/node = SubResource("VisualShaderNodeInput_ebmvc")
+nodes/fragment/7/position = Vector2(1340, 300)
+nodes/fragment/9/node = SubResource("VisualShaderNodeFloatParameter_pdejk")
+nodes/fragment/9/position = Vector2(1340, 1000)
+nodes/fragment/13/node = SubResource("VisualShaderNodeColorParameter_k1rlu")
+nodes/fragment/13/position = Vector2(2520, -240)
+nodes/fragment/14/node = SubResource("VisualShaderNodeFloatOp_pdejk")
+nodes/fragment/14/position = Vector2(1780, 780)
+nodes/fragment/15/node = SubResource("VisualShaderNodeStep_k1rlu")
+nodes/fragment/15/position = Vector2(2240, 580)
+nodes/fragment/16/node = SubResource("VisualShaderNodeColorParameter_tg5wl")
+nodes/fragment/16/position = Vector2(1480, 540)
+nodes/fragment/17/node = SubResource("VisualShaderNodeMix_ebmvc")
+nodes/fragment/17/position = Vector2(2000, 620)
+nodes/fragment/18/node = SubResource("VisualShaderNodeFloatOp_5ne56")
+nodes/fragment/18/position = Vector2(1680, 1000)
+nodes/fragment/19/node = SubResource("VisualShaderNodeFloatConstant_kxtif")
+nodes/fragment/19/position = Vector2(2640, 100)
+nodes/fragment/20/node = SubResource("VisualShaderNodeFloatConstant_mbog0")
+nodes/fragment/20/position = Vector2(2817.9795, 242.06653)
+nodes/fragment/connections = PackedInt32Array(7, 0, 5, 0, 13, 0, 0, 0, 5, 0, 0, 1, 5, 1, 15, 0, 16, 0, 17, 1, 14, 0, 17, 2, 15, 0, 0, 5, 17, 0, 15, 1, 9, 0, 18, 1, 18, 0, 14, 0, 18, 0, 0, 19, 19, 0, 0, 2, 20, 0, 0, 3)

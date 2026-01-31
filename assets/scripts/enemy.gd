@@ -10,9 +10,9 @@ class_name Enemy
 		if was_damaged_this_attack:
 			return
 		was_damaged_this_attack = true
+		health = value
 		if health <= 0:
 			died()
-		health = value
 		await Player.instance.viewmodel_anim.animation_finished
 		was_damaged_this_attack = false
 
