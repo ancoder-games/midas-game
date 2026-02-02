@@ -17,11 +17,16 @@ class_name Enemy
 		was_damaged_this_attack = false
 
 func died() -> void:
-	Player.instance.health += 20 * Player.instance.upgrade_reaping
+	Player.instance.health += 100
 	Global.enemy_died.emit()
 	queue_free()
 
 var was_damaged_this_attack: bool = false
+
+func _enter_tree() -> void:
+	hide()
+	await get_tree().create_timer(0.05).timeout
+	show()
 
 func play_anim(p_name: StringName) -> void:
 	if anim.current_animation == p_name:

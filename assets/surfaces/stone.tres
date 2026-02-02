@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Surface" load_steps=36 format=3 uid="uid://cnsyakq0bxefb"]
+[gd_resource type="Resource" script_class="Surface" format=3 uid="uid://cnsyakq0bxefb"]
 
 [ext_resource type="AudioStream" uid="uid://bkfby7cg5acgi" path="res://assets/sfx/Footsteps_Rock_Jump/Footsteps_Rock_Jump_Start_06.wav" id="1_1dtlo"]
 [ext_resource type="Script" uid="uid://cv60t4v0onpgv" path="res://assets/scripts/surface.gd" id="1_k5e0b"]
@@ -33,7 +33,7 @@
 [ext_resource type="AudioStream" uid="uid://cgrmjwyow5lcg" path="res://assets/sfx/Footsteps_Rock_Walk/Footsteps_Rock_Walk_02.wav" id="30_1jjkt"]
 [ext_resource type="AudioStream" uid="uid://b7agfi5sqpstx" path="res://assets/sfx/Footsteps_Rock_Walk/Footsteps_Rock_Walk_01.wav" id="31_slhih"]
 
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_a2ufs"]
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_1dtlo"]
 streams_count = 12
 stream_0/stream = ExtResource("1_1dtlo")
 stream_1/stream = ExtResource("2_yxop2")
@@ -48,7 +48,7 @@ stream_9/stream = ExtResource("12_hwely")
 stream_10/stream = ExtResource("3_p3oi6")
 stream_11/stream = ExtResource("4_51r4p")
 
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ycutg"]
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_yxop2"]
 streams_count = 10
 stream_0/stream = ExtResource("13_hnrgl")
 stream_1/stream = ExtResource("14_rv0ix")
@@ -61,7 +61,7 @@ stream_7/stream = ExtResource("20_vwes7")
 stream_8/stream = ExtResource("21_1y57a")
 stream_9/stream = ExtResource("22_s3b44")
 
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_vd2lw"]
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_p3oi6"]
 streams_count = 9
 stream_0/stream = ExtResource("23_b7h82")
 stream_1/stream = ExtResource("24_bqvbg")
@@ -75,9 +75,9 @@ stream_8/stream = ExtResource("31_slhih")
 
 [resource]
 script = ExtResource("1_k5e0b")
-footstep_walk = SubResource("AudioStreamRandomizer_vd2lw")
-footstep_jump = SubResource("AudioStreamRandomizer_a2ufs")
-footstep_sprint = SubResource("AudioStreamRandomizer_ycutg")
+footstep_walk = SubResource("AudioStreamRandomizer_p3oi6")
+footstep_jump = SubResource("AudioStreamRandomizer_1dtlo")
+footstep_sprint = SubResource("AudioStreamRandomizer_yxop2")
 _footstep_walk_folder = "res://assets/sfx/Footsteps_Rock_Walk"
 _footstep_jump_folder = "res://assets/sfx/Footsteps_Rock_Jump"
 _footstep_sprint_folder = "res://assets/sfx/Footsteps_Rock_Run"

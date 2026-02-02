@@ -9,7 +9,7 @@ void vertex() {
 }
 
 void fragment() {
-	float levels = 40.0;
+	float levels = 30.0;
 	ALBEDO = texture(screen_tex, SCREEN_UV).rgb;
 	float greyscale = max(ALBEDO.r, max(ALBEDO.g, ALBEDO.b));
 	float lower = floor(greyscale * levels) / levels;

@@ -4,6 +4,8 @@ extends Enemy
 @export var player_detector: Area3D
 @export var spawn_anim: AnimationPlayer
 @export var KBT: Timer
+@export var debris_vfx: PackedScene
+@export var impact_vfx: PackedScene
 
 @export_category("Movement Settings")
 @export var speed: float = 2.5
@@ -60,8 +62,19 @@ func _on_player_detection_body_entered(body: Node3D) -> void:
 	if body is Player:
 		if Player.instance.is_dashing:
 			health -= (0.5 * Player.instance.upgrade_dash_damage)
+			Player.instance.health += 0.5 * Player.instance.upgrade_reaping
 			# Does not count as sword double hit
 			was_damaged_this_attack = false
 			KBT.start()
 			var normal: Vector2 = Vector2(global_position.x, global_position.z) - Vector2(Player.instance.global_position.x, Player.instance.global_position.z)
 			velocity = Vector3(normal.x, 0.1, normal.y) * 30
+
+			var impact: GPUParticles3D = impact_vfx.instantiate()
+			var debris: GPUParticles3D = debris_vfx.instantiate()
+			get_tree().root.add_child(impact)
+			get_tree().root.add_child(debris)
+
+			debris.global_position = global_position + Vector3(0, 1.5, 0)
+			impact.global_position = global_position + Vector3(0, 1.5, 0)
+			impact.emitting = true
+			debris.emitting = true

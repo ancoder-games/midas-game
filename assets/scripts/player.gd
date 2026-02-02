@@ -23,6 +23,11 @@ class_name Player
 @export var dash_timer: Timer
 @export var upgrade_ui: Control
 @export var upgrade_selector: PackedScene
+@export var arms: ShaderMaterial
+@export var slash_sfx: AudioStreamPlayer3D
+@export var debris_vfx: PackedScene
+@export var impact_vfx: PackedScene
+@export var particle_spawn: Marker3D
 
 var current_upgrade_selector: UpgradeSelector
 
@@ -48,9 +53,13 @@ signal health_changed(new: float)
 signal died
 var health: float = 100:
 	set(value):
+		if value == -INF:
+			health = 0
+			return
 		health_changed.emit(value)
 		# Apply resistance upgrade
 		health = value / upgrade_resistance
+		arms.set("shader_parameter/progress", 1 - (health / 100))
 		if health <= 0:
 			health = 0
 			died.emit()
@@ -90,7 +99,11 @@ func _on_upgrade_selected() -> void:
 func _on_room_clear() -> void:
 	enabled = false
 	current_upgrade_selector = upgrade_selector.instantiate()
+	current_upgrade_selector.hide()
+	upgrade_ui.hide()
 	upgrade_ui.add_child(current_upgrade_selector)
+	await get_tree().create_timer(0.05).timeout
+	upgrade_ui.show()
 
 func _on_game_over() -> void:
 	queue_free.call_deferred()
@@ -116,7 +129,7 @@ func _process(delta: float) -> void:
 	if not enabled:
 		return
 	# Drain health every frame
-	health -= delta * 0.5 * Global.current_room
+	health -= delta * 1 * Global.current_room * 0.1
 
 	camera.fov = lerp(camera.fov, target_fov, delta * 20)
 
@@ -155,7 +168,7 @@ func _physics_process(delta: float) -> void:
 			footsteps_audio.play()
 
 		# Drain health on jump
-		health -= 1
+		health -= 2
 
 		velocity.y = jump_velocity
 
@@ -187,9 +200,10 @@ func _physics_process(delta: float) -> void:
 	if is_not_attacking():
 		if Input.is_action_just_pressed("LMB"):
 			# Drain health on sword
-			health -= 1
+			health -= 2
 
 			slash_type = - slash_type
+			slash_sfx.play()
 			viewmodel_anim.play("CharacterArmature|Sword_Slash%d" % (1 if slash_type == 1 else 2))
 		else:
 			viewmodel_anim.play("CharacterArmature|Sword_Idle")
@@ -197,6 +211,7 @@ func _physics_process(delta: float) -> void:
 	# Handle Sword RMB
 	if is_not_attacking() and RMB_debounce_timer.is_stopped():
 		if Input.is_action_just_pressed("RMB"):
+			health -= 3
 			RMB_debounce_timer.start()
 			dash_timer.start()
 			target_fov = 90
@@ -215,9 +230,22 @@ func _on_hitbox_body_entered(body: Node3D) -> void:
 		var enemy: Enemy = body
 		if enemy.was_damaged_this_attack:
 			return
+		# slash_fx.play("slash")
 		enemy.health -= int(1.0 * upgrade_strength)
+		health += 0.5 * Player.instance.upgrade_reaping
+
+		var impact: GPUParticles3D = impact_vfx.instantiate()
+		var debris: GPUParticles3D = debris_vfx.instantiate()
+		get_tree().root.add_child(impact)
+		get_tree().root.add_child(debris)
+
+		debris.global_position = particle_spawn.global_position
+		impact.global_position = particle_spawn.global_position
+		impact.emitting = true
+		debris.emitting = true
+		freeze_frame(0.1)
 
 func freeze_frame(duration: float) -> void:
-	Engine.time_scale = 0.01
+	Engine.time_scale = 0.05
 	await get_tree().create_timer(duration, true, false, true).timeout
 	Engine.time_scale = 1

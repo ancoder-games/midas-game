@@ -4,17 +4,31 @@ extends Node3D
 @export var room: PackedScene
 
 var Enemies: Dictionary[String, PackedScene] = {
-	"DEFAULT" = preload("res://assets/prefabs/default_enemy.tscn")
+	"DEFAULT" = preload("res://assets/prefabs/default_enemy.tscn"),
+	"BRUTE" = preload("res://assets/prefabs/brute_enemy.tscn")
 }
 
-var pre_level_generation: Dictionary[int, Array] = {
-	1: [["DEFAULT"], ["DEFAULT", "DEFAULT"]],
-	2: [["DEFAULT", "DEFAULT"]],
-}
+var pre_level_generation: Array[Array] = [
+	[],
+	[["DEFAULT"]],
+	[["DEFAULT"], ["DEFAULT"]],
+	[["DEFAULT", "DEFAULT"]],
+	[["DEFAULT", "DEFAULT"], ["DEFAULT"]],
+	[["DEFAULT", "DEFAULT", "DEFAULT"], ["DEFAULT", "DEFAULT", "DEFAULT"], ["BRUTE"]],
+]
+
+var post_level: Array[Array] = []
 
 var current_wave: int = 0
 var current_room: Node3D
 var enemies_left: int = 0
+
+func generate_post_level() -> void:
+	post_level = []
+	for wave in randi_range(1, 4):
+		post_level.append([])
+		for enemy in randi_range(1, 3):
+			post_level[wave].append("DEFAULT")
 
 func _ready() -> void:
 	Global.next_room_proceed.connect(_next_room_proceed)
@@ -26,6 +40,7 @@ func _enemy_died() -> void:
 	enemies_left -= 1
 	if enemies_left <= 0:
 		current_wave += 1
+		await get_tree().create_timer(1).timeout
 		_spawn_enemies()
 
 func _game_over() -> void:
@@ -43,6 +58,7 @@ func _next_room_proceed():
 	current_wave = 0
 	Global.room_cleared = false
 	Global.next_room_ready.emit()
+	generate_post_level()
 	await get_tree().create_timer(1).timeout
 	# Spawn enemy
 	_spawn_enemies()
@@ -54,7 +70,11 @@ func _pick_random_spawn() -> Vector3:
 	return Global.current_enemy_spawn_positions.pop_at(randi_range(0, Global.current_enemy_spawn_positions.size() - 1))
 
 func _spawn_enemies() -> void:
-	var wave_data = pre_level_generation[Global.current_room]
+	var wave_data: Array[Array]
+	if Global.current_room < pre_level_generation.size():
+		wave_data.assign(pre_level_generation[Global.current_room])
+	else:
+		wave_data = post_level
 	if current_wave < wave_data.size():
 		var wave: Array = wave_data[current_wave]
 		# Very valid way of resetting the enemy spawn points
@@ -64,8 +84,8 @@ func _spawn_enemies() -> void:
 				push_error("Cannot find enemy '%s'." % enemy)
 			var enemy_instance: Enemy = Enemies[enemy].instantiate()
 			enemy_instance.position = _pick_random_spawn()
-			Global.current_enemy_spawn.add_child(enemy_instance)
 			enemies_left += 1
+			Global.current_enemy_spawn.add_child(enemy_instance)
 	else:
 		# No more waves, room cleared
 		Global.room_cleared = true

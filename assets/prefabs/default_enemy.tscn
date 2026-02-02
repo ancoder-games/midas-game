@@ -1,8 +1,9 @@
-[gd_scene load_steps=16 format=3 uid="uid://hhsdqbsgti1j"]
+[gd_scene format=3 uid="uid://hhsdqbsgti1j"]
 
 [ext_resource type="PackedScene" uid="uid://bcc18u4ygmcdx" path="res://assets/art/models/enemy.glb" id="1_hlpi3"]
 [ext_resource type="Script" uid="uid://cbwo8c7c2dncw" path="res://assets/scripts/default_enemy.gd" id="1_jsjcl"]
-[ext_resource type="Shader" uid="uid://coobpagj2do6p" path="res://assets/shaders/spawn.tres" id="3_84usq"]
+[ext_resource type="PackedScene" uid="uid://5lbwfune7oy1" path="res://assets/vfx/debris.tscn" id="2_h65nn"]
+[ext_resource type="PackedScene" uid="uid://bski2y04kw50q" path="res://assets/vfx/impact_particles.tscn" id="3_jeyvv"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hlpi3"]
 radius = 0.25
@@ -11,12 +12,80 @@ height = 1.9691162
 [sub_resource type="BoxShape3D" id="BoxShape3D_jsjcl"]
 size = Vector3(2, 2, 2)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_h65nn"]
+[sub_resource type="Shader" id="Shader_jsjcl"]
+code = "// NOTE: Shader automatically converted from Godot Engine 4.5.1.stable.mono's StandardMaterial3D.
+
+shader_type spatial;
+render_mode blend_mix, depth_draw_opaque, cull_disabled, diffuse_burley, specular_schlick_ggx;
+
+uniform vec4 albedo : source_color;
+uniform sampler2D texture_albedo : source_color, filter_linear_mipmap, repeat_enable;
+uniform ivec2 albedo_texture_size;
+uniform float point_size : hint_range(0.1, 128.0, 0.1);
+
+uniform float roughness : hint_range(0.0, 1.0);
+uniform sampler2D texture_metallic : hint_default_white, filter_linear_mipmap, repeat_enable;
+uniform vec4 metallic_texture_channel;
+uniform sampler2D texture_roughness : hint_roughness_r, filter_linear_mipmap, repeat_enable;
+
+uniform float specular : hint_range(0.0, 1.0, 0.01);
+uniform float metallic : hint_range(0.0, 1.0, 0.01);
+
+uniform vec3 uv1_scale;
+uniform vec3 uv1_offset;
+uniform vec3 uv2_scale;
+uniform vec3 uv2_offset;
+
+uniform sampler2D noise;
+uniform float progress: hint_range(0.0, 1.2, 0.01);
+
+void vertex() {
+	UV = UV * uv1_scale.xy + uv1_offset.xy;
+}
+
+void fragment() {
+	vec2 base_uv = UV;
+
+	vec4 albedo_tex = texture(texture_albedo, base_uv);
+	ALBEDO = albedo.rgb * albedo_tex.rgb;
+
+	float metallic_tex = dot(texture(texture_metallic, base_uv), metallic_texture_channel);
+	METALLIC = metallic_tex * metallic;
+	SPECULAR = specular;
+
+	vec4 roughness_texture_channel = vec4(1.0, 0.0, 0.0, 0.0);
+	float roughness_tex = dot(texture(texture_roughness, base_uv), roughness_texture_channel);
+	ROUGHNESS = roughness_tex * roughness;
+
+	ALPHA_SCISSOR_THRESHOLD = 1.0 - progress;
+	ALPHA = texture(noise, UV).r;
+
+	EMISSION = vec3(step(texture(noise, UV).r, (0.9 - progress) + 0.2));
+}
+"
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_jsjcl"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_84usq"]
+noise = SubResource("FastNoiseLite_jsjcl")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_84usq"]
+resource_name = "Material.001"
 render_priority = 0
-shader = ExtResource("3_84usq")
-shader_parameter/Albedo = Color(0.90659255, 0.8013027, 0, 1)
-shader_parameter/LightColor = Color(1, 1, 1, 1)
-shader_parameter/Progress = 0.0
+shader = SubResource("Shader_jsjcl")
+shader_parameter/albedo = Color(0.90659255, 0.8013027, 0, 1)
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 1.0
+shader_parameter/roughness = 0.234375
+shader_parameter/metallic_texture_channel = Vector4(1, 0, 0, 0)
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 1.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(1, 1, 1)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+shader_parameter/noise = SubResource("NoiseTexture2D_84usq")
+shader_parameter/progress = 0.0
 
 [sub_resource type="Animation" id="Animation_jsjcl"]
 resource_name = "Bash"
@@ -1000,27 +1069,12 @@ _data = {
 &"Walk": SubResource("Animation_jeyvv")
 }
 
-[sub_resource type="Animation" id="Animation_gbkt2"]
-resource_name = "spawn"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("enemy/Armature/Skeleton3D/Cube:surface_material_override/0:shader_parameter/Progress")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [0.0, 1.1999999731775999]
-}
-
 [sub_resource type="Animation" id="Animation_b7egd"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("enemy/Armature/Skeleton3D/Cube:surface_material_override/0:shader_parameter/Progress")
+tracks/0/path = NodePath("enemy/Armature/Skeleton3D/Cube:surface_material_override/0:shader_parameter/progress")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -1030,37 +1084,54 @@ tracks/0/keys = {
 "values": [0.0]
 }
 
+[sub_resource type="Animation" id="Animation_gbkt2"]
+resource_name = "spawn"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("enemy/Armature/Skeleton3D/Cube:surface_material_override/0:shader_parameter/progress")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.1999999731776]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_au1u2"]
 _data = {
 &"RESET": SubResource("Animation_b7egd"),
 &"spawn": SubResource("Animation_gbkt2")
 }
 
-[node name="Enemy" type="CharacterBody3D" node_paths=PackedStringArray("player_detector", "spawn_anim", "KBT", "anim")]
+[node name="Enemy" type="CharacterBody3D" unique_id=53031847 node_paths=PackedStringArray("player_detector", "spawn_anim", "KBT", "anim")]
 collision_layer = 8
 collision_mask = 5
 script = ExtResource("1_jsjcl")
 player_detector = NodePath("PlayerDetection")
 spawn_anim = NodePath("SpawnPlayer")
 KBT = NodePath("KBT")
+debris_vfx = ExtResource("2_h65nn")
+impact_vfx = ExtResource("3_jeyvv")
 anim = NodePath("enemy/AnimationPlayer")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1897104490]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7673764, 0)
 shape = SubResource("CapsuleShape3D_hlpi3")
 
-[node name="PlayerDetection" type="Area3D" parent="."]
+[node name="PlayerDetection" type="Area3D" parent="." unique_id=1218906447]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.19695735)
 collision_layer = 8
 collision_mask = 4
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerDetection"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerDetection" unique_id=1751335069]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("BoxShape3D_jsjcl")
 debug_color = Color(0.6515204, 0.04481542, 0.23660925, 0.41960785)
 debug_fill = false
 
-[node name="enemy" parent="." instance=ExtResource("1_hlpi3")]
+[node name="enemy" parent="." unique_id=1259384938 instance=ExtResource("1_hlpi3")]
 
 [node name="Skeleton3D" parent="enemy/Armature" index="0"]
 bones/0/position = Vector3(11.544557, 2.3203883, -89.70595)
@@ -1098,20 +1169,16 @@ bones/22/rotation = Quaternion(0.67005605, 0.06888149, 0.08821093, 0.73382497)
 bones/23/rotation = Quaternion(0.2645999, 0.07174009, -0.021100963, 0.9614547)
 
 [node name="Cube" parent="enemy/Armature/Skeleton3D" index="0"]
-surface_material_override/0 = SubResource("ShaderMaterial_h65nn")
+surface_material_override/0 = SubResource("ShaderMaterial_84usq")
 
 [node name="AnimationPlayer" parent="enemy" index="1"]
-libraries = {
-&"": SubResource("AnimationLibrary_g8q4g")
-}
+libraries/ = SubResource("AnimationLibrary_g8q4g")
 playback_default_blend_time = 0.5
 
-[node name="SpawnPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_au1u2")
-}
+[node name="SpawnPlayer" type="AnimationPlayer" parent="." unique_id=1031405355]
+libraries/ = SubResource("AnimationLibrary_au1u2")
 
-[node name="KBT" type="Timer" parent="."]
+[node name="KBT" type="Timer" parent="." unique_id=1246593595]
 wait_time = 0.1
 one_shot = true
 

@@ -39,3 +39,23 @@ func reset_state() -> void:
 	current_room_spawn = null
 	current_room = 0
 	current_enemy_spawn_positions = []
+
+var main_menu: PackedScene
+
+func load_main_menu() -> PackedScene:
+	if not main_menu:
+		main_menu = load("uid://b8vll0nqqbhvt")
+		
+	return main_menu
+
+var game: PackedScene
+
+func load_game() -> PackedScene:
+	if not game:
+		game = load("uid://ccf2o0b4fnwoh")
+		
+	return game
+
+func change_to_scene(scene: PackedScene) -> void:
+	if scene:
+		get_tree().change_scene_to_packed.call_deferred(scene)

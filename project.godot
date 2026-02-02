@@ -8,12 +8,18 @@
 
 config_version=5
 
+[animation]
+
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
+
 [application]
 
 config/name="Midas Game"
 run/main_scene="uid://ccf2o0b4fnwoh"
-config/features=PackedStringArray("4.5", "GL Compatibility")
-config/icon="res://icon.svg"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+boot_splash/bg_color=Color(0, 0, 0, 1)
+boot_splash/image="uid://dkqxwbb0qbs3p"
+config/icon="uid://f0v3p4nn1xn5"
 
 [autoload]
 
@@ -95,6 +101,7 @@ RMB={
 [physics]
 
 3d/physics_engine="Jolt Physics"
+common/physics_interpolation=true
 
 [rendering]
 

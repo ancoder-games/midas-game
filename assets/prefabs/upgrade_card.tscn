@@ -1,9 +1,10 @@
-[gd_scene load_steps=22 format=3 uid="uid://cqf1ktsteycja"]
+[gd_scene format=3 uid="uid://cqf1ktsteycja"]
 
 [ext_resource type="Texture2D" uid="uid://djq6cclwo27sd" path="res://assets/art/textures/upgrade_back.svg" id="1_eyed6"]
 [ext_resource type="Script" uid="uid://mftt8go48fr6" path="res://assets/scripts/upgrade_card.gd" id="1_ypl3k"]
 [ext_resource type="Shader" uid="uid://4d2dlq25dvpn" path="res://assets/shaders/dissolve.gdshader" id="2_0sj8l"]
 [ext_resource type="PackedScene" uid="uid://ki15h2gi8vjv" path="res://assets/prefabs/strength.tscn" id="3_ypl3k"]
+[ext_resource type="AudioStream" uid="uid://26cj38oh2508" path="res://assets/sfx/card_draw_2.wav" id="5_0sj8l"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_eyed6"]
 
@@ -65,6 +66,30 @@ tracks/2/keys = {
 "update": 0,
 "values": [1.0]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CanvasGroup/Back/Front:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Flip:playing")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_0sj8l"]
 _data = {
@@ -84,6 +109,22 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_48ur4"]
+resource_name = "selected"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasGroup:material:shader_parameter/dissolve_value")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
 }
 
 [sub_resource type="Animation" id="Animation_fpac0"]
@@ -108,10 +149,34 @@ tracks/1/path = NodePath("CanvasGroup/Back/Front:z_index")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.31, 0.33333334),
+"times": PackedFloat32Array(0, 0.31, 0.31579086),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [-1, -1, 0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CanvasGroup/Back/Front:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Flip:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="Animation" id="Animation_ypl3k"]
@@ -136,10 +201,34 @@ tracks/1/path = NodePath("CanvasGroup/Back/Front:z_index")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.31, 0.33333334),
+"times": PackedFloat32Array(0, 0.3, 0.30373067),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [0, 0, -1]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CanvasGroup/Back/Front:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3089271),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Flip:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="Animation" id="Animation_clse2"]
@@ -174,22 +263,6 @@ tracks/0/keys = {
 "values": [Vector2(1.1, 1.1), Vector2(0.9, 0.9), Vector2(1, 1)]
 }
 
-[sub_resource type="Animation" id="Animation_48ur4"]
-resource_name = "selected"
-length = 0.5
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("CanvasGroup:material:shader_parameter/dissolve_value")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [1.0, 0.0]
-}
-
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_wvry1"]
 _data = {
 &"RESET": SubResource("Animation_rjlel"),
@@ -200,7 +273,7 @@ _data = {
 &"unhover": SubResource("Animation_0sj8l")
 }
 
-[node name="UpgradeCard" type="Control" node_paths=PackedStringArray("anim", "card")]
+[node name="UpgradeCard" type="Control" unique_id=2119865948 node_paths=PackedStringArray("anim", "card")]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 8.0
@@ -209,7 +282,7 @@ script = ExtResource("1_ypl3k")
 anim = NodePath("AnimationPlayer")
 card = NodePath("CanvasGroup/Back/Front/Front")
 
-[node name="Button" type="Button" parent="."]
+[node name="Button" type="Button" parent="." unique_id=1423483263]
 layout_mode = 0
 offset_left = -113.0
 offset_top = -173.0
@@ -222,22 +295,25 @@ theme_override_styles/hover = SubResource("StyleBoxEmpty_wvry1")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_0sj8l")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_clse2")
 
-[node name="CanvasGroup" type="CanvasGroup" parent="."]
+[node name="CanvasGroup" type="CanvasGroup" parent="." unique_id=1256583560]
 material = SubResource("ShaderMaterial_clse2")
 
-[node name="Back" type="Sprite2D" parent="CanvasGroup"]
+[node name="Back" type="Sprite2D" parent="CanvasGroup" unique_id=2128982972]
 texture = ExtResource("1_eyed6")
 
-[node name="Front" type="Node2D" parent="CanvasGroup/Back"]
+[node name="Front" type="Node2D" parent="CanvasGroup/Back" unique_id=1390269374]
 z_index = -1
 
-[node name="Front" parent="CanvasGroup/Back/Front" instance=ExtResource("3_ypl3k")]
+[node name="Front" parent="CanvasGroup/Back/Front" unique_id=659868617 instance=ExtResource("3_ypl3k")]
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_0sj8l"),
-&"card_anim": SubResource("AnimationLibrary_wvry1")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1455491819]
+libraries/ = SubResource("AnimationLibrary_0sj8l")
+libraries/card_anim = SubResource("AnimationLibrary_wvry1")
+speed_scale = 0.8
+
+[node name="Flip" type="AudioStreamPlayer" parent="." unique_id=1521078864]
+stream = ExtResource("5_0sj8l")
+volume_db = -20.0
 
 [connection signal="mouse_entered" from="Button" to="." method="_on_button_mouse_entered"]
 [connection signal="mouse_exited" from="Button" to="." method="_on_button_mouse_exited"]

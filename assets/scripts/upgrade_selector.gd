@@ -30,6 +30,11 @@ func remove() -> void:
 	Global.upgrade_selected.emit()
 
 func upgrade_sequence() -> void:
+	card1.fade()
+	card2.fade()
+	card3.fade()
+	if not visible:
+		show()
 	anim.play("show")
 	await anim.animation_finished
 	card1.reveal()

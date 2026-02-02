@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bse4w8k3lmp70"
+path="res://.godot/imported/Woosh 16.wav-5187b5ce42a9d64563f911eba26eda96.sample"
+
+[deps]
+
+source_file="res://assets/sfx/Sword_Swing/Woosh 16.wav"
+dest_files=["res://.godot/imported/Woosh 16.wav-5187b5ce42a9d64563f911eba26eda96.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

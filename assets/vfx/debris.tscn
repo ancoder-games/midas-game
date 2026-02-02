@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://5lbwfune7oy1"]
+
+[ext_resource type="Script" uid="uid://c2rk8oqud1puu" path="res://assets/scripts/particles.gd" id="1_xdofo"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xdofo"]
+resource_name = "Material.001"
+cull_mode = 2
+albedo_color = Color(0.90659255, 0.8013027, 0, 1)
+metallic = 1.0
+roughness = 0.234375
+
+[sub_resource type="Curve" id="Curve_bo5of"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.99699694, 0), -1.6292355, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_xdofo"]
+curve = SubResource("Curve_bo5of")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_nyxq7"]
+particle_flag_align_y = true
+emission_shape = 1
+emission_sphere_radius = 0.2
+spread = 180.0
+initial_velocity_min = 1.0
+initial_velocity_max = 2.0
+gravity = Vector3(0, -3, 0)
+scale_min = 0.099999994
+scale_max = 0.19999999
+scale_curve = SubResource("CurveTexture_xdofo")
+
+[sub_resource type="PrismMesh" id="PrismMesh_ocd43"]
+left_to_right = 0.0
+size = Vector3(0.5, 0.5, 0.5)
+
+[node name="GPUParticles3D" type="GPUParticles3D" unique_id=658273365]
+material_override = SubResource("StandardMaterial3D_xdofo")
+emitting = false
+amount = 10
+one_shot = true
+speed_scale = 2.0
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_nyxq7")
+draw_pass_1 = SubResource("PrismMesh_ocd43")
+script = ExtResource("1_xdofo")
+lifetime_free = 2.0

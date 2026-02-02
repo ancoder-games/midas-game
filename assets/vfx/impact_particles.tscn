@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://bski2y04kw50q"]
+
+[ext_resource type="Script" uid="uid://c2rk8oqud1puu" path="res://assets/scripts/particles.gd" id="1_ykbxq"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i6snn"]
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 0.835, 0.100000024, 1)
+emission_enabled = true
+emission = Color(1, 0.835, 0.100000024, 1)
+emission_energy_multiplier = 5.0
+
+[sub_resource type="Curve" id="Curve_ykbxq"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.99699694, 0), -1.6292355, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_1l2og"]
+curve = SubResource("Curve_ykbxq")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_0umku"]
+particle_flag_align_y = true
+emission_shape = 1
+emission_sphere_radius = 0.2
+spread = 180.0
+initial_velocity_min = 2.0
+initial_velocity_max = 5.0
+gravity = Vector3(0, -1.5, 0)
+scale_min = 0.099999994
+scale_max = 0.29999998
+scale_curve = SubResource("CurveTexture_1l2og")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1frqd"]
+top_radius = 0.2
+bottom_radius = 0.0
+height = 3.0
+radial_segments = 16
+
+[node name="GPUParticles3D" type="GPUParticles3D" unique_id=658273365]
+material_override = SubResource("StandardMaterial3D_i6snn")
+emitting = false
+amount = 20
+lifetime = 0.3
+one_shot = true
+speed_scale = 2.0
+process_material = SubResource("ParticleProcessMaterial_0umku")
+draw_pass_1 = SubResource("CylinderMesh_1frqd")
+script = ExtResource("1_ykbxq")

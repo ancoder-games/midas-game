@@ -1,0 +1,150 @@
+[gd_scene format=3 uid="uid://dxddim8ghiidn"]
+
+[ext_resource type="Texture2D" uid="uid://ccxh21nfxr3je" path="res://assets/art/textures/your-logo-here-dark.png" id="1_85qcx"]
+[ext_resource type="Script" uid="uid://dg12baikl64vi" path="res://assets/scripts/splash_screen.gd" id="1_jkt87"]
+[ext_resource type="Texture2D" uid="uid://dkqxwbb0qbs3p" path="res://assets/art/textures/boot_splash.png" id="1_qtr2j"]
+[ext_resource type="Texture2D" uid="uid://csoqppe28705i" path="res://assets/art/textures/monkeylore.png" id="2_wi1qg"]
+
+[sub_resource type="Animation" id="Animation_85qcx"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Midas:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Godot:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_qtr2j"]
+resource_name = "splash_sequence"
+length = 5.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Midas:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.66666675, 1.5666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Godot:modulate")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.8, 2.4333334, 4.233333, 4.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(5.266667),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_sequence_finished"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_85qcx"]
+_data = {
+&"RESET": SubResource("Animation_85qcx"),
+&"splash_sequence": SubResource("Animation_qtr2j")
+}
+
+[node name="SplashScreen" type="Control" unique_id=571022397 node_paths=PackedStringArray("sequence")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jkt87")
+sequence = NodePath("AnimationPlayer")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1846324353]
+libraries/ = SubResource("AnimationLibrary_85qcx")
+autoplay = &"splash_sequence"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1128798635]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Godot" type="TextureRect" parent="." unique_id=1730107208]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -252.0
+offset_bottom = 252.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_85qcx")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="CenterContainer" type="CenterContainer" parent="Godot" unique_id=1914193001]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Godot/CenterContainer" unique_id=2095622816]
+layout_mode = 2
+theme_override_constants/margin_left = 400
+
+[node name="TextureRect" type="TextureRect" parent="Godot/CenterContainer/MarginContainer" unique_id=1505877655]
+custom_minimum_size = Vector2(250, 250)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+texture = ExtResource("2_wi1qg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Midas" type="TextureRect" parent="." unique_id=40974588]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_qtr2j")
+expand_mode = 5
+stretch_mode = 5

@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://xqpl06aeycr6"]
+[gd_scene format=3 uid="uid://xqpl06aeycr6"]
 
 [ext_resource type="PackedScene" uid="uid://gsqaald4c3uu" path="res://addons/quaternius-dungeon/Arch.fbx" id="1_joggq"]
 [ext_resource type="Script" uid="uid://ct364l5b1x07c" path="res://assets/scripts/door.gd" id="2_vy2yy"]
@@ -7,6 +7,21 @@
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_vy2yy"]
 size = Vector3(4, 5, 1.5)
+
+[sub_resource type="Animation" id="Animation_joggq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Arch_Door_bottompivot:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
 
 [sub_resource type="Animation" id="Animation_vt5sa"]
 resource_name = "open"
@@ -24,32 +39,17 @@ tracks/0/keys = {
 "values": [Vector3(0, 0, 0), Vector3(-2.0943952, 0, 0), Vector3(-1.5707964, 0, 0)]
 }
 
-[sub_resource type="Animation" id="Animation_joggq"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Arch_Door_bottompivot:rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0, 0, 0)]
-}
-
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_joggq"]
 _data = {
 &"RESET": SubResource("Animation_joggq"),
 &"open": SubResource("Animation_vt5sa")
 }
 
-[node name="Door" type="Node3D"]
+[node name="Door" type="Node3D" unique_id=1137828891]
 
-[node name="Arch" parent="." instance=ExtResource("1_joggq")]
+[node name="Arch" parent="." unique_id=262348181 instance=ExtResource("1_joggq")]
 
-[node name="InteractableDoor" type="StaticBody3D" parent="." node_paths=PackedStringArray("anim", "audio")]
+[node name="InteractableDoor" type="StaticBody3D" parent="." unique_id=58009586 node_paths=PackedStringArray("anim", "audio")]
 collision_layer = 2
 collision_mask = 0
 script = ExtResource("2_vy2yy")
@@ -57,17 +57,16 @@ anim = NodePath("../AnimationPlayer")
 audio = NodePath("../DoorSound")
 interact_text = "[E] to open door"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractableDoor"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractableDoor" unique_id=753157246]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 shape = SubResource("BoxShape3D_vy2yy")
 
-[node name="DoorSound" type="AudioStreamPlayer3D" parent="."]
+[node name="DoorSound" type="AudioStreamPlayer3D" parent="." unique_id=696491047]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 stream = ExtResource("3_1j1lv")
+volume_db = -20.0
 
-[node name="Arch_Door_bottompivot" parent="." instance=ExtResource("4_vt5sa")]
+[node name="Arch_Door_bottompivot" parent="." unique_id=1199359807 instance=ExtResource("4_vt5sa")]
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_joggq")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=907692052]
+libraries/ = SubResource("AnimationLibrary_joggq")
