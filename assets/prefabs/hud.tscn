@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://d2drr432te1md" path="res://assets/art/textures/Skull.svg" id="4_k0pif"]
 [ext_resource type="Shader" uid="uid://b5l6r4w6n7ghp" path="res://assets/shaders/gold.gdshader" id="5_ephnw"]
 [ext_resource type="Texture2D" uid="uid://ba3a0qcwhpx8b" path="res://assets/art/textures/skull_explode.png" id="7_ojv0p"]
+[ext_resource type="Script" uid="uid://b6i4s7b8jor3e" path="res://assets/scripts/room_label.gd" id="8_mylb0"]
 
 [sub_resource type="SystemFont" id="SystemFont_ojv0p"]
 font_names = PackedStringArray("Calibri")
@@ -1680,6 +1681,19 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=953239]
+layout_mode = 0
+offset_right = 115.0
+offset_bottom = 51.0
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+
+[node name="RoomLabel" type="Label" parent="MarginContainer" unique_id=771117989]
+layout_mode = 2
+text = "Room 1"
+label_settings = SubResource("LabelSettings_mylb0")
+script = ExtResource("8_mylb0")
 
 [node name="Interaction" type="CenterContainer" parent="." unique_id=456897716 node_paths=PackedStringArray("text")]
 layout_mode = 1

@@ -69,7 +69,6 @@ func _on_player_detection_body_entered(body: Node3D) -> void:
 			KBT.start()
 			var normal: Vector2 = Vector2(global_position.x, global_position.z) - Vector2(Player.instance.global_position.x, Player.instance.global_position.z)
 			velocity = Vector3(normal.x, 0.1, normal.y) * 15
-
 			var impact: GPUParticles3D = impact_vfx.instantiate()
 			var debris: GPUParticles3D = debris_vfx.instantiate()
 			get_tree().root.add_child(impact)

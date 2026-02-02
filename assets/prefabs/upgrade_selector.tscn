@@ -2,6 +2,78 @@
 
 [ext_resource type="PackedScene" uid="uid://cqf1ktsteycja" path="res://assets/prefabs/upgrade_card.tscn" id="1_pawdh"]
 [ext_resource type="Script" uid="uid://bscbxtucl4ykj" path="res://assets/scripts/upgrade_selector.gd" id="1_y57ty"]
+[ext_resource type="PackedScene" uid="uid://ki15h2gi8vjv" path="res://assets/prefabs/strength.tscn" id="2_srxrk"]
+[ext_resource type="PackedScene" uid="uid://bmtxkqdwl0dv4" path="res://assets/prefabs/reaping.tscn" id="3_ai1m5"]
+[ext_resource type="PackedScene" uid="uid://bc6qksvv8wlgg" path="res://assets/prefabs/dexterity.tscn" id="4_hb2jv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y57ty"]
+
+[sub_resource type="SystemFont" id="SystemFont_wjw1g"]
+font_names = PackedStringArray("Calibri")
+font_weight = 800
+subpixel_positioning = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_ibukq"]
+font = SubResource("SystemFont_wjw1g")
+font_size = 50
+font_color = Color(0.55, 0.55, 0.55, 1)
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 20
+shadow_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_ai1m5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_srxrk"]
+resource_name = "hover"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.2, 1.2), Vector2(1.1, 1.1)]
+}
+
+[sub_resource type="Animation" id="Animation_hb2jv"]
+resource_name = "unhover"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1.1, 1.1), Vector2(0.9, 0.9), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ai1m5"]
+_data = {
+&"RESET": SubResource("Animation_ai1m5"),
+&"hover": SubResource("Animation_srxrk"),
+&"unhover": SubResource("Animation_hb2jv")
+}
 
 [sub_resource type="SystemFont" id="SystemFont_y57ty"]
 font_names = PackedStringArray("Calibri")
@@ -69,8 +141,7 @@ _data = {
 &"show": SubResource("Animation_y57ty")
 }
 
-[node name="UpgradeSelector" type="Control" unique_id=733076669 node_paths=PackedStringArray("card1", "card2", "card3", "anim")]
-visible = false
+[node name="UpgradeSelector" type="Control" unique_id=733076669 node_paths=PackedStringArray("card1", "card2", "card3", "anim", "deny_button", "deny_anim")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -82,6 +153,9 @@ card1 = NodePath("HBoxContainer/UpgradeCard1")
 card2 = NodePath("HBoxContainer/UpgradeCard2")
 card3 = NodePath("HBoxContainer/UpgradeCard3")
 anim = NodePath("AnimationPlayer")
+deny_button = NodePath("MarginContainer2/Deny")
+deny_anim = NodePath("MarginContainer2/Deny/AnimationPlayer")
+upgrades = Array[PackedScene]([ExtResource("2_srxrk"), ExtResource("3_ai1m5"), ExtResource("4_hb2jv")])
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1541560397]
 layout_mode = 1
@@ -123,7 +197,7 @@ selector = NodePath("../..")
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1341227544]
+[node name="MarginContainer2" type="MarginContainer" parent="." unique_id=662107291]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -135,12 +209,60 @@ offset_top = -40.0
 offset_right = 20.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_constants/margin_bottom = 40
+theme_override_constants/margin_bottom = 50
+
+[node name="Deny" type="Button" parent="MarginContainer2" unique_id=1351796537]
+custom_minimum_size = Vector2(87, 51)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_y57ty")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_y57ty")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_y57ty")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_y57ty")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_y57ty")
+
+[node name="Label" type="Label" parent="MarginContainer2/Deny" unique_id=1442429719]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -25.5
+offset_right = 20.0
+offset_bottom = 25.5
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(43, 25)
+text = "Skip"
+label_settings = SubResource("LabelSettings_ibukq")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="MarginContainer2/Deny" unique_id=2130771487]
+libraries/ = SubResource("AnimationLibrary_ai1m5")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1341227544]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -227.5
+offset_right = 227.5
+offset_bottom = 91.0
+grow_horizontal = 2
+theme_override_constants/margin_top = 40
 
 [node name="Label" type="Label" parent="MarginContainer" unique_id=705027550]
 layout_mode = 2
-text = "Pick an upgrade"
+text = "Pick an Upgrade"
 label_settings = SubResource("LabelSettings_wjw1g")
+horizontal_alignment = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1576068482]
 libraries/ = SubResource("AnimationLibrary_ibukq")
+
+[connection signal="mouse_entered" from="MarginContainer2/Deny" to="." method="_on_deny_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer2/Deny" to="." method="_on_deny_mouse_exited"]
+[connection signal="pressed" from="MarginContainer2/Deny" to="." method="_on_deny_pressed"]

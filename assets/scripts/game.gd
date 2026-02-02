@@ -40,6 +40,16 @@ func _enemy_died() -> void:
 	enemies_left -= 1
 	if enemies_left <= 0:
 		current_wave += 1
+
+		var wave_data: Array[Array]
+		if Global.current_room < pre_level_generation.size():
+			wave_data.assign(pre_level_generation[Global.current_room])
+		else:
+			wave_data = post_level
+		if not current_wave < wave_data.size():
+			await get_tree().create_timer(0.1).timeout
+			Player.instance.freeze_frame(1)
+			
 		await get_tree().create_timer(1).timeout
 		_spawn_enemies()
 

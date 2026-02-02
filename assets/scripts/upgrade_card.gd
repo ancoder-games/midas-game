@@ -4,6 +4,8 @@ class_name UpgradeCard
 @export var anim: AnimationPlayer
 @export var card: UpgradeFunction
 @export var selector: UpgradeSelector
+@export var burn: ShaderMaterial
+@export var front: Node2D
 
 var enabled = false:
 	set(value):
@@ -20,9 +22,14 @@ var hovering = false:
 		else:
 			anim.play("card_anim/unhover")
 
+func _ready():
+	burn.set("shader_parameter/dissolve_value", 1)
+
 func reveal() -> void:
 	card.show()
 	anim.play("card_anim/flip")
+	await anim.animation_finished
+	enabled = true
 
 func unreveal() -> void:
 	anim.play("card_anim/flip_reverse")
@@ -32,10 +39,14 @@ func unreveal() -> void:
 func fade() -> void:
 	card.hide()
 
+func destroy() -> void:
+	anim.play("card_anim/discard")
+	await anim.animation_finished
+
 func _on_button_pressed() -> void:
 	if not enabled: return
-	# anim.play("card_anim/selected")
-	# await anim.animation_finished
+	selector.disable_all()
+	selector.disable_skip()
 
 	card.upgrade()
 	selector.remove()

@@ -236,7 +236,7 @@ stream_15/stream = ExtResource("12_xa8re")
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5ov36"]
 radius = 0.1
-height = 1.2
+height = 1.5067383
 
 [sub_resource type="Animation" id="Animation_5ov36"]
 resource_name = "CharacterArmature|Consumable_Drink_001"
@@ -3838,7 +3838,7 @@ arms = SubResource("ShaderMaterial_dyjkh")
 slash_sfx = NodePath("Head/arms/CharacterArmature/Skeleton3D/BoneAttachment3D/bladeofmidas/Slash")
 debris_vfx = ExtResource("3_7qrrw")
 impact_vfx = ExtResource("4_8eak0")
-particle_spawn = NodePath("Head/arms/CharacterArmature/Skeleton3D/BoneAttachment3D/bladeofmidas/ParticleSpawn")
+particle_spawn = NodePath("Head/arms/CharacterArmature/ParticleSpawn")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=319941983]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -4031,18 +4031,18 @@ transform = Transform3D(0.76923096, -4.172325e-07, 4.3213367e-07, -2.9802322e-08
 stream = SubResource("AudioStreamRandomizer_hdmdu")
 volume_db = -20.0
 
-[node name="ParticleSpawn" type="Marker3D" parent="Head/arms/CharacterArmature/Skeleton3D/BoneAttachment3D/bladeofmidas" unique_id=1122324800]
-transform = Transform3D(0.99999976, -1.8626451e-09, 0, -2.7939677e-09, 0.9999999, 5.9371814e-09, 1.4901161e-08, 1.0477379e-09, 1, -0.0028398037, 0.52127004, -0.035647213)
-
 [node name="Hitbox" type="Area3D" parent="Head/arms/CharacterArmature/Skeleton3D/BoneAttachment3D" unique_id=933870862]
 transform = Transform3D(0.9953233, 0.032852333, 0.09084182, -0.03215024, 0.9994408, -0.009181857, -0.09109266, 0.0062184036, 0.9958231, 0.0415895, 0.2994762, -0.050616577)
 collision_layer = 4
 collision_mask = 8
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Head/arms/CharacterArmature/Skeleton3D/BoneAttachment3D/Hitbox" unique_id=1860344573]
-transform = Transform3D(0.07608746, -0.9967311, -0.027161455, 0.99710083, 0.07608252, 0.0012178719, 0.00085285306, -0.027175372, 0.9996306, -0.766659, 0.057269096, -0.021347255)
+transform = Transform3D(0.07608732, -0.9967311, -0.027161272, 0.99710065, 0.07608252, 0.0012178123, 0.0008545816, -0.027175372, 0.99963135, -0.6137912, 0.045600414, -0.01717937)
 shape = SubResource("CapsuleShape3D_5ov36")
 debug_color = Color(0, 0.55, 0.34833327, 1)
+
+[node name="ParticleSpawn" type="Marker3D" parent="Head/arms/CharacterArmature" index="1" unique_id=1122324800]
+transform = Transform3D(0.16884653, -0.08702677, -1.2860477, -1.2889678, -0.01850949, -0.1679775, -0.007065535, 1.296951, -0.08869249, -0.035302494, -0.9579956, -0.18198943)
 
 [node name="AnimationPlayer" parent="Head/arms" index="1"]
 libraries/ = SubResource("AnimationLibrary_7jatv")

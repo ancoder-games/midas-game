@@ -93,8 +93,9 @@ func _ready() -> void:
 
 func _on_upgrade_selected() -> void:
 	enabled = true
-	current_upgrade_selector.queue_free.call_deferred()
-	current_upgrade_selector = null
+	if current_upgrade_selector:
+		current_upgrade_selector.queue_free.call_deferred()
+		current_upgrade_selector = null
 
 func _on_room_clear() -> void:
 	enabled = false
@@ -185,7 +186,7 @@ func _physics_process(delta: float) -> void:
 	if not is_dashing:
 		if direction:
 			# Drain health on walk
-			health -= 0.03
+			health -= 0.03 if not sprinting else 0.04
 			if is_on_floor() and surface and not footsteps_audio.playing:
 				footsteps_audio.stream = surface.footstep_walk if not sprinting else surface.footstep_sprint
 				footsteps_audio.play()
@@ -225,12 +226,13 @@ func _physics_process(delta: float) -> void:
 func is_not_attacking() -> bool:
 	return not viewmodel_anim.is_playing() or viewmodel_anim.current_animation == "CharacterArmature|Sword_Idle"
 
+var hits = 0
+
 func _on_hitbox_body_entered(body: Node3D) -> void:
 	if body is Enemy and not is_not_attacking():
 		var enemy: Enemy = body
 		if enemy.was_damaged_this_attack:
 			return
-		# slash_fx.play("slash")
 		enemy.health -= int(1.0 * upgrade_strength)
 		health += 0.5 * Player.instance.upgrade_reaping
 
@@ -243,8 +245,7 @@ func _on_hitbox_body_entered(body: Node3D) -> void:
 		impact.global_position = particle_spawn.global_position
 		impact.emitting = true
 		debris.emitting = true
-		freeze_frame(0.1)
-
+		
 func freeze_frame(duration: float) -> void:
 	Engine.time_scale = 0.05
 	await get_tree().create_timer(duration, true, false, true).timeout
