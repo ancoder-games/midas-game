@@ -6,6 +6,7 @@ extends Enemy
 @export var KBT: Timer
 @export var debris_vfx: PackedScene
 @export var impact_vfx: PackedScene
+@export var mesh: MeshInstance3D
 
 @export_category("Movement Settings")
 @export var speed: float = 2.5
@@ -14,11 +15,28 @@ enum States {
 	Spawning,
 	Walking,
 	Attacking,
+	Dying
 }
 
 var state: States = States.Spawning
 
+func died() -> void:
+	super.died()
+	state = States.Dying
+	play_anim("Walk")
+	spawn_anim.play("despawn")
+
+	# Knockback
+	KBT.start()
+	var normal: Vector2 = (Vector2(global_position.x, global_position.z) - Vector2(Player.instance.global_position.x, Player.instance.global_position.z)).normalized()
+	velocity = Vector3(normal.x, 0.1, normal.y) * 5
+
+	await spawn_anim.animation_finished
+	queue_free()
+
 func _ready() -> void:
+	mesh.set_surface_override_material(0, mesh.get_surface_override_material(0).duplicate())
+	health += Global.current_room * 0.1
 	anim.play("Walk")
 	spawn_anim.play("spawn")
 	await get_tree().create_timer(0.7).timeout
@@ -26,6 +44,9 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
+	if state == States.Dying:
+		move_and_slide()
+		return
 	_on_recalculate_direction()
 
 	var diff_speed: float = min(speed + (0.1 * Global.current_room), 4)
@@ -59,15 +80,17 @@ func _attack_finished() -> void:
 	state = States.Walking
 
 func _on_player_detection_body_entered(body: Node3D) -> void:
-	if body is Player:
+	if body is Player and not is_dead:
 		if Player.instance.is_dashing:
 			health -= (0.5 * Player.instance.upgrade_dash_damage)
 			Player.instance.health += 0.5 * Player.instance.upgrade_reaping
 			# Does not count as sword double hit
 			was_damaged_this_attack = false
 			KBT.start()
-			var normal: Vector2 = Vector2(global_position.x, global_position.z) - Vector2(Player.instance.global_position.x, Player.instance.global_position.z)
+			var normal: Vector2 = (Vector2(global_position.x, global_position.z) - Vector2(Player.instance.global_position.x, Player.instance.global_position.z)).normalized()
 			velocity = Vector3(normal.x, 0.1, normal.y) * 30
+
+			Player.instance.play_hit_sound()
 
 			var impact: GPUParticles3D = impact_vfx.instantiate()
 			var debris: GPUParticles3D = debris_vfx.instantiate()

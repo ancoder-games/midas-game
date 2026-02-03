@@ -2,6 +2,7 @@ extends Node3D
 
 @export_category("References")
 @export var room: PackedScene
+@export var room_big: PackedScene
 
 var Enemies: Dictionary[String, PackedScene] = {
 	"DEFAULT" = preload("res://assets/prefabs/default_enemy.tscn"),
@@ -22,13 +23,22 @@ var post_level: Array[Array] = []
 var current_wave: int = 0
 var current_room: Node3D
 var enemies_left: int = 0
+var room_size: int = 0
 
 func generate_post_level() -> void:
 	post_level = []
-	for wave in randi_range(1, 4):
-		post_level.append([])
-		for enemy in randi_range(1, 3):
-			post_level[wave].append("DEFAULT")
+	if room_size == 0:
+		for wave in randi_range(1, 4):
+			post_level.append([])
+			for enemy in randi_range(1, 3):
+				post_level[wave].append("DEFAULT")
+	else:
+		for wave in randi_range(1, 5):
+			post_level.append([])
+			for enemy in randi_range(1, 6):
+				post_level[wave].append("DEFAULT")
+		if randi_range(1, 4) == 1:
+			post_level[-1][0] = "BRUTE"
 
 func _ready() -> void:
 	Global.next_room_proceed.connect(_next_room_proceed)
@@ -47,9 +57,10 @@ func _enemy_died() -> void:
 		else:
 			wave_data = post_level
 		if not current_wave < wave_data.size():
+			Player.instance.play_final_hit_sound()
 			await get_tree().create_timer(0.1).timeout
 			Player.instance.freeze_frame(1)
-			
+
 		await get_tree().create_timer(1).timeout
 		_spawn_enemies()
 
@@ -60,7 +71,11 @@ func _next_room_proceed():
 	if current_room:
 		current_room.queue_free.call_deferred()
 
-	current_room = room.instantiate()
+	if not Global.current_room < pre_level_generation.size():
+		room_size = randi_range(0, 1)
+	else:
+		room_size = 0
+	current_room = (room if room_size == 0 else room_big).instantiate()
 	Global.current_room += 1
 	add_child(current_room)
 	# Reset room state

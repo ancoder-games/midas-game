@@ -7,7 +7,6 @@ extends MarginContainer
 
 var target_damage: float = 100
 var target_health: float = 100
-var target_heal: float = 100
 
 func _ready() -> void:
 	Player.instance.health_changed.connect(_on_health_changed)

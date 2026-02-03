@@ -5,21 +5,25 @@ class_name Enemy
 @export var anim: AnimationPlayer
 
 @export_category("Stats")
-@export var health: float = 4:
+@export var health: float = 3:
 	set(value):
+		if is_dead:
+			return
 		if was_damaged_this_attack:
 			return
 		was_damaged_this_attack = true
 		health = value
 		if health <= 0:
+			is_dead = true
 			died()
 		await Player.instance.viewmodel_anim.animation_finished
 		was_damaged_this_attack = false
 
+var is_dead = false
+
 func died() -> void:
 	Player.instance.health += 100
 	Global.enemy_died.emit()
-	queue_free()
 
 var was_damaged_this_attack: bool = false
 

@@ -670,6 +670,21 @@ tracks/0/keys = {
 "values": [0.0]
 }
 
+[sub_resource type="Animation" id="Animation_twvby"]
+resource_name = "despawn"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("brute/Armature/Skeleton3D/Icosphere_001:surface_material_override/0:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.999999977648, 0.499999988824, 0.0]
+}
+
 [sub_resource type="Animation" id="Animation_gbkt2"]
 resource_name = "spawn"
 tracks/0/type = "value"
@@ -688,10 +703,11 @@ tracks/0/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_au1u2"]
 _data = {
 &"RESET": SubResource("Animation_b7egd"),
+&"despawn": SubResource("Animation_twvby"),
 &"spawn": SubResource("Animation_gbkt2")
 }
 
-[node name="Enemy" type="CharacterBody3D" unique_id=128184059 node_paths=PackedStringArray("player_detector", "spawn_anim", "KBT", "anim")]
+[node name="Enemy" type="CharacterBody3D" unique_id=128184059 node_paths=PackedStringArray("player_detector", "spawn_anim", "KBT", "mesh", "anim")]
 collision_layer = 8
 collision_mask = 5
 script = ExtResource("1_s6r74")
@@ -700,6 +716,7 @@ spawn_anim = NodePath("SpawnPlayer")
 KBT = NodePath("KBT")
 debris_vfx = ExtResource("2_twvby")
 impact_vfx = ExtResource("3_2tghb")
+mesh = NodePath("brute/Armature/Skeleton3D/Icosphere_001")
 anim = NodePath("brute/AnimationPlayer")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=962702122]

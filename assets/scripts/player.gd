@@ -25,6 +25,8 @@ class_name Player
 @export var upgrade_selector: PackedScene
 @export var arms: ShaderMaterial
 @export var slash_sfx: AudioStreamPlayer3D
+@export var hit_sfx: AudioStreamPlayer3D
+@export var final_hit_sfx: AudioStreamPlayer3D
 @export var debris_vfx: PackedScene
 @export var impact_vfx: PackedScene
 @export var particle_spawn: Marker3D
@@ -121,9 +123,9 @@ func _on_next_room_proceed() -> void:
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		rotate_y(-event.relative.x * mouse_sensitivity)
+		rotate_y(-event.relative.x * mouse_sensitivity * Engine.time_scale)
 
-		head.rotate_x(-event.relative.y * mouse_sensitivity)
+		head.rotate_x(-event.relative.y * mouse_sensitivity * Engine.time_scale)
 		head.rotation.x = clampf(head.rotation.x, -deg_to_rad(70), deg_to_rad(70))
 
 func _process(delta: float) -> void:
@@ -231,6 +233,7 @@ var hits = 0
 func _on_hitbox_body_entered(body: Node3D) -> void:
 	if body is Enemy and not is_not_attacking():
 		var enemy: Enemy = body
+		if enemy.is_dead: return
 		if enemy.was_damaged_this_attack:
 			return
 		enemy.health -= int(1.0 * upgrade_strength)
@@ -241,11 +244,19 @@ func _on_hitbox_body_entered(body: Node3D) -> void:
 		get_tree().root.add_child(impact)
 		get_tree().root.add_child(debris)
 
+		hit_sfx.play()
+
 		debris.global_position = particle_spawn.global_position
 		impact.global_position = particle_spawn.global_position
 		impact.emitting = true
 		debris.emitting = true
-		
+
+func play_hit_sound() -> void:
+	hit_sfx.play()
+
+func play_final_hit_sound() -> void:
+	final_hit_sfx.play()
+
 func freeze_frame(duration: float) -> void:
 	Engine.time_scale = 0.05
 	await get_tree().create_timer(duration, true, false, true).timeout

@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://mftt8go48fr6" path="res://assets/scripts/upgrade_card.gd" id="1_ypl3k"]
 [ext_resource type="Shader" uid="uid://4d2dlq25dvpn" path="res://assets/shaders/dissolve.gdshader" id="2_0sj8l"]
 [ext_resource type="AudioStream" uid="uid://26cj38oh2508" path="res://assets/sfx/card_draw_2.wav" id="5_0sj8l"]
+[ext_resource type="AudioStream" uid="uid://dy0280yk2pxn5" path="res://assets/sfx/UI_Click.wav" id="6_48ur4"]
 [ext_resource type="AudioStream" uid="uid://crxakuwksopjt" path="res://assets/sfx/Gregor Quendel - Designed Fire - Winds - Swoosh 04.wav" id="6_clse2"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_wvry1"]
@@ -320,7 +321,7 @@ _data = {
 &"unhover": SubResource("Animation_0sj8l")
 }
 
-[node name="UpgradeCard" type="Control" unique_id=2119865948 node_paths=PackedStringArray("anim", "card", "front")]
+[node name="UpgradeCard" type="Control" unique_id=2119865948 node_paths=PackedStringArray("anim", "card", "front", "click")]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 8.0
@@ -330,6 +331,7 @@ anim = NodePath("AnimationPlayer")
 card = NodePath("")
 burn = SubResource("ShaderMaterial_clse2")
 front = NodePath("CanvasGroup/Back/Front")
+click = NodePath("Click")
 
 [node name="Button" type="Button" parent="." unique_id=1423483263]
 layout_mode = 0
@@ -364,6 +366,10 @@ volume_db = -20.0
 
 [node name="Flame" type="AudioStreamPlayer" parent="." unique_id=65298394]
 stream = ExtResource("6_clse2")
+volume_db = -20.0
+
+[node name="Click" type="AudioStreamPlayer" parent="." unique_id=1341972149]
+stream = ExtResource("6_48ur4")
 volume_db = -20.0
 
 [connection signal="mouse_entered" from="Button" to="." method="_on_button_mouse_entered"]

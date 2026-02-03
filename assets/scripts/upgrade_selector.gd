@@ -34,7 +34,7 @@ func _exit_tree() -> void:
 
 func disable_skip() -> void:
 	deny_button.disabled = true
-	
+
 func remove() -> void:
 	disable_all()
 	card1.unreveal()
@@ -42,7 +42,7 @@ func remove() -> void:
 	card2.unreveal()
 	await get_tree().create_timer(0.2).timeout
 	card3.unreveal()
-	await get_tree().create_timer(1).timeout
+	await get_tree().create_timer(0.5).timeout
 	anim.play("hide")
 	await anim.animation_finished
 	Global.upgrade_selected.emit()
@@ -77,7 +77,7 @@ func _on_deny_pressed() -> void:
 	disable_skip()
 	disable_all()
 	await card1.destroy()
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(0.25).timeout
 	anim.play("hide")
 	await anim.animation_finished
 	Global.upgrade_selected.emit()

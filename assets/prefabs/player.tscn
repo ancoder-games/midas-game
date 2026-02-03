@@ -23,6 +23,8 @@
 [ext_resource type="AudioStream" uid="uid://bmeap0jxxj0i1" path="res://assets/sfx/Sword_Swing/Woosh 8.wav" id="18_j6ikr"]
 [ext_resource type="AudioStream" uid="uid://b7q5fc4cpcobg" path="res://assets/sfx/Sword_Swing/Woosh 9.wav" id="19_2e7v5"]
 [ext_resource type="AudioStream" uid="uid://bjwp5a7jqe7o" path="res://assets/sfx/Sword_Swing/Woosh 10.wav" id="20_t0nda"]
+[ext_resource type="AudioStream" uid="uid://dy0280yk2pxn5" path="res://assets/sfx/UI_Click.wav" id="23_8eak0"]
+[ext_resource type="AudioStream" uid="uid://cxs302vj8osee" path="res://assets/sfx/skaboom.wav" id="24_ep658"]
 
 [sub_resource type="Shader" id="Shader_hdmdu"]
 code = "// NOTE: Shader automatically converted from Godot Engine 4.6.stable's StandardMaterial3D.
@@ -233,6 +235,11 @@ stream_12/stream = ExtResource("9_ep658")
 stream_13/stream = ExtResource("10_yh6ph")
 stream_14/stream = ExtResource("11_0j1qo")
 stream_15/stream = ExtResource("12_xa8re")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_8eak0"]
+random_pitch = 1.122462
+streams_count = 1
+stream_0/stream = ExtResource("23_8eak0")
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5ov36"]
 radius = 0.1
@@ -3819,7 +3826,7 @@ animations = [{
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_bcxd0"]
 
-[node name="Player" type="CharacterBody3D" unique_id=481594508 node_paths=PackedStringArray("head", "camera", "interaction_raycast", "screen_effects_anim", "footsteps_audio", "surface_cast", "viewmodel_anim", "RMB_debounce_timer", "dash_timer", "upgrade_ui", "slash_sfx", "particle_spawn")]
+[node name="Player" type="CharacterBody3D" unique_id=481594508 node_paths=PackedStringArray("head", "camera", "interaction_raycast", "screen_effects_anim", "footsteps_audio", "surface_cast", "viewmodel_anim", "RMB_debounce_timer", "dash_timer", "upgrade_ui", "slash_sfx", "hit_sfx", "final_hit_sfx", "particle_spawn")]
 collision_layer = 4
 collision_mask = 9
 script = ExtResource("1_bcxd0")
@@ -3836,6 +3843,8 @@ upgrade_ui = NodePath("ScreenEffects/UpgradeUI")
 upgrade_selector = ExtResource("4_6rjsx")
 arms = SubResource("ShaderMaterial_dyjkh")
 slash_sfx = NodePath("Head/arms/CharacterArmature/Skeleton3D/BoneAttachment3D/bladeofmidas/Slash")
+hit_sfx = NodePath("Head/arms/CharacterArmature/Skeleton3D/BoneAttachment3D/bladeofmidas/Hit")
+final_hit_sfx = NodePath("Head/arms/CharacterArmature/Skeleton3D/BoneAttachment3D/bladeofmidas/FinalHit")
 debris_vfx = ExtResource("3_7qrrw")
 impact_vfx = ExtResource("4_8eak0")
 particle_spawn = NodePath("Head/arms/CharacterArmature/ParticleSpawn")
@@ -4030,6 +4039,15 @@ surface_material_override/0 = SubResource("StandardMaterial3D_503o1")
 transform = Transform3D(0.76923096, -4.172325e-07, 4.3213367e-07, -2.9802322e-08, 0.7692311, 8.940697e-08, 5.9604645e-08, -1.4901161e-08, 0.7692307, -0.022853792, 0.7001051, -0.0008071661)
 stream = SubResource("AudioStreamRandomizer_hdmdu")
 volume_db = -20.0
+
+[node name="Hit" type="AudioStreamPlayer3D" parent="Head/arms/CharacterArmature/Skeleton3D/BoneAttachment3D/bladeofmidas" unique_id=663483495]
+stream = SubResource("AudioStreamRandomizer_8eak0")
+volume_db = -30.0
+
+[node name="FinalHit" type="AudioStreamPlayer3D" parent="Head/arms/CharacterArmature/Skeleton3D/BoneAttachment3D/bladeofmidas" unique_id=1776476193]
+stream = ExtResource("24_ep658")
+volume_db = -35.0
+max_db = 2.0
 
 [node name="Hitbox" type="Area3D" parent="Head/arms/CharacterArmature/Skeleton3D/BoneAttachment3D" unique_id=933870862]
 transform = Transform3D(0.9953233, 0.032852333, 0.09084182, -0.03215024, 0.9994408, -0.009181857, -0.09109266, 0.0062184036, 0.9958231, 0.0415895, 0.2994762, -0.050616577)

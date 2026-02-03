@@ -6,6 +6,7 @@ class_name UpgradeCard
 @export var selector: UpgradeSelector
 @export var burn: ShaderMaterial
 @export var front: Node2D
+@export var click: AudioStreamPlayer
 
 var enabled = false:
 	set(value):
@@ -45,6 +46,7 @@ func destroy() -> void:
 
 func _on_button_pressed() -> void:
 	if not enabled: return
+	click.play()
 	selector.disable_all()
 	selector.disable_skip()
 
