@@ -8270,6 +8270,12 @@ _subresources={
 "use_external/fallback_path": "",
 "use_external/path": ""
 }
+},
+"nodes": {
+"PATH:Armature/Skeleton3D": {
+"retarget/bone_map": null,
+"retarget/bone_renamer/rename_bones": false
+}
 }
 }
 gltf/naming_version=2

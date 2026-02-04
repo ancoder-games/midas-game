@@ -707,7 +707,7 @@ _data = {
 &"spawn": SubResource("Animation_gbkt2")
 }
 
-[node name="Enemy" type="CharacterBody3D" unique_id=128184059 node_paths=PackedStringArray("player_detector", "spawn_anim", "KBT", "mesh", "anim")]
+[node name="Enemy" type="CharacterBody3D" unique_id=128184059 node_paths=PackedStringArray("player_detector", "spawn_anim", "KBT", "mesh", "anim", "particle_spawn")]
 collision_layer = 8
 collision_mask = 5
 script = ExtResource("1_s6r74")
@@ -718,6 +718,7 @@ debris_vfx = ExtResource("2_twvby")
 impact_vfx = ExtResource("3_2tghb")
 mesh = NodePath("brute/Armature/Skeleton3D/Icosphere_001")
 anim = NodePath("brute/AnimationPlayer")
+particle_spawn = NodePath("SpringArm3D/ParticleSpawn")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=962702122]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.91155064, 0)
@@ -794,6 +795,14 @@ libraries/ = SubResource("AnimationLibrary_au1u2")
 [node name="KBT" type="Timer" parent="." unique_id=1477679902]
 wait_time = 0.1
 one_shot = true
+
+[node name="SpringArm3D" type="SpringArm3D" parent="." unique_id=77247967]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+spring_length = -0.5
+margin = 0.5
+
+[node name="ParticleSpawn" type="Marker3D" parent="SpringArm3D" unique_id=146601239]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5004035)
 
 [connection signal="body_entered" from="PlayerDetection" to="." method="_on_player_detection_body_entered"]
 

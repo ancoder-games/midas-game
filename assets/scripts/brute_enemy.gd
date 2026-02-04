@@ -22,13 +22,14 @@ var state: States = States.Spawning
 
 func died() -> void:
 	super.died()
-	spawn_anim.play("despawn")
 	state = States.Dying
+	play_anim("Walking")
+	spawn_anim.play("despawn")
 
 	# Knockback
 	KBT.start()
 	var normal: Vector2 = (Vector2(global_position.x, global_position.z) - Vector2(Player.instance.global_position.x, Player.instance.global_position.z)).normalized()
-	velocity = Vector3(normal.x, 0.1, normal.y) * 60
+	velocity = Vector3(normal.x, 0.1, normal.y) * 20
 
 	await spawn_anim.animation_finished
 	queue_free()
@@ -43,10 +44,10 @@ func _ready() -> void:
 	state = States.Walking
 
 func _physics_process(delta: float) -> void:
-	super._physics_process(delta)
 	if state == States.Dying:
-		move_and_slide()
+		move_and_collide(velocity)
 		return
+	super._physics_process(delta)
 	_on_recalculate_direction()
 
 	var diff_speed: float = min(speed + (0.1 * Global.current_room), 4)
@@ -73,10 +74,14 @@ func _on_recalculate_direction() -> void:
 	rotation.x = 0
 
 func _attack_player() -> void:
+	if is_dead:
+		return
 	if player_detector.overlaps_body(Player.instance):
 		Player.instance.health -= 50
 
 func _attack_finished() -> void:
+	if is_dead:
+		return
 	state = States.Walking
 
 func _on_player_detection_body_entered(body: Node3D) -> void:
@@ -97,7 +102,7 @@ func _on_player_detection_body_entered(body: Node3D) -> void:
 			get_tree().root.add_child(impact)
 			get_tree().root.add_child(debris)
 
-			debris.global_position = global_position + Vector3(0, 1.5, 0)
-			impact.global_position = global_position + Vector3(0, 1.5, 0)
+			debris.global_position = particle_spawn.global_position
+			impact.global_position = particle_spawn.global_position
 			impact.emitting = true
 			debris.emitting = true

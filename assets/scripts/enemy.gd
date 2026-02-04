@@ -3,6 +3,7 @@ class_name Enemy
 
 @export_category("References")
 @export var anim: AnimationPlayer
+@export var particle_spawn: Marker3D
 
 @export_category("Stats")
 @export var health: float = 3:

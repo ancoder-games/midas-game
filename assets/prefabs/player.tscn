@@ -243,7 +243,7 @@ stream_0/stream = ExtResource("23_8eak0")
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5ov36"]
 radius = 0.1
-height = 1.5067383
+height = 2.0002494
 
 [sub_resource type="Animation" id="Animation_5ov36"]
 resource_name = "CharacterArmature|Consumable_Drink_001"
@@ -3944,13 +3944,13 @@ bones/29/position = Vector3(-0.16156738, 0.1386473, 0.029081635)
 bones/29/rotation = Quaternion(0.8460073, -0.46808606, -0.20944521, -0.1459449)
 bones/29/scale = Vector3(1.0000002, 1.0000005, 1)
 bones/30/position = Vector3(-4.737874e-09, 0.10789239, 2.3513287e-08)
-bones/30/rotation = Quaternion(-0.3821362, -0.18054356, 0.01638019, 0.9061499)
+bones/30/rotation = Quaternion(-0.052616857, 0.08124411, 0.12809964, 0.9870266)
 bones/30/scale = Vector3(1, 1.0000001, 1)
 bones/31/position = Vector3(-3.345491e-09, 0.3092433, 2.533197e-08)
-bones/31/rotation = Quaternion(-0.12603836, -0.13582565, 0.4963471, 0.8481188)
+bones/31/rotation = Quaternion(0.14567995, 0.31718466, 0.43097025, 0.8321274)
 bones/31/scale = Vector3(0.99999994, 0.99999976, 0.9999999)
 bones/32/position = Vector3(-9.003676e-09, 0.399976, -1.2803111e-08)
-bones/32/rotation = Quaternion(0.13591969, 0.16871002, -0.018397732, 0.976076)
+bones/32/rotation = Quaternion(0.055672992, 0.21799381, -0.13906479, 0.964386)
 bones/32/scale = Vector3(0.9999998, 0.99999994, 1.0000001)
 bones/33/position = Vector3(1.2091225e-08, 0.047664475, 1.1909828e-08)
 bones/33/rotation = Quaternion(-0.13818817, 0.006583264, 0.14564426, 0.97961646)
@@ -4015,7 +4015,7 @@ transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0, 0)
 surface_material_override/0 = SubResource("ShaderMaterial_dyjkh")
 
 [node name="BoneAttachment3D" type="BoneAttachment3D" parent="Head/arms/CharacterArmature/Skeleton3D" index="1" unique_id=675923191]
-transform = Transform3D(-0.002260238, -0.33628273, -0.94175875, -0.07946073, -0.93872225, 0.3353892, -0.9968353, 0.075591005, -0.02459976, -0.40507933, -0.50761104, -0.36238977)
+transform = Transform3D(-0.23643729, -0.96625006, -0.10226771, -0.7418586, 0.11154695, 0.6612128, -0.6274891, 0.23220319, -0.7431951, -0.8798186, 0.07198852, -0.061145037)
 bone_name = "Wrist.R"
 bone_idx = 32
 
@@ -4039,6 +4039,7 @@ surface_material_override/0 = SubResource("StandardMaterial3D_503o1")
 transform = Transform3D(0.76923096, -4.172325e-07, 4.3213367e-07, -2.9802322e-08, 0.7692311, 8.940697e-08, 5.9604645e-08, -1.4901161e-08, 0.7692307, -0.022853792, 0.7001051, -0.0008071661)
 stream = SubResource("AudioStreamRandomizer_hdmdu")
 volume_db = -20.0
+pitch_scale = 1.4
 
 [node name="Hit" type="AudioStreamPlayer3D" parent="Head/arms/CharacterArmature/Skeleton3D/BoneAttachment3D/bladeofmidas" unique_id=663483495]
 stream = SubResource("AudioStreamRandomizer_8eak0")
@@ -4055,7 +4056,7 @@ collision_layer = 4
 collision_mask = 8
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Head/arms/CharacterArmature/Skeleton3D/BoneAttachment3D/Hitbox" unique_id=1860344573]
-transform = Transform3D(0.07608732, -0.9967311, -0.027161272, 0.99710065, 0.07608252, 0.0012178123, 0.0008545816, -0.027175372, 0.99963135, -0.6137912, 0.045600414, -0.01717937)
+transform = Transform3D(0.07608724, -0.9967311, -0.027161198, 0.99710053, 0.07608252, 0.0012178123, 0.0008546412, -0.027175372, 0.99963135, -0.85974216, 0.06437397, -0.023884684)
 shape = SubResource("CapsuleShape3D_5ov36")
 debug_color = Color(0, 0.55, 0.34833327, 1)
 

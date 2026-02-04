@@ -1536,7 +1536,9 @@ autoplay = true
 [node name="Column2" parent="." unique_id=1095389724 instance=ExtResource("9_t2tnc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 6)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Column2" unique_id=594482451]
+[node name="StaticBody3D" type="StaticBody3D" parent="Column2" unique_id=1409414273]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Column2/StaticBody3D" unique_id=594482451]
 transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 99.99999, 0, -99.99999, -1.1920929e-05, 0, 0, 0)
 shape = SubResource("ConvexPolygonShape3D_t2tnc")
 

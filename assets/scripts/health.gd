@@ -15,6 +15,8 @@ func _ready() -> void:
 func _on_died() -> void:
 	death_sequence.play("death")
 	Player.instance.health = - INF
+	target_health = 0
+	target_damage = 0
 	skull.material.set("shader_parameter/golden_amount", 0)
 
 func _on_health_changed(new: float) -> void:
