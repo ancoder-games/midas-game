@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://bpwli37urhstc"]
+
+[ext_resource type="Script" uid="uid://kncvgcitdpqf" path="res://assets/scripts/leaderboard_entry.gd" id="1_kika4"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eik2h"]
+bg_color = Color(0.8509804, 0.8509804, 0.8509804, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="SystemFont" id="SystemFont_ojv0p"]
+font_names = PackedStringArray("Calibri")
+font_weight = 800
+subpixel_positioning = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_mylb0"]
+font = SubResource("SystemFont_ojv0p")
+font_size = 30
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 20
+shadow_color = Color(0, 0, 0, 1)
+
+[node name="Entry" type="PanelContainer" unique_id=1741162368 node_paths=PackedStringArray("pn", "sv")]
+custom_minimum_size = Vector2(0, 45)
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_eik2h")
+script = ExtResource("1_kika4")
+pn = NodePath("HBoxContainer/MarginContainer/PlayerName")
+sv = NodePath("HBoxContainer/MarginContainer2/ScoreValue")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=44033405]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer" unique_id=2050125136]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+
+[node name="PlayerName" type="Label" parent="HBoxContainer/MarginContainer" unique_id=1423253227]
+layout_mode = 2
+text = "PlayerName"
+label_settings = SubResource("LabelSettings_mylb0")
+
+[node name="MarginContainer2" type="MarginContainer" parent="HBoxContainer" unique_id=2081368543]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_constants/margin_right = 20
+
+[node name="ScoreValue" type="Label" parent="HBoxContainer/MarginContainer2" unique_id=483541347]
+layout_mode = 2
+text = "50 Rooms"
+label_settings = SubResource("LabelSettings_mylb0")

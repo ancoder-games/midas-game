@@ -65,6 +65,7 @@ shape = SubResource("BoxShape3D_vy2yy")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 stream = ExtResource("3_1j1lv")
 volume_db = -15.0
+bus = &"SFX"
 
 [node name="Arch_Door_bottompivot" parent="." unique_id=1199359807 instance=ExtResource("4_vt5sa")]
 

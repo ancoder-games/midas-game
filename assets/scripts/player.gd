@@ -132,7 +132,7 @@ func _process(delta: float) -> void:
 	if not enabled:
 		return
 	# Drain health every frame
-	health -= delta * 1 * Global.current_room * 0.1
+	health -= delta * 2 * Global.current_room * 0.1
 
 	camera.fov = lerp(camera.fov, target_fov, delta * 20)
 

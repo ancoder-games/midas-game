@@ -23,13 +23,13 @@ var state: States = States.Spawning
 func died() -> void:
 	super.died()
 	state = States.Dying
-	play_anim("Walking")
+	play_anim("Die")
 	spawn_anim.play("despawn")
 
 	# Knockback
 	KBT.start()
 	var normal: Vector2 = (Vector2(global_position.x, global_position.z) - Vector2(Player.instance.global_position.x, Player.instance.global_position.z)).normalized()
-	velocity = Vector3(normal.x, 0.1, normal.y) * 20
+	velocity = Vector3(normal.x, 0.1, normal.y) * 5
 
 	await spawn_anim.animation_finished
 	queue_free()

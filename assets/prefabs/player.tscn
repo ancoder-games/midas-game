@@ -56,8 +56,21 @@ uniform vec3 uv2_offset;
 
 uniform float progress: hint_range(0.0, 1.0, 0.01);
 
+uniform float z_clip_scale: hint_range(0.0, 1.0, 0.1) = 1.0;
+uniform float fov_override = 75;
+
 void vertex() {
 	UV = UV * uv1_scale.xy + uv1_offset.xy;
+
+	Z_CLIP_SCALE = z_clip_scale;
+
+	if (!IN_SHADOW_PASS) {
+		float flip_y = sign(PROJECTION_MATRIX[1][1]);
+		float aspect = PROJECTION_MATRIX[1][1] / PROJECTION_MATRIX[0][0];
+		float f = flip_y / tan(fov_override * PI / 360.0);
+		PROJECTION_MATRIX[0][0] = f / aspect;
+		PROJECTION_MATRIX[1][1] = f;
+	}
 }
 
 void fragment() {
@@ -103,6 +116,8 @@ shader_parameter/uv1_offset = Vector3(0, 0, 0)
 shader_parameter/uv2_scale = Vector3(1, 1, 1)
 shader_parameter/uv2_offset = Vector3(0, 0, 0)
 shader_parameter/progress = 0.0
+shader_parameter/z_clip_scale = 1.0
+shader_parameter/fov_override = 70.0
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_cb5na"]
 radius = 0.25
@@ -124,10 +139,11 @@ metadata/_stencil_owned = true
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dyjkh"]
 resource_name = "Material"
 next_pass = SubResource("StandardMaterial3D_hdmdu")
-cull_mode = 2
 albedo_color = Color(0.7179566, 0.7179566, 0.7179566, 1)
 metallic = 1.0
 roughness = 0.5
+use_fov_override = true
+fov_override = 70.0
 stencil_mode = 2
 stencil_flags = 2
 stencil_color = Color(0, 0, 0, 0)
@@ -150,6 +166,9 @@ cull_mode = 2
 albedo_color = Color(0.9067462, 0.72723466, 0, 1)
 metallic = 1.0
 roughness = 0.5
+z_clip_scale = 0.5
+use_fov_override = true
+fov_override = 70.0
 stencil_mode = 2
 stencil_flags = 2
 stencil_color = Color(0, 0, 0, 0)
@@ -171,6 +190,8 @@ next_pass = SubResource("StandardMaterial3D_mr52g")
 cull_mode = 2
 albedo_color = Color(0.92618287, 0.7278665, 0, 1)
 roughness = 0.5
+use_fov_override = true
+fov_override = 70.0
 stencil_mode = 2
 stencil_flags = 2
 stencil_color = Color(0, 0, 0, 0)
@@ -191,6 +212,9 @@ resource_name = "Material.003"
 next_pass = SubResource("StandardMaterial3D_7jatv")
 cull_mode = 2
 metallic = 1.0
+z_clip_scale = 0.5
+use_fov_override = true
+fov_override = 70.0
 stencil_mode = 2
 stencil_flags = 2
 stencil_color = Color(0, 0, 0, 0)
@@ -213,6 +237,9 @@ cull_mode = 2
 albedo_color = Color(0.9067462, 0.72723466, 0, 1)
 metallic = 1.0
 roughness = 0.5
+z_clip_scale = 0.5
+use_fov_override = true
+fov_override = 70.0
 stencil_mode = 2
 stencil_flags = 2
 stencil_color = Color(0, 0, 0, 0)
@@ -243,7 +270,7 @@ stream_0/stream = ExtResource("23_8eak0")
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5ov36"]
 radius = 0.1
-height = 2.0002494
+height = 2.2808242
 
 [sub_resource type="Animation" id="Animation_5ov36"]
 resource_name = "CharacterArmature|Consumable_Drink_001"
@@ -3864,7 +3891,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=4387344]
 
 [node name="InteractionCast" type="RayCast3D" parent="Head" unique_id=697538610]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.25)
 target_position = Vector3(0, 0, -2)
 collision_mask = 2
 hit_from_inside = true
@@ -3944,13 +3970,13 @@ bones/29/position = Vector3(-0.16156738, 0.1386473, 0.029081635)
 bones/29/rotation = Quaternion(0.8460073, -0.46808606, -0.20944521, -0.1459449)
 bones/29/scale = Vector3(1.0000002, 1.0000005, 1)
 bones/30/position = Vector3(-4.737874e-09, 0.10789239, 2.3513287e-08)
-bones/30/rotation = Quaternion(-0.052616857, 0.08124411, 0.12809964, 0.9870266)
+bones/30/rotation = Quaternion(-0.11520528, 0.016942235, 0.09133837, 0.98898846)
 bones/30/scale = Vector3(1, 1.0000001, 1)
 bones/31/position = Vector3(-3.345491e-09, 0.3092433, 2.533197e-08)
-bones/31/rotation = Quaternion(0.14567995, 0.31718466, 0.43097025, 0.8321274)
+bones/31/rotation = Quaternion(0.08776704, 0.088261366, 0.49916115, 0.8575227)
 bones/31/scale = Vector3(0.99999994, 0.99999976, 0.9999999)
 bones/32/position = Vector3(-9.003676e-09, 0.399976, -1.2803111e-08)
-bones/32/rotation = Quaternion(0.055672992, 0.21799381, -0.13906479, 0.964386)
+bones/32/rotation = Quaternion(0.07971097, 0.20385365, -0.103469074, 0.97024953)
 bones/32/scale = Vector3(0.9999998, 0.99999994, 1.0000001)
 bones/33/position = Vector3(1.2091225e-08, 0.047664475, 1.1909828e-08)
 bones/33/rotation = Quaternion(-0.13818817, 0.006583264, 0.14564426, 0.97961646)
@@ -4015,12 +4041,12 @@ transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0, 0)
 surface_material_override/0 = SubResource("ShaderMaterial_dyjkh")
 
 [node name="BoneAttachment3D" type="BoneAttachment3D" parent="Head/arms/CharacterArmature/Skeleton3D" index="1" unique_id=675923191]
-transform = Transform3D(-0.23643729, -0.96625006, -0.10226771, -0.7418586, 0.11154695, 0.6612128, -0.6274891, 0.23220319, -0.7431951, -0.8798186, 0.07198852, -0.061145037)
+transform = Transform3D(-0.26272014, -0.9197006, -0.2917695, -0.37188542, -0.18251052, 0.91015965, -0.8903251, 0.34762183, -0.29407442, -0.8331814, -0.14156133, -0.08014187)
 bone_name = "Wrist.R"
 bone_idx = 32
 
 [node name="bladeofmidas" parent="Head/arms/CharacterArmature/Skeleton3D/BoneAttachment3D" unique_id=2093156506 instance=ExtResource("3_5ov36")]
-transform = Transform3D(0.109084256, -1.2911799, 0.104666054, 1.1526699, 0.14467861, 0.58345526, -0.59114516, 0.04384587, 1.1569896, 0.09924781, 0.2951038, -0.049193725)
+transform = Transform3D(0.10908432, -1.2911798, 0.104666054, 1.1526699, 0.14467865, 0.5834552, -0.59114504, 0.043845624, 1.1569896, 0.10418022, 0.3024603, -0.076824546)
 
 [node name="Cube" parent="Head/arms/CharacterArmature/Skeleton3D/BoneAttachment3D/bladeofmidas" index="0"]
 surface_material_override/0 = SubResource("StandardMaterial3D_dyjkh")
@@ -4033,6 +4059,7 @@ surface_material_override/0 = SubResource("StandardMaterial3D_e5sg8")
 surface_material_override/1 = SubResource("StandardMaterial3D_as852")
 
 [node name="Plane" parent="Head/arms/CharacterArmature/Skeleton3D/BoneAttachment3D/bladeofmidas" index="3"]
+transform = Transform3D(0, 1, 1.1920929e-07, -0.9999998, 4.4703484e-08, -5.9604645e-08, 2.9802322e-08, 2.9802322e-08, 0.9999999, -0.0017236471, 0.035567045, -8.940697e-08)
 surface_material_override/0 = SubResource("StandardMaterial3D_503o1")
 
 [node name="Slash" type="AudioStreamPlayer3D" parent="Head/arms/CharacterArmature/Skeleton3D/BoneAttachment3D/bladeofmidas" unique_id=708213469]
@@ -4040,15 +4067,18 @@ transform = Transform3D(0.76923096, -4.172325e-07, 4.3213367e-07, -2.9802322e-08
 stream = SubResource("AudioStreamRandomizer_hdmdu")
 volume_db = -20.0
 pitch_scale = 1.4
+bus = &"SFX"
 
 [node name="Hit" type="AudioStreamPlayer3D" parent="Head/arms/CharacterArmature/Skeleton3D/BoneAttachment3D/bladeofmidas" unique_id=663483495]
 stream = SubResource("AudioStreamRandomizer_8eak0")
 volume_db = -30.0
+bus = &"SFX"
 
 [node name="FinalHit" type="AudioStreamPlayer3D" parent="Head/arms/CharacterArmature/Skeleton3D/BoneAttachment3D/bladeofmidas" unique_id=1776476193]
 stream = ExtResource("24_ep658")
 volume_db = -35.0
 max_db = 2.0
+bus = &"SFX"
 
 [node name="Hitbox" type="Area3D" parent="Head/arms/CharacterArmature/Skeleton3D/BoneAttachment3D" unique_id=933870862]
 transform = Transform3D(0.9953233, 0.032852333, 0.09084182, -0.03215024, 0.9994408, -0.009181857, -0.09109266, 0.0062184036, 0.9958231, 0.0415895, 0.2994762, -0.050616577)
@@ -4056,7 +4086,7 @@ collision_layer = 4
 collision_mask = 8
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Head/arms/CharacterArmature/Skeleton3D/BoneAttachment3D/Hitbox" unique_id=1860344573]
-transform = Transform3D(0.07608724, -0.9967311, -0.027161198, 0.99710053, 0.07608252, 0.0012178123, 0.0008546412, -0.027175372, 0.99963135, -0.85974216, 0.06437397, -0.023884684)
+transform = Transform3D(0.0760871, -0.99673104, -0.02716121, 0.99710006, 0.07608266, 0.0012178272, 0.0008546859, -0.027175128, 0.99963135, -0.7199131, 0.053700924, -0.02007246)
 shape = SubResource("CapsuleShape3D_5ov36")
 debug_color = Color(0, 0.55, 0.34833327, 1)
 
@@ -4108,6 +4138,7 @@ target_position = Vector3(0, -0.5, 0)
 [node name="Footsteps" type="AudioStreamPlayer3D" parent="SurfaceCast" unique_id=2094541369]
 stream = SubResource("AudioStreamRandomizer_bcxd0")
 volume_db = -15.0
+bus = &"Environment"
 
 [node name="RMBDebounce" type="Timer" parent="." unique_id=1051670907]
 one_shot = true
