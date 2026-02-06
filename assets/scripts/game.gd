@@ -37,14 +37,16 @@ func generate_post_level() -> void:
 			post_level.append([])
 			for enemy in randi_range(1, 6):
 				post_level[wave].append("DEFAULT")
-		if randi_range(1, 4) == 1:
+		if randi_range(1, 2) == 1:
 			post_level[-1][0] = "BRUTE"
 
 func _ready() -> void:
+	Global.reset_state()
 	Global.next_room_proceed.connect(_next_room_proceed)
 	Global.game_over.connect(_game_over)
 	Global.enemy_died.connect(_enemy_died)
-	_next_room_proceed()
+	Global.game_started.connect(_next_room_proceed.bind(1))
+	_next_room_proceed(2)
 
 func _enemy_died() -> void:
 	enemies_left -= 1
@@ -67,26 +69,31 @@ func _enemy_died() -> void:
 func _game_over() -> void:
 	current_room.queue_free.call_deferred()
 
-func _next_room_proceed():
-	if current_room:
-		current_room.queue_free.call_deferred()
+func _next_room_proceed(part: int = 0):
+	# part == 2 to prevent enemy spawn
+	# Call again part == 1 to spawn enemies only
+	if part == 2 or part == 0:
+		if current_room:
+			current_room.queue_free.call_deferred()
 
-	if not Global.current_room < pre_level_generation.size():
-		room_size = randi_range(0, 1)
-	else:
-		room_size = 0
-	current_room = (room if room_size == 0 else room_big).instantiate()
-	Global.current_room += 1
-	add_child(current_room)
-	# Reset room state
-	enemies_left = 0
-	current_wave = 0
-	Global.room_cleared = false
-	Global.next_room_ready.emit()
-	generate_post_level()
-	await get_tree().create_timer(1).timeout
-	# Spawn enemy
-	_spawn_enemies()
+		if not Global.current_room < pre_level_generation.size():
+			room_size = randi_range(0, 1)
+		else:
+			room_size = 0
+		current_room = (room if room_size == 0 else room_big).instantiate()
+		Global.current_room += 1
+		add_child(current_room)
+		Global.next_room_ready.emit()
+
+	if part == 1 or part == 0:
+		# Reset room state
+		enemies_left = 0
+		current_wave = 0
+		Global.room_cleared = false
+		generate_post_level()
+		await get_tree().create_timer(1).timeout
+		# Spawn enemy
+		_spawn_enemies()
 
 func _pick_random_spawn() -> Vector3:
 	if Global.current_enemy_spawn_positions.size() == 0:

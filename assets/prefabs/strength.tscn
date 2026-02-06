@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://ki15h2gi8vjv"]
+[gd_scene format=3 uid="uid://ki15h2gi8vjv"]
 
 [ext_resource type="Texture2D" uid="uid://bvwupputr1rje" path="res://assets/art/textures/strength.svg" id="1_s1chx"]
 [ext_resource type="Script" uid="uid://dl60dyx6r0s4c" path="res://assets/scripts/strength.gd" id="2_hr7bd"]
@@ -15,16 +15,17 @@ outline_color = Color(0, 0, 0, 1)
 shadow_size = 10
 shadow_color = Color(0, 0, 0, 1)
 
-[node name="Front" type="Sprite2D"]
+[node name="Front" type="Sprite2D" unique_id=1743589938]
 texture = ExtResource("1_s1chx")
 script = ExtResource("2_hr7bd")
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=1454505024]
 offset_left = -83.0
 offset_top = 46.0
 offset_right = 83.0
 offset_bottom = 145.0
-text = "Hit harder"
+text = "+Strength"
 label_settings = SubResource("LabelSettings_dliqb")
+horizontal_alignment = 1
 autowrap_mode = 2
 metadata/_edit_use_anchors_ = true

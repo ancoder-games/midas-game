@@ -83,26 +83,34 @@ font_names = PackedStringArray("Calibri")
 font_weight = 800
 subpixel_positioning = 0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h4v7p"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pr03r"]
 bg_color = Color(1, 0.8, 0, 1)
+border_width_bottom = 5
+border_color = Color(0.6745098, 0.57254905, 0, 1)
 corner_radius_top_left = 5
 corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
+expand_margin_top = 2.0
+expand_margin_bottom = 2.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k8jvy"]
-bg_color = Color(1, 0.86800003, 0.33999997, 1)
+bg_color = Color(1, 1, 1, 1)
 corner_radius_top_left = 5
 corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oe2g2"]
-bg_color = Color(1, 1, 1, 1)
+bg_color = Color(1, 0.86800003, 0.33999997, 1)
+border_width_bottom = 5
+border_color = Color(1, 0.86800003, 0.33999997, 1)
 corner_radius_top_left = 5
 corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
+expand_margin_top = 2.0
+expand_margin_bottom = 2.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uvi7p"]
 bg_color = Color(1, 0.86800003, 0.33999997, 1)
@@ -122,6 +130,17 @@ font_size = 20
 outline_color = Color(0, 0, 0, 1)
 shadow_size = 10
 shadow_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h4v7p"]
+bg_color = Color(1, 0.8, 0, 1)
+border_width_bottom = 5
+border_color = Color(0.6745098, 0.57254905, 0, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+expand_margin_top = 2.0
+expand_margin_bottom = 2.0
 
 [sub_resource type="SystemFont" id="SystemFont_pr03r"]
 font_names = PackedStringArray("Calibri")
@@ -371,12 +390,12 @@ text = "100"
 label_settings = SubResource("LabelSettings_tl0un")
 
 [node name="ChangeName" type="Button" parent="CenterContainer/VBoxContainer" unique_id=420109762]
-custom_minimum_size = Vector2(145, 40)
+custom_minimum_size = Vector2(150, 45)
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_default_cursor_shape = 2
 theme_override_fonts/font = SubResource("SystemFont_oe2g2")
-theme_override_styles/normal = SubResource("StyleBoxFlat_h4v7p")
+theme_override_styles/normal = SubResource("StyleBoxFlat_pr03r")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_k8jvy")
 theme_override_styles/hover = SubResource("StyleBoxFlat_oe2g2")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_uvi7p")
@@ -400,7 +419,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Exit" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1106320668]
-custom_minimum_size = Vector2(145, 36)
+custom_minimum_size = Vector2(150, 45)
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_default_cursor_shape = 2

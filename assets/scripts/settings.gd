@@ -19,6 +19,8 @@ var volume_environment: float = 100:
 		volume_environment = value
 		_change_volume()
 
+var http: HTTPRequest
+
 func _change_volume() -> void:
 	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("Master"), volume_master / 100)
 	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("SFX"), volume_sfx / 100)
@@ -53,3 +55,26 @@ func load_settings() -> void:
 
 func _ready() -> void:
 	load_settings()
+	http = HTTPRequest.new()
+	add_child(http)
+
+const API_PATH: String = "https://api.simpleboards.dev/api"
+const API_KEY: String = "efff1756-7c49-4daa-a54f-9d1f51f9ba8d"
+const LEADERBOARD_ID: String = "ac936585-8bae-45e1-b49a-08de64c8d3d2"
+
+func _physics_process(_delta: float) -> void:
+	if Input.is_action_just_pressed("fullscreen"):
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN)
+
+signal leaderboard_entry_sumbitted(successful: bool)
+
+func add_leaderboard_entry() -> void:
+	http.request("%s/entries" % API_PATH,
+	["x-api-key: %s" % API_KEY, "Content-Type: application/json"], HTTPClient.METHOD_POST, JSON.stringify({
+  "leaderboardId": LEADERBOARD_ID,
+  "playerDisplayName": player_name,
+  "score": Global.current_room
+	}))
+	http.request_completed.connect(func(_res, resp_code, _headers, _body: PackedByteArray):
+		leaderboard_entry_sumbitted.emit(resp_code == HTTPClient.RESPONSE_OK or resp_code == HTTPClient.RESPONSE_ACCEPTED)
+	)

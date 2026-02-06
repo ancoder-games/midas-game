@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://5xwvko6omdvv" path="res://assets/prefabs/player.tscn" id="3_5gf0t"]
 [ext_resource type="Shader" uid="uid://cmryn6jawfvn1" path="res://assets/shaders/post_process_outlines.gdshader" id="3_j62u1"]
 [ext_resource type="PackedScene" uid="uid://cn3h1y36haqxu" path="res://assets/prefabs/room.tscn" id="4_cb5na"]
+[ext_resource type="PackedScene" uid="uid://cxrhmh6kmprif" path="res://assets/prefabs/pause_menu.tscn" id="7_wfsp4"]
 
 [sub_resource type="Gradient" id="Gradient_5aext"]
 offsets = PackedFloat32Array(0)
@@ -85,6 +86,11 @@ mesh = SubResource("QuadMesh_5gf0t")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=482969659]
 
 [node name="HUD" parent="CanvasLayer" unique_id=359590631 instance=ExtResource("2_dis88")]
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=562854637]
+layer = 2
+
+[node name="PauseMenu" parent="CanvasLayer2" unique_id=409132548 instance=ExtResource("7_wfsp4")]
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=2046064651]
 omni_range = 23.551071

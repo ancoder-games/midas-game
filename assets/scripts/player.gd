@@ -30,6 +30,7 @@ class_name Player
 @export var debris_vfx: PackedScene
 @export var impact_vfx: PackedScene
 @export var particle_spawn: Marker3D
+@export var wake_up_anim: AnimationPlayer
 
 var current_upgrade_selector: UpgradeSelector
 
@@ -55,9 +56,6 @@ signal health_changed(new: float)
 signal died
 var health: float = 100:
 	set(value):
-		if value == -INF:
-			health = 0
-			return
 		health_changed.emit(value)
 		# Apply resistance upgrade
 		health = value / upgrade_resistance
@@ -92,6 +90,11 @@ func _ready() -> void:
 	Global.next_room_ready.connect(_on_next_room_ready)
 	Global.room_clear.connect(_on_room_clear)
 	Global.upgrade_selected.connect(_on_upgrade_selected)
+
+	wake_up_anim.play("wake_up")
+	await wake_up_anim.animation_finished
+	Global.game_has_start = true
+	Global.game_started.emit()
 
 func _on_upgrade_selected() -> void:
 	enabled = true
@@ -137,10 +140,6 @@ func _process(delta: float) -> void:
 	camera.fov = lerp(camera.fov, target_fov, delta * 20)
 
 func _physics_process(delta: float) -> void:
-	# Debug quit
-	if OS.is_debug_build() and Input.is_action_just_pressed("quit"):
-		get_tree().quit()
-
 	if not enabled:
 		return
 

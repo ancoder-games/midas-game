@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://cxrhmh6kmprif"]
 
-[ext_resource type="Texture2D" uid="uid://bbf667i2kh1qg" path="res://assets/art/textures/background_general.svg" id="1_dkeqw"]
+[ext_resource type="Script" uid="uid://cy4ldhrnevhc7" path="res://assets/scripts/pause_menu.gd" id="1_gde2t"]
+[ext_resource type="PackedScene" uid="uid://d2g11o8q50tdv" path="res://assets/prefabs/settings_menu.tscn" id="2_gde2t"]
+[ext_resource type="Texture2D" uid="uid://ol28wg2icx6a" path="res://assets/art/textures/pause_menu.svg" id="3_gde2t"]
 
 [sub_resource type="SystemFont" id="SystemFont_dkeqw"]
 font_names = PackedStringArray("Calibri")
@@ -9,24 +11,32 @@ subpixel_positioning = 0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_343vm"]
 bg_color = Color(1, 0.8, 0, 1)
+border_width_bottom = 5
+border_color = Color(0.6745098, 0.57254905, 0, 1)
 corner_radius_top_left = 5
 corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
+expand_margin_top = 2.0
+expand_margin_bottom = 2.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gde2t"]
-bg_color = Color(1, 0.86800003, 0.33999997, 1)
+bg_color = Color(1, 1, 1, 1)
 corner_radius_top_left = 5
 corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dkeqw"]
-bg_color = Color(1, 1, 1, 1)
+bg_color = Color(1, 0.86800003, 0.33999997, 1)
+border_width_bottom = 5
+border_color = Color(1, 0.86800003, 0.33999997, 1)
 corner_radius_top_left = 5
 corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
+expand_margin_top = 2.0
+expand_margin_bottom = 2.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ir1oc"]
 bg_color = Color(1, 0.86800003, 0.33999997, 1)
@@ -101,13 +111,18 @@ _data = {
 &"fade_out": SubResource("Animation_e1nhh")
 }
 
-[node name="PauseMenu" type="Control" unique_id=409132548]
+[node name="PauseMenu" type="Control" unique_id=409132548 node_paths=PackedStringArray("anim")]
+process_mode = 3
+z_index = 4096
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_gde2t")
+anim = NodePath("AnimationPlayer")
+settings_prefab = ExtResource("2_gde2t")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1273808643]
 layout_mode = 1
@@ -116,7 +131,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_dkeqw")
+texture = ExtResource("3_gde2t")
 expand_mode = 3
 stretch_mode = 5
 
@@ -133,7 +148,7 @@ layout_mode = 2
 theme_override_constants/separation = 20
 
 [node name="Resume" type="Button" parent="CenterContainer/VBoxContainer" unique_id=575204921]
-custom_minimum_size = Vector2(190, 45)
+custom_minimum_size = Vector2(200, 50)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme_override_fonts/font = SubResource("SystemFont_dkeqw")
@@ -155,7 +170,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Settings" type="Button" parent="CenterContainer/VBoxContainer" unique_id=89632138]
-custom_minimum_size = Vector2(190, 45)
+custom_minimum_size = Vector2(200, 50)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme_override_fonts/font = SubResource("SystemFont_dkeqw")
@@ -177,7 +192,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="GiveUp" type="Button" parent="CenterContainer/VBoxContainer" unique_id=865480223]
-custom_minimum_size = Vector2(190, 45)
+custom_minimum_size = Vector2(200, 50)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme_override_fonts/font = SubResource("SystemFont_dkeqw")
@@ -200,3 +215,7 @@ vertical_alignment = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1741332220]
 libraries/ = SubResource("AnimationLibrary_l80yy")
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/GiveUp" to="." method="_on_give_up_pressed"]

@@ -7,14 +7,24 @@ extends Control
 
 @export var settings_prefab: PackedScene
 @export var leaderboard_prefab: PackedScene
+@export var name_prompt: PackedScene
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	Global.load_game()
 
 func _on_start_pressed() -> void:
-	# lore_anim.play("display")
-	pass
+	if Settings.player_name == "":
+		var name_prompt_instance: NamePrompt = name_prompt.instantiate()
+		name_prompt_instance.fade_out = false
+		name_prompt_instance.done.connect(func() -> void:
+			_on_start_pressed()
+			await get_tree().create_timer(0.4).timeout
+			name_prompt_instance.queue_free.call_deferred()
+			)
+		add_child(name_prompt_instance)
+		return
+	lore_anim.play("display")
 
 func _on_start_mouse_entered() -> void:
 	play_anim.play("hover")
@@ -47,3 +57,8 @@ func _on_leaderboard_pressed() -> void:
 		leaderboard_instance.queue_free()
 	)
 	add_child(leaderboard_instance)
+
+func _on_next_pressed() -> void:
+	lore_anim.play("display_transition")
+	await lore_anim.animation_finished
+	Global.change_to_scene(Global.game)

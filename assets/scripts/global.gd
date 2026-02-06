@@ -13,12 +13,17 @@ signal room_clear
 signal enemy_died
 # when upgrade is selected
 signal upgrade_selected
+# when game starts
+signal game_started
 
 var current_room_spawn: Marker3D
+var game_has_start: bool
 
 var current_enemy_spawn_positions: Array[Vector3]
 var current_enemy_spawn: Node3D:
 	set(value):
+		if value == null:
+			return
 		current_enemy_spawn = value
 
 		current_enemy_spawn_positions = []
@@ -38,6 +43,7 @@ func reset_state() -> void:
 	current_enemy_spawn = null
 	current_room_spawn = null
 	current_room = 0
+	game_has_start = false
 	current_enemy_spawn_positions = []
 
 var main_menu: PackedScene

@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://bmtxkqdwl0dv4"]
+[gd_scene format=3 uid="uid://bmtxkqdwl0dv4"]
 
 [ext_resource type="Texture2D" uid="uid://dpi186dasuv1x" path="res://assets/art/textures/reaping.svg" id="1_dliqb"]
 [ext_resource type="Script" uid="uid://bcqg6ekbwb3ev" path="res://assets/scripts/reaping.gd" id="2_f6w5p"]
@@ -15,15 +15,16 @@ outline_color = Color(0, 0, 0, 1)
 shadow_size = 10
 shadow_color = Color(0, 0, 0, 1)
 
-[node name="Front" type="Sprite2D"]
+[node name="Front" type="Sprite2D" unique_id=1521614930]
 texture = ExtResource("1_dliqb")
 script = ExtResource("2_f6w5p")
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=1821500581]
 offset_left = -83.0
 offset_top = 46.0
 offset_right = 83.0
 offset_bottom = 145.0
-text = "Gain more health on enemy kill."
+text = "+Lifesteal"
 label_settings = SubResource("LabelSettings_dliqb")
+horizontal_alignment = 1
 autowrap_mode = 2

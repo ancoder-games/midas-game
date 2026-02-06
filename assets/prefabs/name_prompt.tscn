@@ -55,24 +55,32 @@ subpixel_positioning = 0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e1nhh"]
 bg_color = Color(1, 0.8, 0, 1)
+border_width_bottom = 5
+border_color = Color(0.6745098, 0.57254905, 0, 1)
 corner_radius_top_left = 5
 corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
+expand_margin_top = 2.0
+expand_margin_bottom = 2.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l80yy"]
-bg_color = Color(1, 0.86800003, 0.33999997, 1)
+bg_color = Color(1, 1, 1, 1)
 corner_radius_top_left = 5
 corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hsjrv"]
-bg_color = Color(1, 1, 1, 1)
+bg_color = Color(1, 0.86800003, 0.33999997, 1)
+border_width_bottom = 5
+border_color = Color(1, 0.86800003, 0.33999997, 1)
 corner_radius_top_left = 5
 corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
+expand_margin_top = 2.0
+expand_margin_bottom = 2.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oyjt8"]
 bg_color = Color(1, 0.86800003, 0.33999997, 1)
@@ -188,7 +196,7 @@ text = "Enter a name for the leaderboard:"
 label_settings = SubResource("LabelSettings_e1nhh")
 
 [node name="LineEdit" type="LineEdit" parent="CenterContainer/VBoxContainer" unique_id=1612814259]
-custom_minimum_size = Vector2(0, 40)
+custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
 theme_override_fonts/font = SubResource("SystemFont_hsjrv")
 theme_override_font_sizes/font_size = 25
@@ -198,7 +206,7 @@ alignment = 1
 caret_blink = true
 
 [node name="Button" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1840346733]
-custom_minimum_size = Vector2(120, 37)
+custom_minimum_size = Vector2(136, 45)
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_default_cursor_shape = 2

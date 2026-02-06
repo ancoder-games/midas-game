@@ -12,8 +12,19 @@ font_names = PackedStringArray("Calibri")
 font_weight = 800
 subpixel_positioning = 0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ge00m"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fe8om"]
 bg_color = Color(1, 0.8, 0, 1)
+border_width_bottom = 5
+border_color = Color(0.6745098, 0.57254905, 0, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+expand_margin_top = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ge00m"]
+bg_color = Color(1, 1, 1, 1)
 corner_radius_top_left = 5
 corner_radius_top_right = 5
 corner_radius_bottom_right = 5
@@ -21,17 +32,14 @@ corner_radius_bottom_left = 5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2tjc4"]
 bg_color = Color(1, 0.86800003, 0.33999997, 1)
+border_width_bottom = 5
+border_color = Color(1, 0.86800003, 0.33999997, 1)
 corner_radius_top_left = 5
 corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bwijs"]
-bg_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
+expand_margin_top = 2.0
+expand_margin_bottom = 2.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ipdcx"]
 bg_color = Color(1, 0.86800003, 0.33999997, 1)
@@ -48,6 +56,18 @@ subpixel_positioning = 0
 [sub_resource type="LabelSettings" id="LabelSettings_ajyr3"]
 font = SubResource("SystemFont_l80yy")
 font_size = 26
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 10
+shadow_color = Color(0, 0, 0, 1)
+
+[sub_resource type="SystemFont" id="SystemFont_ge00m"]
+font_names = PackedStringArray("Calibri")
+font_weight = 800
+subpixel_positioning = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_2tjc4"]
+font = SubResource("SystemFont_ge00m")
+font_size = 50
 outline_color = Color(0, 0, 0, 1)
 shadow_size = 10
 shadow_color = Color(0, 0, 0, 1)
@@ -106,7 +126,7 @@ _data = {
 &"fade_out": SubResource("Animation_e1nhh")
 }
 
-[node name="Leaderboard" type="Control" unique_id=409132548 node_paths=PackedStringArray("entry_container", "anim")]
+[node name="Leaderboard" type="Control" unique_id=409132548 node_paths=PackedStringArray("entry_container", "anim", "loading_text", "http")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -117,6 +137,8 @@ script = ExtResource("1_h3pft")
 leaderboard_entry_prefabs = Array[PackedScene]([ExtResource("2_fe8om"), ExtResource("3_ge00m")])
 entry_container = NodePath("CenterContainer/VBoxContainer/MarginContainer2/ScrollContainer/MarginContainer2/Entries")
 anim = NodePath("AnimationPlayer")
+loading_text = NodePath("CenterContainer/Loading")
+http = NodePath("LeaderboardFetch")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1273808643]
 layout_mode = 1
@@ -173,9 +195,9 @@ layout_mode = 2
 size_flags_horizontal = 4
 mouse_default_cursor_shape = 2
 theme_override_fonts/font = SubResource("SystemFont_fe8om")
-theme_override_styles/normal = SubResource("StyleBoxFlat_ge00m")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_2tjc4")
-theme_override_styles/hover = SubResource("StyleBoxFlat_bwijs")
+theme_override_styles/normal = SubResource("StyleBoxFlat_fe8om")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ge00m")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2tjc4")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_ipdcx")
 
 [node name="Label" type="Label" parent="CenterContainer/VBoxContainer/MarginContainer/Exit" unique_id=1432519077]
@@ -190,7 +212,16 @@ label_settings = SubResource("LabelSettings_ajyr3")
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Loading" type="Label" parent="CenterContainer" unique_id=1606100994]
+layout_mode = 2
+text = "Loading..."
+label_settings = SubResource("LabelSettings_2tjc4")
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1878623970]
 libraries/ = SubResource("AnimationLibrary_fe8om")
+
+[node name="LeaderboardFetch" type="HTTPRequest" parent="." unique_id=1653951523]
 
 [connection signal="pressed" from="CenterContainer/VBoxContainer/MarginContainer/Exit" to="." method="_on_exit_pressed"]

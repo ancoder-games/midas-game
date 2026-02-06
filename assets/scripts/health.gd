@@ -5,6 +5,9 @@ extends MarginContainer
 @export var skull: AnimatedSprite2D
 @export var death_sequence: AnimationPlayer
 
+@export var room_label: Label
+@export var rank_label: Label
+
 var target_damage: float = 100
 var target_health: float = 100
 
@@ -13,11 +16,16 @@ func _ready() -> void:
 	Player.instance.died.connect(_on_died)
 
 func _on_died() -> void:
-	death_sequence.play("death")
-	Player.instance.health = - INF
+	Settings.add_leaderboard_entry()
+	room_label.text = "%d" % Global.current_room
 	target_health = 0
 	target_damage = 0
 	skull.material.set("shader_parameter/golden_amount", 0)
+	Settings.leaderboard_entry_sumbitted.connect(func(success: bool) -> void:
+		if not success:
+			rank_label.text = "Leaderboard upload failed! Your efforts were for nothing."
+	)
+	death_sequence.play("death")
 
 func _on_health_changed(new: float) -> void:
 	target_health = new
@@ -31,4 +39,8 @@ func _process(delta: float) -> void:
 
 func _game_over() -> void:
 	Global.game_over.emit()
-	queue_free.call_deferred()
+
+func _next() -> void:
+	death_sequence.play("fade")
+	await death_sequence.animation_finished
+	Global.change_to_scene(Global.main_menu)

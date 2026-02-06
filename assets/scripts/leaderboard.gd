@@ -4,6 +4,9 @@ class_name Leaderboard
 @export var leaderboard_entry_prefabs: Array[PackedScene]
 @export var entry_container: VBoxContainer
 @export var anim: AnimationPlayer
+@export var loading_text: Label
+
+@export var http: HTTPRequest
 
 signal done
 
@@ -22,6 +25,27 @@ class LeaderboardEntryData:
 
 func _ready() -> void:
 	anim.play("fade_in")
+	fetch_entries_and_update()
+	update([])
+
+func fetch_entries_and_update() -> void:
+	http.request("%s/leaderboards/%s/entries" % [Settings.API_PATH, Settings.LEADERBOARD_ID],
+	["x-api-key: %s" % Settings.API_KEY, "Content-Type: application/json"], HTTPClient.METHOD_GET)
+
+	http.request_completed.connect(_entries_fetched)
+
+func _entries_fetched(_res, resp_code, _headers, body: PackedByteArray) -> void:
+	if resp_code == HTTPClient.RESPONSE_OK:
+		var data_raw: String = body.get_string_from_utf8()
+		var entries: Array = JSON.parse_string(data_raw)
+
+		var parsed_entries: Array[LeaderboardEntryData] = []
+		for entry: Dictionary in entries:
+			parsed_entries.append(LeaderboardEntryData.new(entry["playerDisplayName"], (entry["score"] as String).to_int()))
+		update(parsed_entries)
+		loading_text.hide()
+	else:
+		loading_text.text = "Failed to load leaderboard!"
 
 func update(data: Array[LeaderboardEntryData]) -> void:
 	# delete all children
