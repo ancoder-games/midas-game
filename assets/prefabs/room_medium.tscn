@@ -1271,13 +1271,6 @@ light_energy = 2.0
 distance_fade_enabled = true
 omni_range = 8.862199
 
-[node name="AudioStreamPlayer3D3" type="AudioStreamPlayer3D" parent="Torch3" unique_id=1905226835]
-transform = Transform3D(-4.3711385e-08, 0.25881904, 0.9659257, -0.25881904, 0.93301255, -0.25, -0.9659258, -0.24999999, 0.06698726, 0, 0, 0)
-stream = ExtResource("10_aowvx")
-volume_db = -15.0
-autoplay = true
-bus = &"Environment"
-
 [node name="Torch4" parent="." unique_id=1046144660 instance=ExtResource("9_stcnb")]
 transform = Transform3D(-4.3711385e-08, 0.258819, 0.96592575, -8.881785e-16, 0.9659259, -0.25881904, -1.0000001, -1.1313339e-08, -4.2221956e-08, 24.486683, 1.8516815, 9.424499)
 
@@ -1287,13 +1280,6 @@ light_color = Color(1, 0.59300005, 0.26, 1)
 light_energy = 2.0
 distance_fade_enabled = true
 omni_range = 8.862199
-
-[node name="AudioStreamPlayer3D3" type="AudioStreamPlayer3D" parent="Torch4" unique_id=637647031]
-transform = Transform3D(-4.3711385e-08, 0.25881904, 0.9659257, -0.25881904, 0.93301255, -0.25, -0.9659258, -0.24999999, 0.06698726, 0, 0, 0)
-stream = ExtResource("10_aowvx")
-volume_db = -15.0
-autoplay = true
-bus = &"Environment"
 
 [node name="Torch7" parent="." unique_id=611815913 instance=ExtResource("9_stcnb")]
 transform = Transform3D(1, 8.881784e-16, 0, -1.7763568e-15, 0.9659258, -0.258819, 7.1054274e-15, 0.25881898, 0.9659257, 28.903912, 1.8516815, 0.20727082)
@@ -1305,13 +1291,6 @@ light_energy = 2.0
 distance_fade_enabled = true
 omni_range = 8.862199
 
-[node name="AudioStreamPlayer3D3" type="AudioStreamPlayer3D" parent="Torch7" unique_id=1869560050]
-transform = Transform3D(-4.3711385e-08, 0.25881904, 0.9659257, -0.25881904, 0.93301255, -0.25, -0.9659258, -0.24999999, 0.06698726, 0, 0, 0)
-stream = ExtResource("10_aowvx")
-volume_db = -15.0
-autoplay = true
-bus = &"Environment"
-
 [node name="Torch8" parent="." unique_id=1268649621 instance=ExtResource("9_stcnb")]
 transform = Transform3D(1, 8.881784e-16, 0, -1.7763568e-15, 0.9659258, -0.258819, 7.1054274e-15, 0.25881898, 0.9659257, 32.069454, 1.8516815, 0.20727082)
 
@@ -1321,13 +1300,6 @@ light_color = Color(1, 0.59300005, 0.26, 1)
 light_energy = 2.0
 distance_fade_enabled = true
 omni_range = 8.862199
-
-[node name="AudioStreamPlayer3D3" type="AudioStreamPlayer3D" parent="Torch8" unique_id=1201992578]
-transform = Transform3D(-4.3711385e-08, 0.25881904, 0.9659257, -0.25881904, 0.93301255, -0.25, -0.9659258, -0.24999999, 0.06698726, 0, 0, 0)
-stream = ExtResource("10_aowvx")
-volume_db = -15.0
-autoplay = true
-bus = &"Environment"
 
 [node name="Torch9" parent="." unique_id=2104839462 instance=ExtResource("9_stcnb")]
 transform = Transform3D(1, 8.881784e-16, 0, -1.7763568e-15, 0.9659258, -0.258819, 7.1054274e-15, 0.25881898, 0.9659257, 34.90391, 1.8516815, 0.20727082)
@@ -1339,13 +1311,6 @@ light_energy = 2.0
 distance_fade_enabled = true
 omni_range = 8.862199
 
-[node name="AudioStreamPlayer3D3" type="AudioStreamPlayer3D" parent="Torch9" unique_id=609364091]
-transform = Transform3D(-4.3711385e-08, 0.25881904, 0.9659257, -0.25881904, 0.93301255, -0.25, -0.9659258, -0.24999999, 0.06698726, 0, 0, 0)
-stream = ExtResource("10_aowvx")
-volume_db = -15.0
-autoplay = true
-bus = &"Environment"
-
 [node name="Torch10" parent="." unique_id=207166612 instance=ExtResource("9_stcnb")]
 transform = Transform3D(1, 8.881784e-16, 0, -1.7763568e-15, 0.9659258, -0.258819, 7.1054274e-15, 0.25881898, 0.9659257, 38.069454, 1.8516815, 0.20727082)
 
@@ -1355,13 +1320,6 @@ light_color = Color(1, 0.59300005, 0.26, 1)
 light_energy = 2.0
 distance_fade_enabled = true
 omni_range = 8.862199
-
-[node name="AudioStreamPlayer3D3" type="AudioStreamPlayer3D" parent="Torch10" unique_id=1864647403]
-transform = Transform3D(-4.3711385e-08, 0.25881904, 0.9659257, -0.25881904, 0.93301255, -0.25, -0.9659258, -0.24999999, 0.06698726, 0, 0, 0)
-stream = ExtResource("10_aowvx")
-volume_db = -15.0
-autoplay = true
-bus = &"Environment"
 
 [node name="Torch11" parent="." unique_id=991643488 instance=ExtResource("9_stcnb")]
 transform = Transform3D(1, 8.881784e-16, 0, -1.7763568e-15, 0.9659258, -0.258819, 7.1054274e-15, 0.25881898, 0.9659257, 40.90391, 1.8516815, 0.20727082)
@@ -1373,13 +1331,6 @@ light_energy = 2.0
 distance_fade_enabled = true
 omni_range = 8.862199
 
-[node name="AudioStreamPlayer3D3" type="AudioStreamPlayer3D" parent="Torch11" unique_id=1113596422]
-transform = Transform3D(-4.3711385e-08, 0.25881904, 0.9659257, -0.25881904, 0.93301255, -0.25, -0.9659258, -0.24999999, 0.06698726, 0, 0, 0)
-stream = ExtResource("10_aowvx")
-volume_db = -15.0
-autoplay = true
-bus = &"Environment"
-
 [node name="Torch12" parent="." unique_id=1851066279 instance=ExtResource("9_stcnb")]
 transform = Transform3D(1, 8.881784e-16, 0, -1.7763568e-15, 0.9659258, -0.258819, 7.1054274e-15, 0.25881898, 0.9659257, 44.069454, 1.8516815, 0.20727082)
 
@@ -1389,13 +1340,6 @@ light_color = Color(1, 0.59300005, 0.26, 1)
 light_energy = 2.0
 distance_fade_enabled = true
 omni_range = 8.862199
-
-[node name="AudioStreamPlayer3D3" type="AudioStreamPlayer3D" parent="Torch12" unique_id=1314368443]
-transform = Transform3D(-4.3711385e-08, 0.25881904, 0.9659257, -0.25881904, 0.93301255, -0.25, -0.9659258, -0.24999999, 0.06698726, 0, 0, 0)
-stream = ExtResource("10_aowvx")
-volume_db = -15.0
-autoplay = true
-bus = &"Environment"
 
 [node name="Torch13" parent="." unique_id=1164908164 instance=ExtResource("9_stcnb")]
 transform = Transform3D(-1, -2.2626674e-08, -8.4443904e-08, -1.7763568e-15, 0.96592593, -0.25881904, 8.742278e-08, -0.258819, -0.9659258, 44.069454, 1.8516815, 21.80727)
@@ -1407,13 +1351,6 @@ light_energy = 2.0
 distance_fade_enabled = true
 omni_range = 8.862199
 
-[node name="AudioStreamPlayer3D3" type="AudioStreamPlayer3D" parent="Torch13" unique_id=98372753]
-transform = Transform3D(-4.3711385e-08, 0.25881904, 0.9659257, -0.25881904, 0.93301255, -0.25, -0.9659258, -0.24999999, 0.06698726, 0, 0, 0)
-stream = ExtResource("10_aowvx")
-volume_db = -15.0
-autoplay = true
-bus = &"Environment"
-
 [node name="Torch14" parent="." unique_id=1940960615 instance=ExtResource("9_stcnb")]
 transform = Transform3D(-1, -2.2626674e-08, -8.4443904e-08, -1.7763568e-15, 0.96592593, -0.25881904, 8.742278e-08, -0.258819, -0.9659258, 40.90391, 1.8516815, 21.807272)
 
@@ -1423,13 +1360,6 @@ light_color = Color(1, 0.59300005, 0.26, 1)
 light_energy = 2.0
 distance_fade_enabled = true
 omni_range = 8.862199
-
-[node name="AudioStreamPlayer3D3" type="AudioStreamPlayer3D" parent="Torch14" unique_id=2138198115]
-transform = Transform3D(-4.3711385e-08, 0.25881904, 0.9659257, -0.25881904, 0.93301255, -0.25, -0.9659258, -0.24999999, 0.06698726, 0, 0, 0)
-stream = ExtResource("10_aowvx")
-volume_db = -15.0
-autoplay = true
-bus = &"Environment"
 
 [node name="Torch15" parent="." unique_id=1626008112 instance=ExtResource("9_stcnb")]
 transform = Transform3D(-1, -2.2626674e-08, -8.4443904e-08, -1.7763568e-15, 0.96592593, -0.25881904, 8.742278e-08, -0.258819, -0.9659258, 38.069454, 1.8516815, 21.807272)
@@ -1441,13 +1371,6 @@ light_energy = 2.0
 distance_fade_enabled = true
 omni_range = 8.862199
 
-[node name="AudioStreamPlayer3D3" type="AudioStreamPlayer3D" parent="Torch15" unique_id=314413328]
-transform = Transform3D(-4.3711385e-08, 0.25881904, 0.9659257, -0.25881904, 0.93301255, -0.25, -0.9659258, -0.24999999, 0.06698726, 0, 0, 0)
-stream = ExtResource("10_aowvx")
-volume_db = -15.0
-autoplay = true
-bus = &"Environment"
-
 [node name="Torch16" parent="." unique_id=1349014242 instance=ExtResource("9_stcnb")]
 transform = Transform3D(-1, -2.2626674e-08, -8.4443904e-08, -1.7763568e-15, 0.96592593, -0.25881904, 8.742278e-08, -0.258819, -0.9659258, 34.90391, 1.8516815, 21.807272)
 
@@ -1457,13 +1380,6 @@ light_color = Color(1, 0.59300005, 0.26, 1)
 light_energy = 2.0
 distance_fade_enabled = true
 omni_range = 8.862199
-
-[node name="AudioStreamPlayer3D3" type="AudioStreamPlayer3D" parent="Torch16" unique_id=1665229987]
-transform = Transform3D(-4.3711385e-08, 0.25881904, 0.9659257, -0.25881904, 0.93301255, -0.25, -0.9659258, -0.24999999, 0.06698726, 0, 0, 0)
-stream = ExtResource("10_aowvx")
-volume_db = -15.0
-autoplay = true
-bus = &"Environment"
 
 [node name="Torch17" parent="." unique_id=2060904436 instance=ExtResource("9_stcnb")]
 transform = Transform3D(-1, -2.2626674e-08, -8.4443904e-08, -1.7763568e-15, 0.96592593, -0.25881904, 8.742278e-08, -0.258819, -0.9659258, 32.069454, 1.8516815, 21.807272)
@@ -1475,13 +1391,6 @@ light_energy = 2.0
 distance_fade_enabled = true
 omni_range = 8.862199
 
-[node name="AudioStreamPlayer3D3" type="AudioStreamPlayer3D" parent="Torch17" unique_id=1481817940]
-transform = Transform3D(-4.3711385e-08, 0.25881904, 0.9659257, -0.25881904, 0.93301255, -0.25, -0.9659258, -0.24999999, 0.06698726, 0, 0, 0)
-stream = ExtResource("10_aowvx")
-volume_db = -15.0
-autoplay = true
-bus = &"Environment"
-
 [node name="Torch18" parent="." unique_id=1609635859 instance=ExtResource("9_stcnb")]
 transform = Transform3D(-1, -2.2626674e-08, -8.4443904e-08, -1.7763568e-15, 0.96592593, -0.25881904, 8.742278e-08, -0.258819, -0.9659258, 28.903912, 1.8516815, 21.807272)
 
@@ -1491,13 +1400,6 @@ light_color = Color(1, 0.59300005, 0.26, 1)
 light_energy = 2.0
 distance_fade_enabled = true
 omni_range = 8.862199
-
-[node name="AudioStreamPlayer3D3" type="AudioStreamPlayer3D" parent="Torch18" unique_id=98165428]
-transform = Transform3D(-4.3711385e-08, 0.25881904, 0.9659257, -0.25881904, 0.93301255, -0.25, -0.9659258, -0.24999999, 0.06698726, 0, 0, 0)
-stream = ExtResource("10_aowvx")
-volume_db = -15.0
-autoplay = true
-bus = &"Environment"
 
 [node name="Torch5" parent="." unique_id=1694947451 instance=ExtResource("9_stcnb")]
 transform = Transform3D(1.3113416e-07, -0.25881898, -0.9659257, -1.7763568e-15, 0.9659258, -0.258819, 1, 3.3940015e-08, 1.2666585e-07, 47.464893, 1.8516815, 9.4244995)
@@ -1509,13 +1411,6 @@ light_energy = 2.0
 distance_fade_enabled = true
 omni_range = 8.862199
 
-[node name="AudioStreamPlayer3D3" type="AudioStreamPlayer3D" parent="Torch5" unique_id=604266156]
-transform = Transform3D(-4.3711385e-08, 0.25881904, 0.9659257, -0.25881904, 0.93301255, -0.25, -0.9659258, -0.24999999, 0.06698726, 0, 0, 0)
-stream = ExtResource("10_aowvx")
-volume_db = -15.0
-autoplay = true
-bus = &"Environment"
-
 [node name="Woodfire" parent="." unique_id=2053247011 instance=ExtResource("5_4ujan")]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 36, 0, 11.199999)
 
@@ -1526,13 +1421,6 @@ light_energy = 2.0
 distance_fade_enabled = true
 omni_range = 11.0
 
-[node name="AudioStreamPlayer3D4" type="AudioStreamPlayer3D" parent="Woodfire" unique_id=776148236]
-transform = Transform3D(0.83333325, 6.170017e-08, 1.34312e-07, -2.4835272e-08, 0.80493814, -0.21568257, -1.4570462e-07, 0.21568257, 0.8049381, 9.554077, 1.5430677, -1.4795823)
-stream = ExtResource("10_aowvx")
-volume_db = -15.0
-autoplay = true
-bus = &"Environment"
-
 [node name="Torch6" parent="." unique_id=1946243219 instance=ExtResource("9_stcnb")]
 transform = Transform3D(1.3113416e-07, -0.25881898, -0.9659257, -1.7763568e-15, 0.9659258, -0.258819, 1, 3.3940015e-08, 1.2666585e-07, 47.464893, 1.8516815, 12.590043)
 
@@ -1542,13 +1430,6 @@ light_color = Color(1, 0.59300005, 0.26, 1)
 light_energy = 2.0
 distance_fade_enabled = true
 omni_range = 8.862199
-
-[node name="AudioStreamPlayer3D3" type="AudioStreamPlayer3D" parent="Torch6" unique_id=597008374]
-transform = Transform3D(-4.3711385e-08, 0.25881904, 0.9659257, -0.25881904, 0.93301255, -0.25, -0.9659258, -0.24999999, 0.06698726, 0, 0, 0)
-stream = ExtResource("10_aowvx")
-volume_db = -15.0
-autoplay = true
-bus = &"Environment"
 
 [node name="Column2" parent="." unique_id=1095389724 instance=ExtResource("9_t2tnc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 6)
@@ -1566,6 +1447,48 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 16)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Column3/Column2/StaticBody3D" unique_id=1054076081]
 shape = SubResource("ConvexPolygonShape3D_de0du")
+
+[node name="AudioStreamPlayer3D3" type="AudioStreamPlayer3D" parent="." unique_id=1905226835]
+transform = Transform3D(-1, -2.2626686e-08, -8.4443926e-08, 0, 0.9659258, -0.2588191, 8.7422784e-08, -0.2588191, -0.9659258, 24.486683, 1.8516815, 12.590042)
+stream = ExtResource("10_aowvx")
+volume_db = -15.0
+autoplay = true
+bus = &"Environment"
+
+[node name="AudioStreamPlayer3D4" type="AudioStreamPlayer3D" parent="." unique_id=637647031]
+transform = Transform3D(-1, -2.2626686e-08, -8.4443926e-08, 0, 0.9659258, -0.2588191, 8.7422784e-08, -0.2588191, -0.9659258, 24.486683, 1.8516815, 9.424499)
+stream = ExtResource("10_aowvx")
+volume_db = -15.0
+autoplay = true
+bus = &"Environment"
+
+[node name="AudioStreamPlayer3D5" type="AudioStreamPlayer3D" parent="." unique_id=1223975269]
+transform = Transform3D(-1, -2.2626686e-08, -8.4443926e-08, 0, 0.9659258, -0.2588191, 8.7422784e-08, -0.2588191, -0.9659258, 36.486683, 1.8516815, 12.590042)
+stream = ExtResource("10_aowvx")
+volume_db = -15.0
+autoplay = true
+bus = &"Environment"
+
+[node name="AudioStreamPlayer3D6" type="AudioStreamPlayer3D" parent="." unique_id=801990685]
+transform = Transform3D(-1, -2.2626686e-08, -8.4443926e-08, 0, 0.9659258, -0.2588191, 8.7422784e-08, -0.2588191, -0.9659258, 36.486683, 1.8516815, 9.424499)
+stream = ExtResource("10_aowvx")
+volume_db = -15.0
+autoplay = true
+bus = &"Environment"
+
+[node name="AudioStreamPlayer3D7" type="AudioStreamPlayer3D" parent="." unique_id=971893541]
+transform = Transform3D(-1, -2.2626686e-08, -8.4443926e-08, 0, 0.9659258, -0.2588191, 8.7422784e-08, -0.2588191, -0.9659258, 47.486683, 1.8516815, 12.590042)
+stream = ExtResource("10_aowvx")
+volume_db = -15.0
+autoplay = true
+bus = &"Environment"
+
+[node name="AudioStreamPlayer3D8" type="AudioStreamPlayer3D" parent="." unique_id=887516975]
+transform = Transform3D(-1, -2.2626686e-08, -8.4443926e-08, 0, 0.9659258, -0.2588191, 8.7422784e-08, -0.2588191, -0.9659258, 47.486683, 1.8516815, 9.424499)
+stream = ExtResource("10_aowvx")
+volume_db = -15.0
+autoplay = true
+bus = &"Environment"
 
 [node name="Column4" parent="." unique_id=1740431493 instance=ExtResource("9_t2tnc")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 31, 0, 11)

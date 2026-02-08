@@ -14,6 +14,7 @@ class_name UpgradeSelector
 var randoms: Array[PackedScene]
 
 func select_upgrades() -> void:
+	seed(Time.get_ticks_msec())
 	upgrades.shuffle()
 	card1.card = upgrades.pop_front().instantiate()
 	card1.front.add_child(card1.card)

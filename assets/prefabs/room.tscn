@@ -672,6 +672,7 @@ distance_fade_enabled = true
 omni_range = 8.862199
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Torch" unique_id=544306561]
+transform = Transform3D(1, 0, 0, 0, 1.0000001, -2.9802322e-08, 0, 2.9802322e-08, 1.0000001, 0, 0.54892015, 2.0485978)
 stream = ExtResource("10_lxmf1")
 volume_db = -22.0
 autoplay = true
@@ -688,7 +689,7 @@ distance_fade_enabled = true
 omni_range = 8.862199
 
 [node name="AudioStreamPlayer3D2" type="AudioStreamPlayer3D" parent="Torch2" unique_id=1752942208]
-transform = Transform3D(1, 0, 0, 0, 1.0000001, -2.9802322e-08, 0, 2.9802322e-08, 1.0000001, 0.0046446323, -0.0048069954, -0.017939568)
+transform = Transform3D(1, 0, 0, 0, 1.0000001, -2.9802322e-08, 0, 2.9802322e-08, 1.0000001, 0.0046446323, 0.5441133, 2.0306587)
 stream = ExtResource("10_lxmf1")
 volume_db = -22.0
 autoplay = true
@@ -705,7 +706,7 @@ distance_fade_enabled = true
 omni_range = 8.862199
 
 [node name="AudioStreamPlayer3D3" type="AudioStreamPlayer3D" parent="Torch3" unique_id=1905226835]
-transform = Transform3D(-4.3711385e-08, 0.25881904, 0.9659257, -0.25881904, 0.93301255, -0.25, -0.9659258, -0.24999999, 0.06698726, 0, 0, 0)
+transform = Transform3D(-4.371138e-08, 0.25881904, 0.9659257, -0.25881904, 0.93301255, -0.25, -0.9659258, -0.24999999, 0.06698726, 1.1920929e-07, 0.4520311, 1.6870034)
 stream = ExtResource("10_lxmf1")
 volume_db = -22.0
 autoplay = true
@@ -722,7 +723,7 @@ distance_fade_enabled = true
 omni_range = 8.862199
 
 [node name="AudioStreamPlayer3D4" type="AudioStreamPlayer3D" parent="Torch4" unique_id=271289797]
-transform = Transform3D(-4.371138e-08, 0.25881904, 0.9659257, -0.25881904, 0.93301255, -0.25, -0.9659258, -0.24999999, 0.06698726, 0, 0, 0)
+transform = Transform3D(-4.3711378e-08, 0.25881904, 0.9659257, -0.25881904, 0.93301255, -0.25, -0.9659258, -0.24999999, 0.06698726, 1.1920929e-07, 0.45203117, 1.6870034)
 stream = ExtResource("10_lxmf1")
 volume_db = -22.0
 autoplay = true
@@ -739,7 +740,7 @@ distance_fade_enabled = true
 omni_range = 8.862199
 
 [node name="AudioStreamPlayer3D5" type="AudioStreamPlayer3D" parent="Torch5" unique_id=703719944]
-transform = Transform3D(-1, -2.2626683e-08, -8.444392e-08, 2.262668e-08, 0.8660253, -0.5, 8.444392e-08, -0.5, -0.86602545, 0, 0, 0)
+transform = Transform3D(-1, -2.2626683e-08, -8.444392e-08, 2.262668e-08, 0.86602545, -0.5, 8.444392e-08, -0.5, -0.86602545, 1.1920929e-07, 0.39365262, 1.4691315)
 stream = ExtResource("10_lxmf1")
 volume_db = -22.0
 autoplay = true
@@ -756,7 +757,7 @@ distance_fade_enabled = true
 omni_range = 8.862199
 
 [node name="AudioStreamPlayer3D6" type="AudioStreamPlayer3D" parent="Torch6" unique_id=536449728]
-transform = Transform3D(-1, -2.2626683e-08, -8.444392e-08, 2.262668e-08, 0.86602545, -0.5, 8.444392e-08, -0.5, -0.86602545, 0, 0, 0)
+transform = Transform3D(-1, -2.2626677e-08, -8.444392e-08, 2.262668e-08, 0.8660254, -0.5, 8.444392e-08, -0.5, -0.8660255, 1.1920929e-07, 0.39365262, 1.4691315)
 stream = ExtResource("10_lxmf1")
 volume_db = -22.0
 autoplay = true

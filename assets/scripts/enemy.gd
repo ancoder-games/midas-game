@@ -6,13 +6,14 @@ class_name Enemy
 @export var particle_spawn: Marker3D
 
 @export_category("Stats")
-@export var health: float = 3:
+@export var health: float = 1:
 	set(value):
 		if is_dead:
 			return
 		if was_damaged_this_attack:
 			return
-		was_damaged_this_attack = true
+		if value < health:
+			was_damaged_this_attack = true
 		health = value
 		if health <= 0:
 			is_dead = true

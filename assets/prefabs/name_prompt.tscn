@@ -2,23 +2,14 @@
 
 [ext_resource type="Script" uid="uid://cqru67hloerjy" path="res://assets/scripts/name_prompt.gd" id="1_e1nhh"]
 [ext_resource type="Texture2D" uid="uid://bbf667i2kh1qg" path="res://assets/art/textures/background_general.svg" id="1_rvmsf"]
-
-[sub_resource type="SystemFont" id="SystemFont_rvmsf"]
-font_names = PackedStringArray("Calibri")
-font_weight = 800
-subpixel_positioning = 0
+[ext_resource type="FontFile" uid="uid://cqwwrlye5q6jd" path="res://assets/art/CALIBRIB.TTF" id="3_l80yy"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_e1nhh"]
-font = SubResource("SystemFont_rvmsf")
+font = ExtResource("3_l80yy")
 font_size = 36
 outline_color = Color(0, 0, 0, 1)
 shadow_size = 20
 shadow_color = Color(0, 0, 0, 1)
-
-[sub_resource type="SystemFont" id="SystemFont_hsjrv"]
-font_names = PackedStringArray("Calibri")
-font_weight = 800
-subpixel_positioning = 0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nwjrq"]
 content_margin_left = 4.0
@@ -89,13 +80,8 @@ corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
-[sub_resource type="SystemFont" id="SystemFont_l80yy"]
-font_names = PackedStringArray("Calibri")
-font_weight = 800
-subpixel_positioning = 0
-
 [sub_resource type="LabelSettings" id="LabelSettings_hsjrv"]
-font = SubResource("SystemFont_l80yy")
+font = ExtResource("3_l80yy")
 font_size = 25
 outline_color = Color(0, 0, 0, 1)
 shadow_size = 10
@@ -198,7 +184,7 @@ label_settings = SubResource("LabelSettings_e1nhh")
 [node name="LineEdit" type="LineEdit" parent="CenterContainer/VBoxContainer" unique_id=1612814259]
 custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
-theme_override_fonts/font = SubResource("SystemFont_hsjrv")
+theme_override_fonts/font = ExtResource("3_l80yy")
 theme_override_font_sizes/font_size = 25
 theme_override_styles/normal = SubResource("StyleBoxFlat_nwjrq")
 theme_override_styles/focus = SubResource("StyleBoxFlat_rvmsf")

@@ -5,6 +5,9 @@
 [ext_resource type="PackedScene" uid="uid://ki15h2gi8vjv" path="res://assets/prefabs/strength.tscn" id="2_srxrk"]
 [ext_resource type="PackedScene" uid="uid://bmtxkqdwl0dv4" path="res://assets/prefabs/reaping.tscn" id="3_ai1m5"]
 [ext_resource type="PackedScene" uid="uid://bc6qksvv8wlgg" path="res://assets/prefabs/dexterity.tscn" id="4_hb2jv"]
+[ext_resource type="PackedScene" uid="uid://c4b4nah6xbo26" path="res://assets/prefabs/dash_speed.tscn" id="5_ai1m5"]
+[ext_resource type="PackedScene" uid="uid://dppryjebf8bw0" path="res://assets/prefabs/move_speed.tscn" id="6_hb2jv"]
+[ext_resource type="PackedScene" uid="uid://b7wtfhuihygjo" path="res://assets/prefabs/dash_damage.tscn" id="7_4sufr"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y57ty"]
 
@@ -155,7 +158,7 @@ card3 = NodePath("HBoxContainer/UpgradeCard3")
 anim = NodePath("AnimationPlayer")
 deny_button = NodePath("MarginContainer2/Deny")
 deny_anim = NodePath("MarginContainer2/Deny/AnimationPlayer")
-upgrades = Array[PackedScene]([ExtResource("2_srxrk"), ExtResource("3_ai1m5"), ExtResource("4_hb2jv")])
+upgrades = Array[PackedScene]([ExtResource("2_srxrk"), ExtResource("3_ai1m5"), ExtResource("4_hb2jv"), ExtResource("5_ai1m5"), ExtResource("6_hb2jv"), ExtResource("7_4sufr")])
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1541560397]
 layout_mode = 1

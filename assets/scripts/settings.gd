@@ -62,9 +62,15 @@ const API_PATH: String = "https://api.simpleboards.dev/api"
 const API_KEY: String = "efff1756-7c49-4daa-a54f-9d1f51f9ba8d"
 const LEADERBOARD_ID: String = "ac936585-8bae-45e1-b49a-08de64c8d3d2"
 
+var fullscreen: bool = false
+
 func _physics_process(_delta: float) -> void:
-	if Input.is_action_just_pressed("fullscreen"):
+	if Input.is_action_just_pressed("fullscreen") and not fullscreen:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN)
+		fullscreen = true
+	elif Input.is_action_just_pressed("fullscreen") and fullscreen:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+		fullscreen = false
 
 signal leaderboard_entry_sumbitted(successful: bool)
 

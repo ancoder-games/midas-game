@@ -38,7 +38,7 @@ func died() -> void:
 
 func _ready() -> void:
 	mesh.set_surface_override_material(0, mesh.get_surface_override_material(0).duplicate())
-	health += Global.current_room * 0.1
+	health = 3 + (Global.current_room * 0.1)
 	anim.play("Walk")
 	spawn_anim.play("spawn")
 	await get_tree().create_timer(0.7).timeout

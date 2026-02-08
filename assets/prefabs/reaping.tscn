@@ -2,14 +2,10 @@
 
 [ext_resource type="Texture2D" uid="uid://dpi186dasuv1x" path="res://assets/art/textures/reaping.svg" id="1_dliqb"]
 [ext_resource type="Script" uid="uid://bcqg6ekbwb3ev" path="res://assets/scripts/reaping.gd" id="2_f6w5p"]
-
-[sub_resource type="SystemFont" id="SystemFont_y57ty"]
-font_names = PackedStringArray("Calibri")
-font_weight = 800
-subpixel_positioning = 0
+[ext_resource type="FontFile" uid="uid://cqwwrlye5q6jd" path="res://assets/art/CALIBRIB.TTF" id="3_wigov"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_dliqb"]
-font = SubResource("SystemFont_y57ty")
+font = ExtResource("3_wigov")
 font_size = 22
 outline_color = Color(0, 0, 0, 1)
 shadow_size = 10
@@ -24,7 +20,7 @@ offset_left = -83.0
 offset_top = 46.0
 offset_right = 83.0
 offset_bottom = 145.0
-text = "+Lifesteal"
+text = "Life Steal"
 label_settings = SubResource("LabelSettings_dliqb")
 horizontal_alignment = 1
 autowrap_mode = 2

@@ -24,6 +24,12 @@
 [ext_resource type="AudioStream" uid="uid://bjwp5a7jqe7o" path="res://assets/sfx/Sword_Swing/Woosh 10.wav" id="20_t0nda"]
 [ext_resource type="AudioStream" uid="uid://dy0280yk2pxn5" path="res://assets/sfx/UI_Click.wav" id="23_8eak0"]
 [ext_resource type="AudioStream" uid="uid://cxs302vj8osee" path="res://assets/sfx/skaboom.wav" id="24_ep658"]
+[ext_resource type="AudioStream" uid="uid://cdw3jdncpjtc3" path="res://assets/art/music/game_theme.mp3" id="25_ep658"]
+[ext_resource type="Shader" uid="uid://b7pfn1d4yggk1" path="res://assets/scripts/speed_lines.gdshader" id="25_yh6ph"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_0j1qo"]
+noise_type = 0
+fractal_octaves = 4
 
 [sub_resource type="Shader" id="Shader_hdmdu"]
 code = "// NOTE: Shader automatically converted from Godot Engine 4.6.stable's StandardMaterial3D.
@@ -117,6 +123,24 @@ shader_parameter/uv2_offset = Vector3(0, 0, 0)
 shader_parameter/progress = 0.0
 shader_parameter/z_clip_scale = 1.0
 shader_parameter/fov_override = 70.0
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_yh6ph"]
+noise_type = 5
+frequency = 0.2
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_0j1qo"]
+noise = SubResource("FastNoiseLite_yh6ph")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ep658"]
+shader = ExtResource("25_yh6ph")
+shader_parameter/noise = SubResource("NoiseTexture2D_0j1qo")
+shader_parameter/line_color = Color(1, 1, 1, 1)
+shader_parameter/line_count = 2.0
+shader_parameter/line_density = 0.90000004275
+shader_parameter/line_falloff = 1.0
+shader_parameter/mask_size = 0.0
+shader_parameter/mask_edge = 1.0
+shader_parameter/animation_speed = 20.0
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_cb5na"]
 radius = 0.25
@@ -3483,14 +3507,15 @@ _data = {
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_bcxd0"]
 
-[node name="Player" type="CharacterBody3D" unique_id=481594508 node_paths=PackedStringArray("head", "camera", "interaction_raycast", "screen_effects_anim", "footsteps_audio", "surface_cast", "viewmodel_anim", "RMB_debounce_timer", "dash_timer", "upgrade_ui", "slash_sfx", "hit_sfx", "final_hit_sfx", "particle_spawn", "wake_up_anim")]
+[node name="Player" type="CharacterBody3D" unique_id=481594508 node_paths=PackedStringArray("head", "camera", "interaction_raycast", "screen_effects_anim", "footsteps_audio", "surface_cast", "viewmodel_anim", "RMB_debounce_timer", "dash_timer", "upgrade_ui", "slash_sfx", "hit_sfx", "final_hit_sfx", "particle_spawn", "wake_up_anim", "bgm", "sword_collider")]
 collision_layer = 4
 collision_mask = 9
 script = ExtResource("1_bcxd0")
+shake_noise = SubResource("FastNoiseLite_0j1qo")
 head = NodePath("Head")
 camera = NodePath("Head/Camera3D")
 interaction_raycast = NodePath("Head/InteractionCast")
-screen_effects_anim = NodePath("ScreenEffects/Control/AnimationPlayer")
+screen_effects_anim = NodePath("ScreenEffects/NextRoom/AnimationPlayer")
 footsteps_audio = NodePath("SurfaceCast/Footsteps")
 surface_cast = NodePath("SurfaceCast")
 viewmodel_anim = NodePath("Head/arms/AnimationPlayer")
@@ -3506,6 +3531,9 @@ debris_vfx = ExtResource("3_7qrrw")
 impact_vfx = ExtResource("4_8eak0")
 particle_spawn = NodePath("Head/arms/CharacterArmature/ParticleSpawn")
 wake_up_anim = NodePath("ScreenEffects/WakeUpEffect/AnimationPlayer")
+bgm = NodePath("BackgroundMusic")
+speed_lines_material = SubResource("ShaderMaterial_ep658")
+sword_collider = NodePath("Head/arms/CharacterArmature/Skeleton3D/BoneAttachment3D/Hitbox")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=319941983]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -3601,13 +3629,13 @@ bones/29/position = Vector3(-0.16156738, 0.1386473, 0.029081635)
 bones/29/rotation = Quaternion(0.8460073, -0.46808606, -0.20944521, -0.1459449)
 bones/29/scale = Vector3(1.0000002, 1.0000005, 1)
 bones/30/position = Vector3(-4.737874e-09, 0.10789239, 2.3513287e-08)
-bones/30/rotation = Quaternion(-0.11520528, 0.016942235, 0.09133837, 0.98898846)
+bones/30/rotation = Quaternion(-0.3821362, -0.18054356, 0.01638019, 0.9061499)
 bones/30/scale = Vector3(1, 1.0000001, 1)
 bones/31/position = Vector3(-3.345491e-09, 0.3092433, 2.533197e-08)
-bones/31/rotation = Quaternion(0.08776704, 0.088261366, 0.49916115, 0.8575227)
+bones/31/rotation = Quaternion(-0.12603836, -0.13582565, 0.4963471, 0.8481188)
 bones/31/scale = Vector3(0.99999994, 0.99999976, 0.9999999)
 bones/32/position = Vector3(-9.003676e-09, 0.399976, -1.2803111e-08)
-bones/32/rotation = Quaternion(0.07971097, 0.20385365, -0.103469074, 0.97024953)
+bones/32/rotation = Quaternion(0.13591969, 0.16871002, -0.018397732, 0.976076)
 bones/32/scale = Vector3(0.9999998, 0.99999994, 1.0000001)
 bones/33/position = Vector3(1.2091225e-08, 0.047664475, 1.1909828e-08)
 bones/33/rotation = Quaternion(-0.13818817, 0.006583264, 0.14564426, 0.97961646)
@@ -3672,7 +3700,7 @@ transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0, 0)
 surface_material_override/0 = SubResource("ShaderMaterial_dyjkh")
 
 [node name="BoneAttachment3D" type="BoneAttachment3D" parent="Head/arms/CharacterArmature/Skeleton3D" index="1" unique_id=675923191]
-transform = Transform3D(-0.26272014, -0.9197006, -0.2917695, -0.37188542, -0.18251052, 0.91015965, -0.8903251, 0.34762183, -0.29407442, -0.8331814, -0.14156133, -0.08014187)
+transform = Transform3D(-0.002260238, -0.33628273, -0.94175875, -0.07946073, -0.93872225, 0.3353892, -0.9968353, 0.075591005, -0.02459976, -0.40507933, -0.50761104, -0.36238977)
 bone_name = "Wrist.R"
 bone_idx = 32
 
@@ -3729,7 +3757,15 @@ libraries/ = SubResource("AnimationLibrary_7jatv")
 
 [node name="ScreenEffects" type="CanvasLayer" parent="." unique_id=2049276816]
 
-[node name="Control" type="Control" parent="ScreenEffects" unique_id=152221282]
+[node name="SpeedLines" type="ColorRect" parent="ScreenEffects" unique_id=1537654804]
+material = SubResource("ShaderMaterial_ep658")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NextRoom" type="Control" parent="ScreenEffects" unique_id=152221282]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -3738,7 +3774,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
 
-[node name="ColorRect" type="ColorRect" parent="ScreenEffects/Control" unique_id=41062224]
+[node name="ColorRect" type="ColorRect" parent="ScreenEffects/NextRoom" unique_id=41062224]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -3747,7 +3783,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="ScreenEffects/Control" unique_id=766395198]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ScreenEffects/NextRoom" unique_id=766395198]
 libraries/ = SubResource("AnimationLibrary_8cprv")
 
 [node name="UpgradeUI" type="Control" parent="ScreenEffects" unique_id=2033827835]
@@ -3805,6 +3841,12 @@ one_shot = true
 [node name="DashTimer" type="Timer" parent="." unique_id=1315585094]
 wait_time = 0.2
 one_shot = true
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=1650378678]
+stream = ExtResource("25_ep658")
+volume_db = -22.0
+autoplay = true
+bus = &"Music"
 
 [connection signal="body_entered" from="Head/arms/CharacterArmature/Skeleton3D/BoneAttachment3D/Hitbox" to="." method="_on_hitbox_body_entered"]
 

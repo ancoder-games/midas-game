@@ -102,6 +102,8 @@ func _pick_random_spawn() -> Vector3:
 	return Global.current_enemy_spawn_positions.pop_at(randi_range(0, Global.current_enemy_spawn_positions.size() - 1))
 
 func _spawn_enemies() -> void:
+	if Player.instance.is_dead:
+		return
 	var wave_data: Array[Array]
 	if Global.current_room < pre_level_generation.size():
 		wave_data.assign(pre_level_generation[Global.current_room])

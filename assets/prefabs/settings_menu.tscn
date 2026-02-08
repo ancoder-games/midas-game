@@ -3,26 +3,17 @@
 [ext_resource type="Script" uid="uid://yntmf4exifc" path="res://assets/scripts/settings_menu.gd" id="1_tl0un"]
 [ext_resource type="PackedScene" uid="uid://ct852mtpbcuym" path="res://assets/prefabs/name_prompt.tscn" id="2_h4v7p"]
 [ext_resource type="Texture2D" uid="uid://bbf667i2kh1qg" path="res://assets/art/textures/background_general.svg" id="2_oe2g2"]
-
-[sub_resource type="SystemFont" id="SystemFont_h4v7p"]
-font_names = PackedStringArray("Calibri")
-font_weight = 800
-subpixel_positioning = 0
+[ext_resource type="FontFile" uid="uid://cqwwrlye5q6jd" path="res://assets/art/CALIBRIB.TTF" id="4_h4v7p"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_k8jvy"]
-font = SubResource("SystemFont_h4v7p")
+font = ExtResource("4_h4v7p")
 font_size = 50
 outline_color = Color(0, 0, 0, 1)
 shadow_size = 20
 shadow_color = Color(0, 0, 0, 1)
 
-[sub_resource type="SystemFont" id="SystemFont_tl0un"]
-font_names = PackedStringArray("Calibri")
-font_weight = 800
-subpixel_positioning = 0
-
 [sub_resource type="LabelSettings" id="LabelSettings_oe2g2"]
-font = SubResource("SystemFont_tl0un")
+font = ExtResource("4_h4v7p")
 font_size = 35
 outline_color = Color(0, 0, 0, 1)
 shadow_size = 20
@@ -52,13 +43,8 @@ corner_detail = 20
 expand_margin_top = 5.0
 expand_margin_bottom = 5.0
 
-[sub_resource type="SystemFont" id="SystemFont_0tjn3"]
-font_names = PackedStringArray("Calibri")
-font_weight = 800
-subpixel_positioning = 0
-
 [sub_resource type="LabelSettings" id="LabelSettings_tl0un"]
-font = SubResource("SystemFont_0tjn3")
+font = ExtResource("4_h4v7p")
 font_size = 25
 outline_color = Color(0, 0, 0, 1)
 shadow_size = 20
@@ -119,14 +105,9 @@ corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
-[sub_resource type="SystemFont" id="SystemFont_k8jvy"]
-font_names = PackedStringArray("Calibri")
-font_weight = 800
-subpixel_positioning = 0
-
 [sub_resource type="LabelSettings" id="LabelSettings_sja8i"]
-font = SubResource("SystemFont_k8jvy")
-font_size = 20
+font = ExtResource("4_h4v7p")
+font_size = 25
 outline_color = Color(0, 0, 0, 1)
 shadow_size = 10
 shadow_color = Color(0, 0, 0, 1)
@@ -142,14 +123,9 @@ corner_radius_bottom_left = 5
 expand_margin_top = 2.0
 expand_margin_bottom = 2.0
 
-[sub_resource type="SystemFont" id="SystemFont_pr03r"]
-font_names = PackedStringArray("Calibri")
-font_weight = 800
-subpixel_positioning = 0
-
 [sub_resource type="LabelSettings" id="LabelSettings_uvi7p"]
-font = SubResource("SystemFont_pr03r")
-font_size = 22
+font = ExtResource("4_h4v7p")
+font_size = 30
 outline_color = Color(0, 0, 0, 1)
 shadow_size = 10
 shadow_color = Color(0, 0, 0, 1)
@@ -390,7 +366,7 @@ text = "100"
 label_settings = SubResource("LabelSettings_tl0un")
 
 [node name="ChangeName" type="Button" parent="CenterContainer/VBoxContainer" unique_id=420109762]
-custom_minimum_size = Vector2(150, 45)
+custom_minimum_size = Vector2(165, 50)
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_default_cursor_shape = 2
@@ -419,7 +395,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Exit" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1106320668]
-custom_minimum_size = Vector2(150, 45)
+custom_minimum_size = Vector2(165, 50)
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_default_cursor_shape = 2

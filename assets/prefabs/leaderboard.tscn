@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dsv736ef65yfe" path="res://assets/scripts/leaderboard.gd" id="1_h3pft"]
 [ext_resource type="PackedScene" uid="uid://bip86ejqbc34g" path="res://assets/prefabs/leaderboard_entry_gold.tscn" id="2_fe8om"]
 [ext_resource type="PackedScene" uid="uid://bpwli37urhstc" path="res://assets/prefabs/leaderboard_entry_silver.tscn" id="3_ge00m"]
+[ext_resource type="FontFile" uid="uid://cqwwrlye5q6jd" path="res://assets/art/CALIBRIB.TTF" id="5_ge00m"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_eik2h"]
 
@@ -48,25 +49,15 @@ corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
-[sub_resource type="SystemFont" id="SystemFont_l80yy"]
-font_names = PackedStringArray("Calibri")
-font_weight = 800
-subpixel_positioning = 0
-
 [sub_resource type="LabelSettings" id="LabelSettings_ajyr3"]
-font = SubResource("SystemFont_l80yy")
+font = ExtResource("5_ge00m")
 font_size = 26
 outline_color = Color(0, 0, 0, 1)
 shadow_size = 10
 shadow_color = Color(0, 0, 0, 1)
 
-[sub_resource type="SystemFont" id="SystemFont_ge00m"]
-font_names = PackedStringArray("Calibri")
-font_weight = 800
-subpixel_positioning = 0
-
 [sub_resource type="LabelSettings" id="LabelSettings_2tjc4"]
-font = SubResource("SystemFont_ge00m")
+font = ExtResource("5_ge00m")
 font_size = 50
 outline_color = Color(0, 0, 0, 1)
 shadow_size = 10

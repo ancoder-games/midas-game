@@ -10,6 +10,13 @@ class_name Player
 @export_category("Visual Settings")
 @export var default_fov: float = 70
 @export var sprint_multiplier: float = 1.1
+@export var trauma_reduction_rate: float = 1.0
+@export var trauma: float = 0.0
+@export var shake_noise: FastNoiseLite
+@export var shake_noise_speed: float = 50.0
+@export var shake_max_x: float = 10.0
+@export var shake_max_y: float = 10.0
+@export var shake_max_z: float = 5.0
 
 @export_category("References")
 @export var head: Node3D
@@ -31,6 +38,9 @@ class_name Player
 @export var impact_vfx: PackedScene
 @export var particle_spawn: Marker3D
 @export var wake_up_anim: AnimationPlayer
+@export var bgm: AudioStreamPlayer
+@export var speed_lines_material: ShaderMaterial
+@export var sword_collider: Area3D
 
 var current_upgrade_selector: UpgradeSelector
 
@@ -50,18 +60,26 @@ var is_dashing: bool:
 	get():
 		return not dash_timer.is_stopped()
 
-var slash_type: int = 1
+var slash_type: int = -1
 
 signal health_changed(new: float)
 signal died
+var is_dead: bool = false
 var health: float = 100:
 	set(value):
+		if is_dead:
+			return
+		if value - health < -10:
+			add_trauma((health - value) / 100 * 2)
 		health_changed.emit(value)
 		# Apply resistance upgrade
 		health = value / upgrade_resistance
 		arms.set("shader_parameter/progress", 1 - (health / 100))
 		if health <= 0:
+			add_trauma(1)
+			bgm.stop()
 			health = 0
+			is_dead = true
 			died.emit()
 			# Make sure that player can't kill anymore enemies.
 			enabled = false
@@ -131,7 +149,24 @@ func _input(event: InputEvent) -> void:
 		head.rotate_x(-event.relative.y * mouse_sensitivity * Engine.time_scale)
 		head.rotation.x = clampf(head.rotation.x, -deg_to_rad(70), deg_to_rad(70))
 
+func add_trauma(trauma_amt: float) -> void:
+	trauma = clamp(trauma + trauma_amt, 0.0, 1.0)
+
+func get_shake_intensity() -> float:
+	return trauma * trauma
+
+var _noise_time: float = 0
+
+func get_noise_from_seed(p_seed: int) -> float:
+	shake_noise.seed = p_seed
+	return shake_noise.get_noise_1d(_noise_time * shake_noise_speed)
+
 func _process(delta: float) -> void:
+	_noise_time += delta
+	trauma = max(trauma - delta * trauma_reduction_rate, 0)
+	camera.rotation_degrees.x = Vector3.ZERO.x + shake_max_x * get_shake_intensity() * get_noise_from_seed(0)
+	camera.rotation_degrees.y = Vector3.ZERO.y + shake_max_y * get_shake_intensity() * get_noise_from_seed(1)
+	camera.rotation_degrees.z = Vector3.ZERO.z + shake_max_z * get_shake_intensity() * get_noise_from_seed(2)
 	if not enabled:
 		return
 	# Drain health every frame
@@ -140,6 +175,7 @@ func _process(delta: float) -> void:
 	camera.fov = lerp(camera.fov, target_fov, delta * 20)
 
 func _physics_process(delta: float) -> void:
+	speed_lines_material.set("shader_parameter/line_density", 0.0)
 	if not enabled:
 		return
 
@@ -185,6 +221,9 @@ func _physics_process(delta: float) -> void:
 	target_fov = default_fov if not sprinting else (sprint_multiplier * default_fov)
 
 	if not is_dashing:
+		if sprinting:
+			speed_lines_material.set("shader_parameter/line_density", 0.5)
+
 		if direction:
 			# Drain health on walk
 			health -= 0.03 if not sprinting else 0.04
@@ -197,6 +236,8 @@ func _physics_process(delta: float) -> void:
 		else:
 			velocity.x = move_toward(velocity.x, 0, speed)
 			velocity.z = move_toward(velocity.z, 0, speed)
+	else:
+		speed_lines_material.set("shader_parameter/line_density", 0.8)
 
 	# Handle Sword LMB
 	if is_not_attacking():
@@ -207,6 +248,9 @@ func _physics_process(delta: float) -> void:
 			slash_type = - slash_type
 			slash_sfx.play()
 			viewmodel_anim.play("CharacterArmature|Sword_Slash%d" % (1 if slash_type == 1 else 2))
+			# If already In hitbox, register hit
+			for body: Node3D in sword_collider.get_overlapping_bodies():
+				_on_hitbox_body_entered(body)
 		else:
 			viewmodel_anim.play("CharacterArmature|Sword_Idle")
 
@@ -230,6 +274,8 @@ func is_not_attacking() -> bool:
 var hits = 0
 
 func _on_hitbox_body_entered(body: Node3D) -> void:
+	if is_dead:
+		return
 	if body is Enemy and not is_not_attacking():
 		var enemy: Enemy = body
 		if enemy.is_dead: return

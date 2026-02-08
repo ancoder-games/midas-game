@@ -8,12 +8,14 @@ extends Control
 @export var settings_prefab: PackedScene
 @export var leaderboard_prefab: PackedScene
 @export var name_prompt: PackedScene
+@export var click_sound: AudioStreamPlayer
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Global.load_game()
 
 func _on_start_pressed() -> void:
+	click_sound.play()
 	if Settings.player_name == "":
 		var name_prompt_instance: NamePrompt = name_prompt.instantiate()
 		name_prompt_instance.fade_out = false
@@ -45,6 +47,7 @@ func _on_settings_mouse_exited() -> void:
 	settings_anim.play("unhover")
 
 func _on_settings_pressed() -> void:
+	click_sound.play()
 	var settings_instance: SettingsMenu = settings_prefab.instantiate()
 	settings_instance.done.connect(func() -> void:
 		settings_instance.queue_free()
@@ -52,6 +55,7 @@ func _on_settings_pressed() -> void:
 	add_child(settings_instance)
 
 func _on_leaderboard_pressed() -> void:
+	click_sound.play()
 	var leaderboard_instance: Leaderboard = leaderboard_prefab.instantiate()
 	leaderboard_instance.done.connect(func() -> void:
 		leaderboard_instance.queue_free()

@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://fj5e6bvojvlt" path="res://assets/art/textures/MidasBarUnder.svg" id="1_jgp5x"]
 [ext_resource type="Script" uid="uid://cef05pdh65lmv" path="res://assets/scripts/health.gd" id="1_lvub3"]
+[ext_resource type="FontFile" uid="uid://cqwwrlye5q6jd" path="res://assets/art/CALIBRIB.TTF" id="1_saft0"]
 [ext_resource type="Texture2D" uid="uid://ckmkuoyp38trq" path="res://assets/art/textures/MidasBarProgress.svg" id="2_5vbya"]
 [ext_resource type="Script" uid="uid://c8b0y87veq12c" path="res://assets/scripts/interaction_manager.gd" id="3_5vbya"]
 [ext_resource type="Texture2D" uid="uid://d2drr432te1md" path="res://assets/art/textures/Skull.svg" id="4_k0pif"]
@@ -10,13 +11,8 @@
 [ext_resource type="Texture2D" uid="uid://ba3a0qcwhpx8b" path="res://assets/art/textures/skull_explode.png" id="7_ojv0p"]
 [ext_resource type="Script" uid="uid://b6i4s7b8jor3e" path="res://assets/scripts/room_label.gd" id="8_mylb0"]
 
-[sub_resource type="SystemFont" id="SystemFont_ojv0p"]
-font_names = PackedStringArray("Calibri")
-font_weight = 800
-subpixel_positioning = 0
-
 [sub_resource type="LabelSettings" id="LabelSettings_mylb0"]
-font = SubResource("SystemFont_ojv0p")
+font = ExtResource("1_saft0")
 font_size = 30
 outline_color = Color(0, 0, 0, 1)
 shadow_size = 20

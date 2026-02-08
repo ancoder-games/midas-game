@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://cbwo8c7c2dncw" path="res://assets/scripts/default_enemy.gd" id="1_jsjcl"]
 [ext_resource type="PackedScene" uid="uid://5lbwfune7oy1" path="res://assets/vfx/debris.tscn" id="2_h65nn"]
 [ext_resource type="PackedScene" uid="uid://bski2y04kw50q" path="res://assets/vfx/impact_particles.tscn" id="3_jeyvv"]
+[ext_resource type="Material" uid="uid://b2j1bvnik72ed" path="res://assets/vfx/dissolve.tres" id="5_vrwkr"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hlpi3"]
 radius = 0.25
@@ -12,82 +13,60 @@ height = 1.9691162
 [sub_resource type="BoxShape3D" id="BoxShape3D_jsjcl"]
 size = Vector3(2, 2, 2)
 
-[sub_resource type="Shader" id="Shader_jsjcl"]
-code = "// NOTE: Shader automatically converted from Godot Engine 4.5.1.stable.mono's StandardMaterial3D.
-
-shader_type spatial;
-render_mode blend_mix, depth_draw_opaque, cull_disabled, diffuse_burley, specular_schlick_ggx;
-
-uniform vec4 albedo : source_color;
-uniform sampler2D texture_albedo : source_color, filter_linear_mipmap, repeat_enable;
-uniform ivec2 albedo_texture_size;
-uniform float point_size : hint_range(0.1, 128.0, 0.1);
-
-uniform float roughness : hint_range(0.0, 1.0);
-uniform sampler2D texture_metallic : hint_default_white, filter_linear_mipmap, repeat_enable;
-uniform vec4 metallic_texture_channel;
-uniform sampler2D texture_roughness : hint_roughness_r, filter_linear_mipmap, repeat_enable;
-
-uniform float specular : hint_range(0.0, 1.0, 0.01);
-uniform float metallic : hint_range(0.0, 1.0, 0.01);
-
-uniform vec3 uv1_scale;
-uniform vec3 uv1_offset;
-uniform vec3 uv2_scale;
-uniform vec3 uv2_offset;
-
-uniform sampler2D noise;
-uniform float progress: hint_range(0.0, 1.2, 0.01);
-
-void vertex() {
-	UV = UV * uv1_scale.xy + uv1_offset.xy;
+[sub_resource type="Animation" id="Animation_jeyvv"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("enemy/Armature/Skeleton3D/Cube:surface_material_override/0:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
 }
 
-void fragment() {
-	vec2 base_uv = UV;
-
-	vec4 albedo_tex = texture(texture_albedo, base_uv);
-	ALBEDO = albedo.rgb * albedo_tex.rgb;
-
-	float metallic_tex = dot(texture(texture_metallic, base_uv), metallic_texture_channel);
-	METALLIC = metallic_tex * metallic;
-	SPECULAR = specular;
-
-	vec4 roughness_texture_channel = vec4(1.0, 0.0, 0.0, 0.0);
-	float roughness_tex = dot(texture(texture_roughness, base_uv), roughness_texture_channel);
-	ROUGHNESS = roughness_tex * roughness;
-
-	ALPHA_SCISSOR_THRESHOLD = 1.0 - progress;
-	ALPHA = texture(noise, UV).r;
-
-	EMISSION = vec3(step(texture(noise, UV).r, (0.9 - progress) + 0.2));
+[sub_resource type="Animation" id="Animation_g8q4g"]
+resource_name = "despawn"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("enemy/Armature/Skeleton3D/Cube:surface_material_override/0:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.999999977648, 0.499999988824, 0.0]
 }
-"
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_h65nn"]
+[sub_resource type="Animation" id="Animation_vrwkr"]
+resource_name = "spawn"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("enemy/Armature/Skeleton3D/Cube:surface_material_override/0:shader_parameter/progress")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.20000004768372]
+}
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_jeyvv"]
-noise = SubResource("FastNoiseLite_h65nn")
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_au1u2"]
+_data = {
+&"RESET": SubResource("Animation_jeyvv"),
+&"despawn": SubResource("Animation_g8q4g"),
+&"spawn": SubResource("Animation_vrwkr")
+}
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_g8q4g"]
-resource_name = "Material.001"
-render_priority = 0
-shader = SubResource("Shader_jsjcl")
-shader_parameter/albedo = Color(0.90659255, 0.8013027, 0, 1)
-shader_parameter/albedo_texture_size = Vector2i(0, 0)
-shader_parameter/point_size = 1.0
-shader_parameter/roughness = 0.234375
-shader_parameter/metallic_texture_channel = Vector4(1, 0, 0, 0)
-shader_parameter/specular = 0.5
-shader_parameter/metallic = 1.0
-shader_parameter/uv1_scale = Vector3(1, 1, 1)
-shader_parameter/uv1_offset = Vector3(0, 0, 0)
-shader_parameter/uv2_scale = Vector3(1, 1, 1)
-shader_parameter/uv2_offset = Vector3(0, 0, 0)
-shader_parameter/noise = SubResource("NoiseTexture2D_jeyvv")
-shader_parameter/progress = 0.0
-
-[sub_resource type="Animation" id="Animation_jsjcl"]
+[sub_resource type="Animation" id="Animation_gbkt2"]
 resource_name = "Bash"
 length = 4.0333333
 tracks/0/type = "position_3d"
@@ -215,7 +194,7 @@ tracks/17/enabled = true
 tracks/17/path = NodePath("Armature/Skeleton3D:mixamorig_LeftHand")
 tracks/17/interp = 1
 tracks/17/loop_wrap = true
-tracks/17/keys = PackedFloat32Array(0, 1, 7.4744567e-06, 37.701195, 1.3138328e-05)
+tracks/17/keys = PackedFloat32Array(0, 1, 7.4744617e-06, 37.70117, 1.4664208e-05)
 tracks/18/type = "position_3d"
 tracks/18/imported = true
 tracks/18/enabled = true
@@ -262,9 +241,9 @@ tracks/24/type = "position_3d"
 tracks/24/imported = true
 tracks/24/enabled = true
 tracks/24/path = NodePath("Armature/Skeleton3D:mixamorig_RightHand")
-tracks/24/interp = 0
+tracks/24/interp = 1
 tracks/24/loop_wrap = true
-tracks/24/keys = PackedFloat32Array(0, 1, -1.0996549e-06, 37.700935, 4.0885197e-06)
+tracks/24/keys = PackedFloat32Array(0, 1, -1.8625751e-06, 37.70094, 6.377344e-06)
 tracks/25/type = "rotation_3d"
 tracks/25/imported = true
 tracks/25/enabled = true
@@ -328,7 +307,7 @@ tracks/33/path = NodePath("..")
 tracks/33/interp = 1
 tracks/33/loop_wrap = true
 tracks/33/keys = {
-"times": PackedFloat32Array(1.6666666, 4.0333333),
+"times": PackedFloat32Array(1.6333333, 4.0333333),
 "transitions": PackedFloat32Array(1, 1),
 "values": [{
 "args": [],
@@ -339,7 +318,7 @@ tracks/33/keys = {
 }]
 }
 
-[sub_resource type="Animation" id="Animation_84usq"]
+[sub_resource type="Animation" id="Animation_b7egd"]
 resource_name = "Cast Spell"
 length = 2.3333333
 tracks/0/type = "position_3d"
@@ -574,7 +553,7 @@ tracks/32/interp = 1
 tracks/32/loop_wrap = true
 tracks/32/keys = PackedFloat32Array(0, 1, 0.27598697, 0.06725203, -0.030444995, 0.9583222, 0.53333336, 1, 0.27598733, 0.067251585, -0.03044335, 0.9583222, 0.56666666, 1, 0.28063455, 0.06545273, -0.030502355, 0.9570945, 0.6, 1, 0.3221421, 0.058357712, -0.02761221, 0.9444874, 0.6333333, 1, 0.40040347, 0.06970646, -0.0156213865, 0.91355026, 0.6666667, 1, 0.48359483, 0.07260242, 0.0030158788, 0.8722705, 0.7, 1, 0.5356117, 0.07869057, 0.016417958, 0.84062976, 0.73333335, 1, 0.5553096, 0.07894415, 0.020708572, 0.8276293, 0.76666665, 1, 0.56283027, 0.07567894, 0.02144686, 0.82282126, 0.8, 1, 0.5679944, 0.07292678, 0.02011574, 0.81954837, 0.8333333, 1, 0.570366, 0.079799324, 0.015645484, 0.81735545, 0.8666667, 1, 0.57086986, 0.09234152, 0.009362452, 0.8157776, 0.9, 1, 0.57017934, 0.10896745, 0.002650563, 0.8142571, 0.93333334, 1, 0.56852674, 0.1271335, -0.0043137292, 0.8127705, 0.96666664, 1, 0.5663796, 0.14464064, -0.011128679, 0.81127644, 1, 1, 0.5643768, 0.15952857, -0.017234229, 0.80977315, 1.0333333, 1, 0.5631136, 0.17028551, -0.021796105, 0.80835074, 1.0666667, 1, 0.5630451, 0.17663719, -0.024604037, 0.80695367, 1.1, 1, 0.5638205, 0.18041559, -0.026336983, 0.80552036, 1.1333333, 1, 0.5651258, 0.18218647, -0.027225606, 0.80417645, 1.1666666, 1, 0.5666606, 0.18234019, -0.02743764, 0.8030536, 1.2, 1, 0.56812775, 0.18127877, -0.027130324, 0.8022673, 1.2333333, 1, 0.56923115, 0.17941934, -0.026441477, 0.8019261, 1.2666667, 1, 0.56966925, 0.17718403, -0.025506774, 0.80214226, 1.3, 1, 0.56915194, 0.174977, -0.024470212, 0.8030257, 1.3333334, 1, 0.5674108, 0.17321482, -0.023479225, 0.80466783, 1.3666667, 1, 0.56417173, 0.17224318, -0.022742467, 0.80717117, 1.4, 1, 0.5574646, 0.17190199, -0.02234708, 0.8119012, 1.4333333, 1, 0.5479991, 0.17073934, -0.022133755, 0.818569, 1.4666667, 1, 0.53940415, 0.16791369, -0.022089435, 0.82483953, 1.5, 1, 0.51532435, 0.15364783, -0.021745421, 0.8428288, 1.5333333, 1, 0.4891744, 0.13212629, -0.021782361, 0.8618449, 1.5666667, 1, 0.46729326, 0.11407655, -0.022802489, 0.8764152, 1.6, 1, 0.44905868, 0.1015915, -0.022777464, 0.8874158, 1.6333333, 1, 0.43278193, 0.09061179, -0.020044038, 0.8967093, 1.6666666, 1, 0.4160665, 0.085800536, -0.015423147, 0.90514594, 1.7, 1, 0.3854551, 0.08786396, -0.016656207, 0.9183828, 1.7333333, 1, 0.34791562, 0.08261905, -0.021442406, 0.9336322, 1.7666667, 1, 0.32143056, 0.07219336, -0.02551437, 0.9438324, 1.8, 1, 0.296948, 0.06944363, -0.02809509, 0.9519507, 1.8333334, 1, 0.28617966, 0.0691834, -0.029031552, 0.95523405, 1.8666667, 1, 0.28402293, 0.06919201, -0.029217537, 0.9558712, 1.9, 1, 0.28125694, 0.06917998, -0.029448304, 0.95668256, 1.9333333, 1, 0.27940497, 0.06918788, -0.0295997, 0.95721984, 1.9666667, 1, 0.2789181, 0.06885698, -0.029727159, 0.9573817, 2, 1, 0.27753264, 0.06744765, -0.030193549, 0.95786995, 2.0333333, 1, 0.2761456, 0.06627893, -0.030601248, 0.95833933, 2.0666666, 1, 0.27526197, 0.06581829, -0.030787269, 0.9586193, 2.1333334, 1, 0.27422777, 0.065539934, -0.030932672, 0.9589301, 2.1666667, 1, 0.2746057, 0.065970734, -0.03078703, 0.95879704, 2.2, 1, 0.2753491, 0.06657138, -0.030568454, 0.9585493, 2.3333333, 1, 0.27602622, 0.067251824, -0.030437127, 0.9583112)
 
-[sub_resource type="Animation" id="Animation_au1u2"]
+[sub_resource type="Animation" id="Animation_ueefm"]
 resource_name = "mixamo_com"
 length = 2.097
 tracks/0/type = "position_3d"
@@ -737,34 +716,7 @@ tracks/21/keys = {
 "values": [Vector3(0, 0.75, 0)]
 }
 
-[sub_resource type="Animation" id="Animation_g8q4g"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Armature/Skeleton3D/Cube:surface_material_override/0:shader_parameter/Progress")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Armature:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0, 0, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_h65nn"]
+[sub_resource type="Animation" id="Animation_au1u2"]
 resource_name = "Stomp"
 length = 1.8333334
 tracks/0/type = "position_3d"
@@ -999,7 +951,7 @@ tracks/32/interp = 1
 tracks/32/loop_wrap = true
 tracks/32/keys = PackedFloat32Array(0, 1, 0.3325512, 0.07456863, -0.015502106, 0.94000477, 0.33333334, 1, 0.33260792, 0.074570805, -0.015497205, 0.93998456, 0.36666667, 1, 0.4087128, 0.07735369, -0.00895444, 0.90933496, 0.4, 1, 0.41732424, 0.13446838, 0.0076897955, 0.8987211, 0.43333334, 1, 0.27207425, 0.073269434, -0.020195585, 0.95927024, 0.46666667, 1, 0.27972192, 0.0723963, -0.019873962, 0.9571413, 0.5, 1, 0.27333885, 0.07212111, -0.020393193, 0.9589935, 0.53333336, 1, 0.2702871, 0.071988665, -0.020640833, 0.95986277, 0.56666666, 1, 0.27434826, 0.07216493, -0.020311259, 0.9587037, 0.6, 1, 0.275993, 0.07223594, -0.020177478, 0.95822895, 0.6333333, 1, 0.27373388, 0.072138354, -0.020361258, 0.9588802, 0.6666667, 1, 0.2720596, 0.072065696, -0.020497091, 0.95935917, 0.8333333, 1, 0.27220988, 0.07207222, -0.020484835, 0.95931625, 0.8666667, 1, 0.27458054, 0.07217492, -0.020292308, 0.9586368, 0.9, 1, 0.30001864, 0.073253244, -0.018210093, 0.95094234, 0.93333334, 1, 0.3078102, 0.056363944, -0.021744926, 0.94952786, 0.96666664, 1, 0.2619732, 0.07162463, -0.021313135, 0.96217763, 1, 1, 0.25742346, 0.071423516, -0.021679746, 0.96341157, 1.0333333, 1, 0.25024006, 0.07110324, -0.022256546, 0.96531284, 1.0666667, 1, 0.24505511, 0.070869945, -0.022671545, 0.9666496, 1.1, 1, 0.2423238, 0.07074636, -0.022889603, 0.96734184, 1.1333333, 1, 0.23936515, 0.070612, -0.023125442, 0.9680824, 1.1666666, 1, 0.23467833, 0.07039798, -0.023498215, 0.96923584, 1.2, 1, 0.23007756, 0.07018648, -0.023863185, 0.97034466, 1.2333333, 1, 0.22673534, 0.07003203, -0.024127781, 0.9711357, 1.2666667, 1, 0.23418443, 0.070375286, -0.02353743, 0.969356, 1.3, 1, 0.25157255, 0.071162924, -0.022149863, 0.9649645, 1.3333334, 1, 0.2728691, 0.07210083, -0.020431329, 0.959128, 1.3666667, 1, 0.2948171, 0.07303632, -0.018638475, 0.9525761, 1.4, 1, 0.314373, 0.07384263, -0.017021505, 0.94627017, 1.4333333, 1, 0.32876804, 0.07441941, -0.015819646, 0.94134116, 1.4666667, 1, 0.33261967, 0.07457133, -0.015496298, 0.9399804, 1.8333334, 1, 0.33261976, 0.07457133, -0.01549635, 0.9399804)
 
-[sub_resource type="Animation" id="Animation_jeyvv"]
+[sub_resource type="Animation" id="Animation_ry3yi"]
 resource_name = "Walk"
 length = 1.4333333
 loop_mode = 1
@@ -1235,66 +1187,13 @@ tracks/32/interp = 1
 tracks/32/loop_wrap = true
 tracks/32/keys = PackedFloat32Array(0, 1, 0.27244407, 0.07208241, -0.020465862, 0.95924956, 0.2, 1, 0.27240598, 0.07208075, -0.02046901, 0.95926034, 0.23333333, 1, 0.2740638, 0.07215255, -0.02033429, 0.9587855, 0.26666668, 1, 0.2814899, 0.072472036, -0.019729707, 0.9566201, 0.3, 1, 0.29483214, 0.07303693, -0.018637083, 0.9525714, 0.33333334, 1, 0.3144514, 0.07384575, -0.017015023, 0.946244, 0.36666667, 1, 0.3461388, 0.07509628, -0.014355682, 0.9350628, 0.4, 1, 0.39731735, 0.07696428, -0.00995336, 0.914394, 0.43333334, 1, 0.4754194, 0.07942627, -0.002960558, 0.8761616, 0.46666667, 1, 0.49668998, 0.080008574, -0.0009937455, 0.8642319, 0.5, 1, 0.5401691, 0.1108136, 0.0131800445, 0.8341247, 0.53333336, 1, 0.5409849, 0.20722678, 0.011358081, 0.81502354, 0.56666666, 1, 0.4013074, 0.21911135, 0.0018268401, 0.8893477, 0.6, 1, 0.35429794, 0.1591946, -0.0013534778, 0.9214816, 0.6333333, 1, 0.34620276, 0.14372851, -0.0025006242, 0.9270812, 0.6666667, 1, 0.34892103, 0.14787541, -0.0018601031, 0.9254099, 0.73333335, 1, 0.3829685, 0.06278448, -0.012979972, 0.92153394, 0.76666665, 1, 0.32130715, 0.03614665, -0.02405882, 0.945979, 0.8, 1, 0.27264392, 0.07209109, -0.020449607, 0.9591924, 1.4333333, 1, 0.2724441, 0.07208245, -0.020465808, 0.95924944)
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_g8q4g"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ueefm"]
 _data = {
-&"Bash": SubResource("Animation_jsjcl"),
-&"Cast Spell": SubResource("Animation_84usq"),
-&"Die": SubResource("Animation_au1u2"),
-&"RESET": SubResource("Animation_g8q4g"),
-&"Stomp": SubResource("Animation_h65nn"),
-&"Walk": SubResource("Animation_jeyvv")
-}
-
-[sub_resource type="Animation" id="Animation_b7egd"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("enemy/Armature/Skeleton3D/Cube:surface_material_override/0:shader_parameter/progress")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
-}
-
-[sub_resource type="Animation" id="Animation_vrwkr"]
-resource_name = "despawn"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("enemy/Armature/Skeleton3D/Cube:surface_material_override/0:shader_parameter/progress")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.3, 1),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [0.999999977648, 0.499999988824, 0.0]
-}
-
-[sub_resource type="Animation" id="Animation_gbkt2"]
-resource_name = "spawn"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("enemy/Armature/Skeleton3D/Cube:surface_material_override/0:shader_parameter/progress")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [0.0, 1.1999999731776]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_au1u2"]
-_data = {
-&"RESET": SubResource("Animation_b7egd"),
-&"despawn": SubResource("Animation_vrwkr"),
-&"spawn": SubResource("Animation_gbkt2")
+&"Bash": SubResource("Animation_gbkt2"),
+&"Cast Spell": SubResource("Animation_b7egd"),
+&"Die": SubResource("Animation_ueefm"),
+&"Stomp": SubResource("Animation_au1u2"),
+&"Walk": SubResource("Animation_ry3yi")
 }
 
 [node name="Enemy" type="CharacterBody3D" unique_id=53031847 node_paths=PackedStringArray("player_detector", "spawn_anim", "KBT", "mesh", "anim", "particle_spawn")]
@@ -1325,41 +1224,6 @@ shape = SubResource("BoxShape3D_jsjcl")
 debug_color = Color(0.6515204, 0.04481542, 0.23660925, 0.41960785)
 debug_fill = false
 
-[node name="enemy" parent="." unique_id=217420760 instance=ExtResource("1_hlpi3")]
-
-[node name="Skeleton3D" parent="enemy/Armature" parent_id_path=PackedInt32Array(217420760, 249379721) index="0" unique_id=1904448476]
-bones/0/position = Vector3(-0.38097084, 1.23598, -3.3675995)
-bones/0/rotation = Quaternion(-0.64265525, 0.010843141, -0.01730767, 0.7658833)
-bones/1/rotation = Quaternion(0.044471156, 0.0056160856, -0.0030927288, 0.9989901)
-bones/2/rotation = Quaternion(0.037116006, 0.0028142505, -0.004693823, 0.99929607)
-bones/3/rotation = Quaternion(0.0114897145, -0.0042430307, 0.00014019935, 0.9999251)
-bones/4/rotation = Quaternion(0.291823, -0.006597083, -0.13390003, 0.9470305)
-bones/5/rotation = Quaternion(0.10269955, -0.073997736, 0.097071424, 0.9871952)
-bones/6/position = Vector3(-7.6293946e-07, 40.094368, 8.52507)
-bones/7/rotation = Quaternion(-0.3452413, -0.60464543, 0.4161316, -0.5848477)
-bones/8/rotation = Quaternion(0.16126281, -0.12999102, -0.20506313, 0.9565803)
-bones/9/rotation = Quaternion(-0.1148116, 0.103986755, 0.86449945, 0.47816932)
-bones/10/position = Vector3(7.4744567e-06, 37.701195, 1.3138328e-05)
-bones/11/rotation = Quaternion(0.41907933, -0.5795845, 0.5243012, 0.46212843)
-bones/12/rotation = Quaternion(-0.07041746, 0.22741383, -0.11278283, 0.96467835)
-bones/13/rotation = Quaternion(-0.043976933, -0.10142864, -0.8475897, 0.5190087)
-bones/14/position = Vector3(-1.099655e-06, 37.700935, 4.0885197e-06)
-bones/15/rotation = Quaternion(0.17040569, 0.66819525, 0.7158235, -0.10988073)
-bones/16/rotation = Quaternion(-0.037812743, 0.020807419, -0.008846304, 0.99902904)
-bones/17/rotation = Quaternion(0.294674, -0.19952114, -0.056882884, 0.93280387)
-bones/18/rotation = Quaternion(0.28374076, -0.028341029, -0.004847849, 0.95846987)
-bones/20/rotation = Quaternion(-0.028888488, 0.49340305, 0.8502522, 0.18108031)
-bones/21/rotation = Quaternion(-0.12929781, 0.007078128, -0.06530515, 0.98942775)
-bones/22/rotation = Quaternion(0.2766441, 0.108975366, 0.05075173, 0.9534237)
-bones/23/rotation = Quaternion(0.28811648, 0.06424917, -0.0145241, 0.9553272)
-
-[node name="Cube" parent="enemy/Armature/Skeleton3D" index="0" unique_id=1457609596]
-surface_material_override/0 = SubResource("ShaderMaterial_g8q4g")
-
-[node name="AnimationPlayer" parent="enemy" index="1" unique_id=1704802027]
-libraries/ = SubResource("AnimationLibrary_g8q4g")
-playback_default_blend_time = 0.5
-
 [node name="SpawnPlayer" type="AnimationPlayer" parent="." unique_id=1031405355]
 libraries/ = SubResource("AnimationLibrary_au1u2")
 
@@ -1374,6 +1238,50 @@ margin = 0.5
 
 [node name="ParticleSpawn" type="Marker3D" parent="SpringArm3D" unique_id=758789171]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+
+[node name="enemy" parent="." unique_id=1257990395 instance=ExtResource("1_hlpi3")]
+
+[node name="Skeleton3D" parent="enemy/Armature" parent_id_path=PackedInt32Array(1257990395, 1302878040) index="0" unique_id=265725716]
+bones/0/position = Vector3(1.7714447, -1.108338, -92.04756)
+bones/0/rotation = Quaternion(-0.6597467, 0.07655989, 0.004714869, 0.7475632)
+bones/1/rotation = Quaternion(0.049045168, 0.0106101995, -0.009864757, 0.99869156)
+bones/2/rotation = Quaternion(0.09363638, 0.021492077, -0.01691811, 0.9952307)
+bones/3/position = Vector3(1.9073487e-07, 21.901737, 8.106232e-07)
+bones/3/rotation = Quaternion(0.09364295, 0.02154294, -0.016812712, 0.9952308)
+bones/4/position = Vector3(-1.7166138e-06, 24.639444, 4.5133697e-06)
+bones/4/rotation = Quaternion(-0.038534332, -0.01788366, -0.007287798, 0.99907064)
+bones/5/position = Vector3(-1.2278557e-06, 4.2208457, 0.89746636)
+bones/5/rotation = Quaternion(-0.1664651, -0.094018176, -0.0061113774, 0.98153585)
+bones/6/position = Vector3(-3.8146973e-07, 40.094345, 8.525065)
+bones/7/position = Vector3(7.329925, 22.055332, -0.515662)
+bones/7/rotation = Quaternion(-0.5141618, -0.479591, 0.54381377, -0.45814487)
+bones/8/position = Vector3(3.0638112e-06, 15.549889, -1.772293e-05)
+bones/8/rotation = Quaternion(0.3732853, -0.097249836, 0.25316164, 0.88719213)
+bones/9/position = Vector3(2.5159668e-06, 45.292538, -2.2164677e-06)
+bones/9/rotation = Quaternion(0.038318258, -0.0015039633, 0.39774212, 0.9166956)
+bones/10/position = Vector3(5.9485437e-06, 37.70117, 2.457182e-06)
+bones/11/position = Vector3(-7.3299217, 22.055326, -0.5071728)
+bones/11/rotation = Quaternion(0.5459677, -0.45288563, 0.543237, 0.44911852)
+bones/12/position = Vector3(-3.0201164e-07, 15.548759, 1.7733803e-06)
+bones/12/rotation = Quaternion(0.34875, 0.12382794, -0.22752322, 0.9007071)
+bones/13/position = Vector3(-6.7762226e-06, 45.29574, -4.5832353e-06)
+bones/13/rotation = Quaternion(0.02269548, 0.0018511321, -0.23583722, 0.9715258)
+bones/14/position = Vector3(-2.6255084e-06, 37.700928, 7.1402915e-06)
+bones/15/rotation = Quaternion(0.05465444, 0.23386252, 0.97037375, 0.026383698)
+bones/16/rotation = Quaternion(-0.5307265, -0.0015219193, -0.0005169815, 0.8475417)
+bones/17/rotation = Quaternion(0.66010785, -0.016877739, -0.0059253387, 0.75095785)
+bones/18/rotation = Quaternion(0.2616027, -0.070539095, 0.019154541, 0.962404)
+bones/20/rotation = Quaternion(-0.07367606, 0.1346981, 0.9846991, 0.082438104)
+bones/21/rotation = Quaternion(-0.29320028, 0.06136214, -0.036917757, 0.95336527)
+bones/22/rotation = Quaternion(0.6745375, 0.050165005, 0.054344226, 0.7345267)
+bones/23/rotation = Quaternion(0.27244407, 0.07208239, -0.020465862, 0.9592495)
+
+[node name="Cube" parent="enemy/Armature/Skeleton3D" index="0" unique_id=416820071]
+surface_material_override/0 = ExtResource("5_vrwkr")
+
+[node name="AnimationPlayer" parent="enemy" index="1" unique_id=1825394873]
+libraries/ = SubResource("AnimationLibrary_ueefm")
+playback_default_blend_time = 0.5
 
 [connection signal="body_entered" from="PlayerDetection" to="." method="_on_player_detection_body_entered"]
 

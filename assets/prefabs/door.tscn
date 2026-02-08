@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://gsqaald4c3uu" path="res://addons/quaternius-dungeon/Arch.fbx" id="1_joggq"]
 [ext_resource type="Script" uid="uid://ct364l5b1x07c" path="res://assets/scripts/door.gd" id="2_vy2yy"]
 [ext_resource type="AudioStream" uid="uid://b2hur0i63vcag" path="res://assets/sfx/Household_Door_Wood_Open_Stereo.wav" id="3_1j1lv"]
-[ext_resource type="PackedScene" uid="uid://ducd5b6m2ui7n" path="res://addons/quaternius-dungeon/Arch_Door_bottompivot.fbx" id="4_vt5sa"]
+[ext_resource type="PackedScene" uid="uid://bo48qb0yk4mue" path="res://addons/quaternius-dungeon/Arch_Door.fbx" id="4_joggq"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_vy2yy"]
 size = Vector3(4, 5, 1.5)
@@ -13,14 +13,14 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Arch_Door_bottompivot:rotation")
+tracks/0/path = NodePath("Arch_Door/Arch_Door:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 0, 0)]
+"values": [Vector3(-1.5707964, 0, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_vt5sa"]
@@ -29,14 +29,14 @@ length = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Arch_Door_bottompivot:rotation")
+tracks/0/path = NodePath("Arch_Door/Arch_Door:rotation")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.23333333, 0.5),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(0.5, 1),
 "update": 0,
-"values": [Vector3(0, 0, 0), Vector3(-2.0943952, 0, 0), Vector3(-1.5707964, 0, 0)]
+"values": [Vector3(-1.5707964, 0, 0), Vector3(-1.5707964, 1.7453293, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_joggq"]
@@ -67,7 +67,12 @@ stream = ExtResource("3_1j1lv")
 volume_db = -15.0
 bus = &"SFX"
 
-[node name="Arch_Door_bottompivot" parent="." unique_id=1199359807 instance=ExtResource("4_vt5sa")]
+[node name="Arch_Door" parent="." unique_id=2127522907 instance=ExtResource("4_joggq")]
+
+[node name="Arch_Door" parent="Arch_Door" index="0"]
+transform = Transform3D(100, 0, 0, 0, -4.3711384e-06, 99.99999, 0, -99.99999, -4.3711384e-06, -1.2, 1.464912, 0)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=907692052]
 libraries/ = SubResource("AnimationLibrary_joggq")
+
+[editable path="Arch_Door"]
