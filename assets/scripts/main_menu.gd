@@ -4,6 +4,7 @@ extends Control
 @export var lead_anim: AnimationPlayer
 @export var lore_anim: AnimationPlayer
 @export var settings_anim: AnimationPlayer
+@export var next: Button
 
 @export var settings_prefab: PackedScene
 @export var leaderboard_prefab: PackedScene
@@ -13,6 +14,7 @@ extends Control
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Global.load_game()
+	next.hide()
 
 func _on_start_pressed() -> void:
 	click_sound.play()
@@ -27,6 +29,12 @@ func _on_start_pressed() -> void:
 		add_child(name_prompt_instance)
 		return
 	lore_anim.play("display")
+	await lore_anim.animation_finished
+	_on_next_pressed()
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("LMB") and lore_anim.is_playing():
+		next.show()
 
 func _on_start_mouse_entered() -> void:
 	play_anim.play("hover")
@@ -63,6 +71,7 @@ func _on_leaderboard_pressed() -> void:
 	add_child(leaderboard_instance)
 
 func _on_next_pressed() -> void:
+	lore_anim.stop()
 	lore_anim.play("display_transition")
 	await lore_anim.animation_finished
 	Global.change_to_scene(Global.game)

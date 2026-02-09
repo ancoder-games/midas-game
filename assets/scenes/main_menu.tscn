@@ -9,10 +9,11 @@
 [ext_resource type="PackedScene" uid="uid://ct852mtpbcuym" path="res://assets/prefabs/name_prompt.tscn" id="4_uek13"]
 [ext_resource type="Texture2D" uid="uid://cntkca88kqafw" path="res://assets/art/textures/play.svg" id="4_v71do"]
 [ext_resource type="Texture2D" uid="uid://cklr3ee2x48fw" path="res://assets/art/textures/leaderboard.svg" id="5_xmmar"]
-[ext_resource type="Texture2D" uid="uid://dsvsuknmksqxa" path="res://assets/art/textures/lore.png" id="7_xmmar"]
 [ext_resource type="AudioStream" uid="uid://26cj38oh2508" path="res://assets/sfx/card_draw_2.wav" id="8_4hf8p"]
-[ext_resource type="Texture2D" uid="uid://chhuawg6aohsn" path="res://assets/art/textures/next.svg" id="8_66en2"]
 [ext_resource type="AudioStream" uid="uid://dy0280yk2pxn5" path="res://assets/sfx/UI_Click.wav" id="9_k5f6t"]
+[ext_resource type="FontFile" uid="uid://c1m8euw6pwcpm" path="res://assets/art/RobotoSlab-VariableFont_wght.ttf" id="12_k5f6t"]
+[ext_resource type="FontFile" uid="uid://c4mlb8m3umq7v" path="res://assets/art/LibreBaskerville-Bold.ttf" id="13_4ny72"]
+[ext_resource type="Shader" uid="uid://c7yco0l5dibn4" path="res://assets/shaders/shake.gdshader" id="14_hr71l"]
 [ext_resource type="AudioStream" uid="uid://b8s1av0r7p6b1" path="res://assets/art/music/main_menu_theme.mp3" id="14_k5f6t"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_obrqb"]
@@ -355,10 +356,226 @@ tracks/1/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 0)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CenterContainer/VBoxContainer:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CenterContainer/VBoxContainer/YourCrownIsGone:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("CenterContainer/VBoxContainer/HeavenIsWatching:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("CenterContainer/VBoxContainer/WhatWillYouDo:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("CenterContainer/VBoxContainer2:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("CenterContainer/VBoxContainer2/YouWillDie:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("CenterContainer/VBoxContainer2/YouWillDie/YOU:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("CenterContainer/VBoxContainer2/YouWillDie/WILL:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("CenterContainer/VBoxContainer2/YouWillDie/DIE:visible")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("CenterContainer/VBoxContainer2/BloodIsGold/BLOOD:visible")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("CenterContainer/VBoxContainer2/BloodIsGold/IS:visible")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("CenterContainer/VBoxContainer2/BloodIsGold/GOLD:visible")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("CenterContainer/VBoxContainer2/SetYourselfFree/SET:visible")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("CenterContainer/VBoxContainer2/SetYourselfFree/YOURSELF:visible")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("CenterContainer/VBoxContainer2/SetYourselfFree/FREE:visible")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("../MenuMusic:playing")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Lore2:visible")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("CenterContainer:visible")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="Animation" id="Animation_66en2"]
 resource_name = "display"
-length = 0.6
+length = 14.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -383,6 +600,222 @@ tracks/1/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CenterContainer/VBoxContainer:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.7666667, 6.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CenterContainer/VBoxContainer/YourCrownIsGone:modulate")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.7666667, 2.1666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("CenterContainer/VBoxContainer/HeavenIsWatching:modulate")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.7666667, 2.2, 3.9666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("CenterContainer/VBoxContainer/WhatWillYouDo:modulate")
+tracks/5/interp = 2
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.7666667, 4, 5.8333335),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("CenterContainer/VBoxContainer2:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 6.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("CenterContainer/VBoxContainer2/YouWillDie:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(6.8),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("CenterContainer/VBoxContainer2/YouWillDie/YOU:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(6.366667, 7.0666666, 9.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("CenterContainer/VBoxContainer2/YouWillDie/WILL:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(6.366667, 7.366667, 9.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("CenterContainer/VBoxContainer2/YouWillDie/DIE:visible")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(6.366667, 7.666667, 9.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("CenterContainer/VBoxContainer2/BloodIsGold/BLOOD:visible")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(6.4, 9.1, 11.266666),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("CenterContainer/VBoxContainer2/BloodIsGold/IS:visible")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(6.4, 9.400001, 11.266666),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("CenterContainer/VBoxContainer2/BloodIsGold/GOLD:visible")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(6.4, 9.700001, 11.266666),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("CenterContainer/VBoxContainer2/SetYourselfFree/SET:visible")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(6.366667, 11.266666),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("CenterContainer/VBoxContainer2/SetYourselfFree/YOURSELF:visible")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(6.366667, 12.166667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("CenterContainer/VBoxContainer2/SetYourselfFree/FREE:visible")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(6.366667, 13.066667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("../MenuMusic:playing")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Lore2:visible")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("CenterContainer:visible")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="Animation" id="Animation_0vdp6"]
 resource_name = "display_transition"
@@ -390,7 +823,7 @@ length = 0.6
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("./Lore2:visible")
+tracks/0/path = NodePath("Lore2:visible")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -402,7 +835,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("./Lore2:modulate")
+tracks/1/path = NodePath("Lore2:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -410,6 +843,42 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("CenterContainer:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ej4af"]
@@ -419,10 +888,48 @@ _data = {
 &"display_transition": SubResource("Animation_0vdp6")
 }
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ej4af"]
-texture = ExtResource("8_66en2")
+[sub_resource type="LabelSettings" id="LabelSettings_4hf8p"]
+font = ExtResource("12_k5f6t")
+font_size = 50
+shadow_size = 10
+shadow_color = Color(0.24477646, 0.24477637, 0.24477634, 1)
+shadow_offset = Vector2(1, 2)
 
-[node name="MainMenu" type="Control" unique_id=1349595369 node_paths=PackedStringArray("play_anim", "lead_anim", "lore_anim", "settings_anim", "click_sound")]
+[sub_resource type="LabelSettings" id="LabelSettings_k5f6t"]
+font = ExtResource("13_4ny72")
+font_size = 70
+font_color = Color(1, 0.87058824, 0.34901962, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_hr71l"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_0vdp6"]
+noise = SubResource("FastNoiseLite_hr71l")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0vdp6"]
+shader = ExtResource("14_hr71l")
+shader_parameter/intensity_x = 2.0
+shader_parameter/intensity_y = 1.0
+shader_parameter/speed = 20.0
+shader_parameter/noise = SubResource("NoiseTexture2D_0vdp6")
+
+[sub_resource type="LabelSettings" id="LabelSettings_hr71l"]
+font = ExtResource("13_4ny72")
+font_size = 70
+font_color = Color(1, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4ny72"]
+font = ExtResource("13_4ny72")
+font_size = 70
+font_color = Color(1, 0, 0.016666412, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_0vdp6"]
+font = ExtResource("13_4ny72")
+font_size = 70
+font_color = Color(1, 0.87058824, 0.34901962, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4ny72"]
+
+[node name="MainMenu" type="Control" unique_id=1349595369 node_paths=PackedStringArray("play_anim", "lead_anim", "lore_anim", "settings_anim", "next", "click_sound")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -434,6 +941,7 @@ play_anim = NodePath("Start/AnimationPlayer")
 lead_anim = NodePath("Leaderboard/AnimationPlayer2")
 lore_anim = NodePath("Lore/AnimationPlayer")
 settings_anim = NodePath("Settings/AnimationPlayer2")
+next = NodePath("Lore/Button")
 settings_prefab = ExtResource("2_ej4af")
 leaderboard_prefab = ExtResource("3_tp4c4")
 name_prompt = ExtResource("4_uek13")
@@ -474,7 +982,7 @@ bus = &"SFX"
 [node name="ClickSound" type="AudioStreamPlayer" parent="." unique_id=1031463152]
 stream = ExtResource("9_k5f6t")
 volume_db = -25.0
-pitch_scale = 1.5
+pitch_scale = 1.7
 bus = &"SFX"
 
 [node name="Start" type="Button" parent="." unique_id=2145670703]
@@ -545,7 +1053,7 @@ color = Color(0, 0, 0, 1)
 libraries/ = SubResource("AnimationLibrary_fntub")
 autoplay = &"splash_cont"
 
-[node name="Lore" type="TextureRect" parent="." unique_id=38595885]
+[node name="Lore" type="ColorRect" parent="." unique_id=268074980]
 visible = false
 modulate = Color(1, 1, 1, 0)
 layout_mode = 1
@@ -554,26 +1062,201 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("7_xmmar")
-expand_mode = 2
-stretch_mode = 5
+color = Color(0, 0, 0, 1)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Lore" unique_id=424818902]
 libraries/ = SubResource("AnimationLibrary_ej4af")
 
+[node name="CenterContainer" type="CenterContainer" parent="Lore" unique_id=77864507]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Lore/CenterContainer" unique_id=754242243]
+visible = false
+layout_mode = 2
+
+[node name="YourCrownIsGone" type="HBoxContainer" parent="Lore/CenterContainer/VBoxContainer" unique_id=1135806130]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Your" type="Label" parent="Lore/CenterContainer/VBoxContainer/YourCrownIsGone" unique_id=1388781163]
+layout_mode = 2
+text = "Your"
+label_settings = SubResource("LabelSettings_4hf8p")
+
+[node name="Crown" type="Label" parent="Lore/CenterContainer/VBoxContainer/YourCrownIsGone" unique_id=1652259042]
+layout_mode = 2
+text = "crown"
+label_settings = SubResource("LabelSettings_4hf8p")
+
+[node name="Is" type="Label" parent="Lore/CenterContainer/VBoxContainer/YourCrownIsGone" unique_id=673112426]
+layout_mode = 2
+text = "is"
+label_settings = SubResource("LabelSettings_4hf8p")
+
+[node name="gone" type="Label" parent="Lore/CenterContainer/VBoxContainer/YourCrownIsGone" unique_id=1705143967]
+layout_mode = 2
+text = "gone."
+label_settings = SubResource("LabelSettings_4hf8p")
+
+[node name="HeavenIsWatching" type="HBoxContainer" parent="Lore/CenterContainer/VBoxContainer" unique_id=767927289]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Heaven" type="Label" parent="Lore/CenterContainer/VBoxContainer/HeavenIsWatching" unique_id=2142948950]
+layout_mode = 2
+text = "Heaven"
+label_settings = SubResource("LabelSettings_4hf8p")
+
+[node name="Is" type="Label" parent="Lore/CenterContainer/VBoxContainer/HeavenIsWatching" unique_id=1914476420]
+layout_mode = 2
+text = "is"
+label_settings = SubResource("LabelSettings_4hf8p")
+
+[node name="Watching" type="Label" parent="Lore/CenterContainer/VBoxContainer/HeavenIsWatching" unique_id=159012359]
+layout_mode = 2
+text = "watching."
+label_settings = SubResource("LabelSettings_4hf8p")
+
+[node name="WhatWillYouDo" type="HBoxContainer" parent="Lore/CenterContainer/VBoxContainer" unique_id=514648170]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="What" type="Label" parent="Lore/CenterContainer/VBoxContainer/WhatWillYouDo" unique_id=948422500]
+layout_mode = 2
+text = "What"
+label_settings = SubResource("LabelSettings_4hf8p")
+
+[node name="Will" type="Label" parent="Lore/CenterContainer/VBoxContainer/WhatWillYouDo" unique_id=996718098]
+layout_mode = 2
+text = "will"
+label_settings = SubResource("LabelSettings_4hf8p")
+
+[node name="You" type="Label" parent="Lore/CenterContainer/VBoxContainer/WhatWillYouDo" unique_id=456839425]
+layout_mode = 2
+text = "you"
+label_settings = SubResource("LabelSettings_4hf8p")
+
+[node name="Do" type="Label" parent="Lore/CenterContainer/VBoxContainer/WhatWillYouDo" unique_id=245139029]
+layout_mode = 2
+text = "do?"
+label_settings = SubResource("LabelSettings_4hf8p")
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Lore/CenterContainer" unique_id=475542593]
+visible = false
+layout_mode = 2
+
+[node name="YouWillDie" type="HBoxContainer" parent="Lore/CenterContainer/VBoxContainer2" unique_id=37519099]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 25
+alignment = 1
+
+[node name="YOU" type="Label" parent="Lore/CenterContainer/VBoxContainer2/YouWillDie" unique_id=1677520880]
+visible = false
+layout_mode = 2
+text = "YOU"
+label_settings = SubResource("LabelSettings_k5f6t")
+
+[node name="WILL" type="Label" parent="Lore/CenterContainer/VBoxContainer2/YouWillDie" unique_id=662326563]
+visible = false
+layout_mode = 2
+text = "WILL"
+label_settings = SubResource("LabelSettings_k5f6t")
+
+[node name="DIE" type="Label" parent="Lore/CenterContainer/VBoxContainer2/YouWillDie" unique_id=627211234]
+visible = false
+material = SubResource("ShaderMaterial_0vdp6")
+layout_mode = 2
+text = "DIE"
+label_settings = SubResource("LabelSettings_hr71l")
+
+[node name="BloodIsGold" type="HBoxContainer" parent="Lore/CenterContainer/VBoxContainer2" unique_id=2012006958]
+layout_mode = 2
+theme_override_constants/separation = 25
+alignment = 1
+
+[node name="BLOOD" type="Label" parent="Lore/CenterContainer/VBoxContainer2/BloodIsGold" unique_id=158422234]
+visible = false
+material = SubResource("ShaderMaterial_0vdp6")
+layout_mode = 2
+text = "BLOOD"
+label_settings = SubResource("LabelSettings_4ny72")
+
+[node name="IS" type="Label" parent="Lore/CenterContainer/VBoxContainer2/BloodIsGold" unique_id=153649263]
+visible = false
+layout_mode = 2
+text = "IS"
+label_settings = SubResource("LabelSettings_k5f6t")
+
+[node name="GOLD" type="Label" parent="Lore/CenterContainer/VBoxContainer2/BloodIsGold" unique_id=1205858462]
+visible = false
+layout_mode = 2
+text = "GOLD"
+label_settings = SubResource("LabelSettings_k5f6t")
+
+[node name="SetYourselfFree" type="HBoxContainer" parent="Lore/CenterContainer/VBoxContainer2" unique_id=1900825359]
+layout_mode = 2
+theme_override_constants/separation = 25
+alignment = 1
+
+[node name="SET" type="Label" parent="Lore/CenterContainer/VBoxContainer2/SetYourselfFree" unique_id=1800770982]
+visible = false
+material = SubResource("ShaderMaterial_0vdp6")
+layout_mode = 2
+text = "SET"
+label_settings = SubResource("LabelSettings_k5f6t")
+
+[node name="YOURSELF" type="Label" parent="Lore/CenterContainer/VBoxContainer2/SetYourselfFree" unique_id=2006979775]
+visible = false
+material = SubResource("ShaderMaterial_0vdp6")
+layout_mode = 2
+text = "YOURSELF"
+label_settings = SubResource("LabelSettings_k5f6t")
+
+[node name="FREE" type="Label" parent="Lore/CenterContainer/VBoxContainer2/SetYourselfFree" unique_id=1418664369]
+visible = false
+material = SubResource("ShaderMaterial_0vdp6")
+layout_mode = 2
+text = "FREE"
+label_settings = SubResource("LabelSettings_0vdp6")
+
 [node name="Button" type="Button" parent="Lore" unique_id=1717158173]
-custom_minimum_size = Vector2(185, 66.875)
-layout_mode = 0
-offset_left = 922.0
-offset_top = 543.0
-offset_right = 1107.0
-offset_bottom = 609.875
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -124.0
+offset_top = -81.0
+offset_right = -14.699951
+offset_bottom = -12.0
+grow_horizontal = 0
+grow_vertical = 0
 mouse_default_cursor_shape = 2
-theme_override_styles/normal = SubResource("StyleBoxTexture_ej4af")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_ej4af")
-theme_override_styles/hover = SubResource("StyleBoxTexture_ej4af")
-theme_override_styles/disabled = SubResource("StyleBoxTexture_ej4af")
-theme_override_styles/focus = SubResource("StyleBoxTexture_ej4af")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_4ny72")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_4ny72")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_4ny72")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_4ny72")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_4ny72")
+
+[node name="Your" type="Label" parent="Lore/Button" unique_id=1165084448]
+layout_mode = 0
+text = "Skip"
+label_settings = SubResource("LabelSettings_4hf8p")
 
 [node name="Lore2" type="ColorRect" parent="Lore" unique_id=510583153]
 visible = false
@@ -584,6 +1267,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 1
 color = Color(0, 0, 0, 1)
 
 [node name="MenuMusic" type="AudioStreamPlayer" parent="." unique_id=140360621]

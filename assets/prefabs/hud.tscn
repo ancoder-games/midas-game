@@ -18,49 +18,29 @@ outline_color = Color(0, 0, 0, 1)
 shadow_size = 20
 shadow_color = Color(0, 0, 0, 1)
 
-[sub_resource type="SystemFont" id="SystemFont_7ej3l"]
-font_names = PackedStringArray("Calibri")
-font_weight = 800
-subpixel_positioning = 0
-
 [sub_resource type="LabelSettings" id="LabelSettings_2y11h"]
-font = SubResource("SystemFont_7ej3l")
+font = ExtResource("1_saft0")
 font_size = 30
 outline_color = Color(0, 0, 0, 1)
 shadow_size = 20
 shadow_color = Color(0, 0, 0, 1)
 
-[sub_resource type="SystemFont" id="SystemFont_mylb0"]
-font_names = PackedStringArray("Calibri")
-font_weight = 800
-subpixel_positioning = 0
-
 [sub_resource type="LabelSettings" id="LabelSettings_saft0"]
-font = SubResource("SystemFont_mylb0")
+font = ExtResource("1_saft0")
 font_size = 60
 outline_color = Color(0, 0, 0, 1)
 shadow_size = 20
 shadow_color = Color(0, 0, 0, 1)
-
-[sub_resource type="SystemFont" id="SystemFont_iklqd"]
-font_names = PackedStringArray("Calibri")
-font_weight = 800
-subpixel_positioning = 0
 
 [sub_resource type="LabelSettings" id="LabelSettings_7ej3l"]
-font = SubResource("SystemFont_iklqd")
+font = ExtResource("1_saft0")
 font_size = 60
 outline_color = Color(0, 0, 0, 1)
 shadow_size = 20
 shadow_color = Color(0, 0, 0, 1)
 
-[sub_resource type="SystemFont" id="SystemFont_saft0"]
-font_names = PackedStringArray("Calibri")
-font_weight = 800
-subpixel_positioning = 0
-
 [sub_resource type="LabelSettings" id="LabelSettings_iqcvw"]
-font = SubResource("SystemFont_saft0")
+font = ExtResource("1_saft0")
 font_size = 45
 outline_color = Color(0, 0, 0, 1)
 shadow_size = 20

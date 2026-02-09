@@ -29,7 +29,7 @@ func died() -> void:
 	# Knockback
 	KBT.start()
 	var normal: Vector2 = (Vector2(global_position.x, global_position.z) - Vector2(Player.instance.global_position.x, Player.instance.global_position.z)).normalized()
-	velocity = Vector3(normal.x, 0.1, normal.y) * 5
+	velocity = Vector3(normal.x, 0.1, normal.y) * 0.1
 
 	await spawn_anim.animation_finished
 	queue_free()

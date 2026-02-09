@@ -33,12 +33,21 @@ func generate_post_level() -> void:
 			for enemy in randi_range(1, 3):
 				post_level[wave].append("DEFAULT")
 	else:
-		for wave in randi_range(1, 5):
-			post_level.append([])
-			for enemy in randi_range(1, 6):
-				post_level[wave].append("DEFAULT")
-		if randi_range(1, 2) == 1:
-			post_level[-1][0] = "BRUTE"
+		if Global.current_room < 10:
+			for wave in randi_range(1, 5):
+				post_level.append([])
+				for enemy in randi_range(1, 6):
+					post_level[wave].append("DEFAULT")
+			if randi_range(1, 2) == 1:
+				post_level[-1][0] = "BRUTE"
+		else:
+			for wave in randi_range(4, 9):
+				post_level.append([])
+				for enemy in randi_range(1, 6):
+					post_level[wave].append("DEFAULT")
+			for i in randi_range(1, 6):
+				if randi_range(1, 2) == 1:
+					post_level[-i][0] = "BRUTE"
 
 func _ready() -> void:
 	Global.reset_state()

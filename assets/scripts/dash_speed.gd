@@ -1,4 +1,4 @@
 extends UpgradeFunction
 
 func upgrade() -> void:
-	Player.instance.dash_timer.wait_time = max(Player.instance.dash_timer.wait_time - 0.03, 0.05)
+	Player.instance.RMB_debounce_timer.wait_time = max(Player.instance.RMB_debounce_timer.wait_time - 0.05, 0.2)

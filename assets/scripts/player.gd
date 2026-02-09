@@ -10,7 +10,7 @@ class_name Player
 @export_category("Visual Settings")
 @export var default_fov: float = 70
 @export var sprint_multiplier: float = 1.1
-@export var trauma_reduction_rate: float = 1.0
+@export var trauma_reduction_rate: float = 0.5
 @export var trauma: float = 0.0
 @export var shake_noise: FastNoiseLite
 @export var shake_noise_speed: float = 50.0
@@ -72,8 +72,7 @@ var health: float = 100:
 		if value - health < -10:
 			add_trauma((health - value) / 100 * 2)
 		health_changed.emit(value)
-		# Apply resistance upgrade
-		health = value / upgrade_resistance
+		health = value
 		arms.set("shader_parameter/progress", 1 - (health / 100))
 		if health <= 0:
 			add_trauma(1)

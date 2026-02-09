@@ -5,6 +5,13 @@
 [ext_resource type="Texture2D" uid="uid://kpavg4jagote" path="res://assets/art/textures/pause_menu.svg" id="3_gde2t"]
 [ext_resource type="FontFile" uid="uid://cqwwrlye5q6jd" path="res://assets/art/CALIBRIB.TTF" id="4_bjv3s"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_bjv3s"]
+font = ExtResource("4_bjv3s")
+font_size = 60
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 20
+shadow_color = Color(0, 0, 0, 1)
+
 [sub_resource type="SystemFont" id="SystemFont_dkeqw"]
 font_names = PackedStringArray("Calibri")
 font_weight = 800
@@ -48,7 +55,14 @@ corner_radius_bottom_left = 5
 
 [sub_resource type="LabelSettings" id="LabelSettings_oy2md"]
 font = ExtResource("4_bjv3s")
-font_size = 29
+font_size = 35
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 10
+shadow_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ir1oc"]
+font = ExtResource("4_bjv3s")
+font_size = 35
 outline_color = Color(0, 0, 0, 1)
 shadow_size = 10
 shadow_color = Color(0, 0, 0, 1)
@@ -139,13 +153,25 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=888255520]
+[node name="VBoxContainer2" type="VBoxContainer" parent="CenterContainer" unique_id=1104970887]
 layout_mode = 2
 theme_override_constants/separation = 20
 
-[node name="Resume" type="Button" parent="CenterContainer/VBoxContainer" unique_id=575204921]
-custom_minimum_size = Vector2(200, 55)
+[node name="Paused" type="Label" parent="CenterContainer/VBoxContainer2" unique_id=1606218489]
 layout_mode = 2
+text = "Pause Menu"
+label_settings = SubResource("LabelSettings_bjv3s")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/VBoxContainer2" unique_id=888255520]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Resume" type="Button" parent="CenterContainer/VBoxContainer2/VBoxContainer" unique_id=575204921]
+custom_minimum_size = Vector2(230, 55)
+layout_mode = 2
+size_flags_horizontal = 4
 mouse_default_cursor_shape = 2
 theme_override_fonts/font = SubResource("SystemFont_dkeqw")
 theme_override_styles/normal = SubResource("StyleBoxFlat_343vm")
@@ -153,7 +179,7 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_gde2t")
 theme_override_styles/hover = SubResource("StyleBoxFlat_dkeqw")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_ir1oc")
 
-[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/Resume" unique_id=1787746949]
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer2/VBoxContainer/Resume" unique_id=1787746949]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -165,9 +191,10 @@ label_settings = SubResource("LabelSettings_oy2md")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Settings" type="Button" parent="CenterContainer/VBoxContainer" unique_id=89632138]
-custom_minimum_size = Vector2(200, 55)
+[node name="Settings" type="Button" parent="CenterContainer/VBoxContainer2/VBoxContainer" unique_id=89632138]
+custom_minimum_size = Vector2(230, 55)
 layout_mode = 2
+size_flags_horizontal = 4
 mouse_default_cursor_shape = 2
 theme_override_fonts/font = SubResource("SystemFont_dkeqw")
 theme_override_styles/normal = SubResource("StyleBoxFlat_343vm")
@@ -175,7 +202,7 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_gde2t")
 theme_override_styles/hover = SubResource("StyleBoxFlat_dkeqw")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_ir1oc")
 
-[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/Settings" unique_id=1953145283]
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer2/VBoxContainer/Settings" unique_id=1953145283]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -187,9 +214,10 @@ label_settings = SubResource("LabelSettings_oy2md")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="GiveUp" type="Button" parent="CenterContainer/VBoxContainer" unique_id=865480223]
-custom_minimum_size = Vector2(200, 55)
+[node name="GiveUp" type="Button" parent="CenterContainer/VBoxContainer2/VBoxContainer" unique_id=865480223]
+custom_minimum_size = Vector2(230, 55)
 layout_mode = 2
+size_flags_horizontal = 4
 mouse_default_cursor_shape = 2
 theme_override_fonts/font = SubResource("SystemFont_dkeqw")
 theme_override_styles/normal = SubResource("StyleBoxFlat_343vm")
@@ -197,7 +225,7 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_gde2t")
 theme_override_styles/hover = SubResource("StyleBoxFlat_dkeqw")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_ir1oc")
 
-[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/GiveUp" unique_id=180792914]
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer2/VBoxContainer/GiveUp" unique_id=180792914]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -205,13 +233,13 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "Abandon Run"
-label_settings = SubResource("LabelSettings_oy2md")
+label_settings = SubResource("LabelSettings_ir1oc")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1741332220]
 libraries/ = SubResource("AnimationLibrary_l80yy")
 
-[connection signal="pressed" from="CenterContainer/VBoxContainer/Resume" to="." method="_on_resume_pressed"]
-[connection signal="pressed" from="CenterContainer/VBoxContainer/Settings" to="." method="_on_settings_pressed"]
-[connection signal="pressed" from="CenterContainer/VBoxContainer/GiveUp" to="." method="_on_give_up_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer2/VBoxContainer/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer2/VBoxContainer/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer2/VBoxContainer/GiveUp" to="." method="_on_give_up_pressed"]
